@@ -1,0 +1,109 @@
+---
+const address = 'Physio-Bereich, UG · Ehem. Krankenhaus · Riedlingen';
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Ehemaliges+Krankenhaus+Riedlingen';
+---
+
+<section id="standort" class="relative section-pad overflow-hidden">
+  <!-- Eucalyptus glow, bottom-left -->
+  <div
+    class="absolute bottom-[-200px] left-[-180px] w-[520px] h-[520px] rounded-full opacity-[0.09] pointer-events-none"
+    style="background: radial-gradient(circle, var(--color-eucalyptus) 0%, transparent 65%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Sand glow, top-right -->
+  <div
+    class="absolute top-[-100px] right-[-200px] w-[480px] h-[480px] rounded-full opacity-[0.15] pointer-events-none"
+    style="background: radial-gradient(circle, var(--color-sand) 0%, transparent 60%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-content relative text-center">
+    <p class="pill-label">Standort</p>
+    <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mt-4">
+      So findest du<br />
+      <span class="italic">uns.</span>
+    </h2>
+
+    <p class="mt-5 text-base text-ink-muted italic leading-[1.65]" style="font-family: var(--font-display);">
+      {address}
+    </p>
+
+    <!-- Map card -->
+    <div class="mt-10 rounded-[24px] overflow-hidden border border-border/60 shadow-soft">
+      <div
+        id="standort-map"
+        class="w-full"
+        style="height: 320px;"
+        role="region"
+        aria-label="Standort-Karte: Somai Flow in Riedlingen"
+      ></div>
+    </div>
+
+    <!-- Directions link -->
+    <a
+      href={mapsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-8 inline-flex items-center gap-2 text-sm text-eucalyptus-deep hover:text-ink transition-colors"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <polygon points="3 11 22 2 13 21 11 13 3 11" />
+      </svg>
+      Route berechnen
+    </a>
+  </div>
+</section>
+
+<style is:global>
+  /* Map height on larger screens */
+  @media (min-width: 768px) {
+    #standort-map { height: 420px !important; }
+  }
+
+  /* Leaflet control styling — match brand */
+  #standort-map .leaflet-control-zoom a {
+    color: var(--color-ink) !important;
+    background: var(--color-card) !important;
+    border-color: var(--color-border) !important;
+    font-family: var(--font-body) !important;
+  }
+  #standort-map .leaflet-control-zoom a:hover {
+    background: var(--color-sand) !important;
+  }
+  #standort-map .leaflet-control-attribution {
+    font-family: var(--font-body) !important;
+    font-size: 0.65rem !important;
+    background: rgb(255 255 255 / 0.75) !important;
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  // Fix Vite/Leaflet default marker icon paths
+  L.Icon.Default.mergeOptions({
+    iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+    iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+  });
+
+  const LAT = 48.161294;
+  const LNG = 9.480000;
+
+  const map = L.map('standort-map', {
+    zoomControl: true,
+    scrollWheelZoom: false,
+  }).setView([LAT, LNG], 15);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19,
+  }).addTo(map);
+
+  L.marker([LAT, LNG])
+    .addTo(map)
+    .bindPopup('<b>Somai Flow</b><br>Physio-Bereich, UG<br>Ehem. Krankenhaus · Riedlingen')
+    .openPopup();
+</script>
