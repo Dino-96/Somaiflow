@@ -9,26 +9,56 @@ interface Props {
 }
 
 const {
-  title = 'Somai Flow — Yoga & Soundhealing',
-  description = 'Yoga & Soundhealing-Praxis von Dorothee Simone Braun. Auf Spenden- und Tauschbasis. Vor Ort und online.',
+  title = 'Somai Flow — Yoga & Soundhealing in Riedlingen',
+  description = 'Yoga, Soundhealing & Massage von Simone Braun in Riedlingen. Hatha, Vinyasa, Yin Yoga, Klangschalen – auf Spenden- und Tauschbasis.',
 } = Astro.props;
+
+const siteUrl = 'https://somaiflow.de';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImage = `${siteUrl}/hero.jpg`;
 
 const localBusiness = {
   '@context': 'https://schema.org',
   '@type': 'YogaStudio',
+  '@id': `${siteUrl}/#business`,
   name: 'Somai Flow',
   description,
   founder: {
     '@type': 'Person',
     name: 'Dorothee Simone Braun',
+    jobTitle: 'Yogalehrerin & Soundhealing-Praktikerin',
   },
-  url: 'https://somaiflow.de',
+  url: siteUrl,
+  email: 'sbraundeaguirre@web.de',
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Sebastian-Sailer-Str. 16',
+    addressLocality: 'Riedlingen',
+    postalCode: '88499',
     addressCountry: 'DE',
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 48.161294,
+    longitude: 9.48000,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Wednesday',
+      opens: '06:30',
+      closes: '07:15',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Friday',
+      opens: '15:30',
+      closes: '17:00',
+    },
+  ],
   priceRange: 'Spendenbasis',
   inLanguage: 'de-DE',
+  image: ogImage,
 };
 ---
 
@@ -39,14 +69,26 @@ const localBusiness = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
 
+    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="de_DE" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Simone Braun im Lotussitz in Meditation — Somai Flow Yoga & Soundhealing" />
+    <meta property="og:site_name" content="Somai Flow" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
   </head>
