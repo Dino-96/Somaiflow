@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Datenschutz — Somai Flow" description="Datenschutzerklärung gemäß DSGVO für somaiflow.de">
+  <section class="relative section-pad overflow-hidden">
+    <!-- Soft blush glow -->
+    <div
+      class="absolute top-0 left-1/3 w-[560px] h-[300px] rounded-full opacity-[0.10] pointer-events-none"
+      style="background: radial-gradient(ellipse, var(--color-blush) 0%, transparent 65%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container-content relative">
+      <!-- Back link -->
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors mb-12"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Zurück zur Startseite
+      </a>
+
+      <p class="pill-label">Rechtliches</p>
+      <h1 class="display text-[2.5rem] md:text-[3.5rem] leading-[1.05] mt-4">
+        Datenschutz&shy;erklärung
+      </h1>
+      <p class="mt-6 text-ink-muted leading-[1.8] max-w-xl">
+        Der Schutz deiner persönlichen Daten ist mir wichtig. Hier erfährst du, welche Daten beim Besuch dieser Website
+        verarbeitet werden und welche Rechte du hast.
+      </p>
+
+      <!-- TOC -->
+      <nav class="mt-10 bg-sand/30 rounded-[20px] px-6 py-6 border border-border/50" aria-label="Inhaltsverzeichnis">
+        <p class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4" style="font-family: var(--font-body);">
+          Inhalt
+        </p>
+        <ol class="space-y-1.5 text-sm text-ink-muted list-decimal list-inside">
+          <li><a href="#verantwortliche" class="hover:text-ink transition-colors">Verantwortliche Person</a></li>
+          <li><a href="#hosting" class="hover:text-ink transition-colors">Hosting durch Vercel</a></li>
+          <li><a href="#schriftarten" class="hover:text-ink transition-colors">Schriftarten (selbst-gehostet)</a></li>
+          <li><a href="#kontakt" class="hover:text-ink transition-colors">Kontaktaufnahme per E-Mail</a></li>
+          <li><a href="#cookies" class="hover:text-ink transition-colors">Keine Cookies, kein Tracking</a></li>
+          <li><a href="#rechte" class="hover:text-ink transition-colors">Deine Rechte</a></li>
+          <li><a href="#beschwerde" class="hover:text-ink transition-colors">Beschwerderecht</a></li>
+        </ol>
+      </nav>
+
+      <!-- Sections -->
+      <div class="mt-10 space-y-6">
+
+        <!-- 1. Verantwortliche -->
+        <div id="verantwortliche" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">1. Verantwortliche Person</h2>
+          <p class="text-sm text-ink-muted leading-[1.8] mb-4">
+            Verantwortliche Person im Sinne der Datenschutz-Grundverordnung (DSGVO) für diese Website ist:
+          </p>
+          <address class="not-italic text-ink leading-[1.9] text-sm">
+            Dorothee Simone Braun<br />
+            Sebastian-Sailer-Str. 16<br />
+            88499 Riedlingen<br />
+            E-Mail:&ensp;<a
+              href="mailto:sbraundeaguirre@web.de"
+              class="text-eucalyptus-deep hover:text-ink transition-colors underline-offset-4 hover:underline"
+            >sbraundeaguirre@web.de</a>
+          </address>
+        </div>
+
+        <!-- 2. Hosting -->
+        <div id="hosting" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">2. Hosting durch Vercel</h2>
+          <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
+            <p>
+              Diese Website wird bei <strong class="text-ink font-medium">Vercel Inc.</strong>, 340 Pine Street, Suite 701,
+              San Francisco, CA 94104, USA, gehostet. Beim Aufruf der Website verarbeitet Vercel automatisch sogenannte
+              Server-Log-Dateien, die dein Browser übermittelt. Dazu gehören:
+            </p>
+            <ul class="list-disc list-inside space-y-1 pl-1">
+              <li>IP-Adresse des anfragenden Geräts</li>
+              <li>Datum und Uhrzeit des Zugriffs</li>
+              <li>Aufgerufene URL sowie Referrer-URL</li>
+              <li>Verwendeter Browser und Betriebssystem</li>
+              <li>Übertragene Datenmenge und HTTP-Statuscode</li>
+            </ul>
+            <p>
+              Diese Daten werden ausschließlich zum technisch sicheren Betrieb der Website verarbeitet und nicht mit anderen
+              Datenquellen zusammengeführt. Eine Identifizierung einzelner Personen ist mir nicht möglich und nicht beabsichtigt.
+            </p>
+            <p>
+              <strong class="text-ink font-medium">Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
+              am sicheren und stabilen Betrieb der Website).
+            </p>
+            <p>
+              <strong class="text-ink font-medium">Datenübermittlung in die USA:</strong> Vercel ist nach dem
+              EU–US Data Privacy Framework zertifiziert und verarbeitet Daten auf Grundlage von Standardvertragsklauseln
+              der EU-Kommission. Weitere Informationen zum Datenschutz bei Vercel:
+              <a
+                href="https://vercel.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-eucalyptus-deep hover:text-ink transition-colors underline-offset-4 hover:underline"
+              >vercel.com/legal/privacy-policy</a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Schriftarten -->
+        <div id="schriftarten" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">3. Schriftarten (selbst-gehostet)</h2>
+          <p class="text-sm text-ink-muted leading-[1.8]">
+            Diese Website verwendet die Schriftarten <em>Cormorant Garamond</em> und <em>Manrope</em>, die als lokale Dateien
+            auf dem Webserver gespeichert und von dort ausgeliefert werden. Es findet dabei kein Verbindungsaufbau zu externen
+            Servern statt. Es werden keine Daten an Dritte übermittelt.
+          </p>
+        </div>
+
+        <!-- 4. Kontakt -->
+        <div id="kontakt" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">4. Kontaktaufnahme per E-Mail</h2>
+          <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
+            <p>
+              Wenn du mir per E-Mail schreibst, werden die von dir übermittelten Daten — mindestens deine E-Mail-Adresse,
+              sowie der Inhalt deiner Nachricht und ggf. dein Name — bei mir gespeichert, um deine Anfrage zu bearbeiten
+              und zu beantworten.
+            </p>
+            <p>
+              Diese Daten werden ausschließlich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben.
+            </p>
+            <p>
+              <strong class="text-ink font-medium">Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung
+              oder -erfüllung) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).
+            </p>
+            <p>
+              <strong class="text-ink font-medium">Speicherdauer:</strong> Die Daten werden gelöscht, sobald dein Anliegen
+              vollständig bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Cookies -->
+        <div id="cookies" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">5. Keine Cookies, kein Tracking</h2>
+          <p class="text-sm text-ink-muted leading-[1.8]">
+            Diese Website setzt <strong class="text-ink font-medium">keine Cookies</strong> und verwendet
+            <strong class="text-ink font-medium">keine Analyse- oder Tracking-Werkzeuge</strong> (z. B. Google Analytics,
+            Facebook Pixel oder ähnliches). Es werden keine Nutzerprofile erstellt und keine Daten für Werbezwecke verarbeitet.
+          </p>
+        </div>
+
+        <!-- 6. Rechte -->
+        <div id="rechte" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">6. Deine Rechte</h2>
+          <p class="text-sm text-ink-muted leading-[1.8] mb-5">
+            Als betroffene Person stehen dir gegenüber der verantwortlichen Person folgende Rechte zu:
+          </p>
+          <ul class="space-y-3 text-sm text-ink-muted">
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-eucalyptus/20 flex items-center justify-center text-eucalyptus-deep text-[10px] font-medium">15</span>
+              <span class="leading-[1.8]"><strong class="text-ink font-medium">Auskunft</strong> — Du hast das Recht zu erfahren, welche deiner Daten ich verarbeite.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-eucalyptus/20 flex items-center justify-center text-eucalyptus-deep text-[10px] font-medium">16</span>
+              <span class="leading-[1.8]"><strong class="text-ink font-medium">Berichtigung</strong> — Du kannst die Korrektur unrichtiger Daten verlangen.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-eucalyptus/20 flex items-center justify-center text-eucalyptus-deep text-[10px] font-medium">17</span>
+              <span class="leading-[1.8]"><strong class="text-ink font-medium">Löschung</strong> — Du kannst die Löschung deiner Daten verlangen, sofern keine Aufbewahrungspflicht besteht.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-eucalyptus/20 flex items-center justify-center text-eucalyptus-deep text-[10px] font-medium">18</span>
+              <span class="leading-[1.8]"><strong class="text-ink font-medium">Einschränkung</strong> — Du kannst unter bestimmten Umständen die Einschränkung der Verarbeitung verlangen.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-eucalyptus/20 flex items-center justify-center text-eucalyptus-deep text-[10px] font-medium">20</span>
+              <span class="leading-[1.8]"><strong class="text-ink font-medium">Datenübertragbarkeit</strong> — Du kannst verlangen, deine Daten in einem gängigen Format zu erhalten.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-full bg-eucalyptus/20 flex items-center justify-center text-eucalyptus-deep text-[10px] font-medium">21</span>
+              <span class="leading-[1.8]"><strong class="text-ink font-medium">Widerspruch</strong> — Du kannst der Verarbeitung deiner Daten auf Basis berechtigter Interessen widersprechen.</span>
+            </li>
+          </ul>
+          <p class="mt-5 text-sm text-ink-muted leading-[1.8]">
+            Wende dich für die Ausübung dieser Rechte bitte per E-Mail an:
+            <a
+              href="mailto:sbraundeaguirre@web.de"
+              class="text-eucalyptus-deep hover:text-ink transition-colors underline-offset-4 hover:underline"
+            >sbraundeaguirre@web.de</a>
+          </p>
+        </div>
+
+        <!-- 7. Beschwerderecht -->
+        <div id="beschwerde" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">7. Beschwerderecht bei der Aufsichtsbehörde</h2>
+          <p class="text-sm text-ink-muted leading-[1.8] mb-4">
+            Wenn du der Meinung bist, dass die Verarbeitung deiner Daten gegen die DSGVO verstößt, hast du das Recht,
+            dich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Die zuständige Behörde
+            für Baden-Württemberg ist:
+          </p>
+          <address class="not-italic text-ink text-sm leading-[1.9]">
+            Landesbeauftragter für Datenschutz und Informationsfreiheit Baden-Württemberg<br />
+            Königstraße 10a<br />
+            70173 Stuttgart<br />
+            <a
+              href="https://www.baden-wuerttemberg.datenschutz.de"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-eucalyptus-deep hover:text-ink transition-colors underline-offset-4 hover:underline"
+            >www.baden-wuerttemberg.datenschutz.de</a>
+          </address>
+        </div>
+
+      </div>
+
+      <!-- Stand -->
+      <p class="mt-10 text-xs text-ink-subtle text-center">
+        Stand: Mai 2025
+      </p>
+    </div>
+  </section>
+</Base>

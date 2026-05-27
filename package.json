@@ -12,8 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.11",
+    "@fontsource/manrope": "^5.2.8",
     "@tailwindcss/vite": "^4.2.4",
     "astro": "^6.2.1",
+    "leaflet": "^1.9.4",
     "tailwindcss": "^4.2.4"
   }
 }

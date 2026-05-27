@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Impressum — Somai Flow" description="Pflichtangaben gemäß §5 TMG für somaiflow.de">
+  <section class="relative section-pad overflow-hidden">
+    <!-- Soft eucalyptus glow -->
+    <div
+      class="absolute top-0 right-1/4 w-[480px] h-[280px] rounded-full opacity-[0.12] pointer-events-none"
+      style="background: radial-gradient(ellipse, var(--color-eucalyptus) 0%, transparent 65%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container-content relative">
+      <!-- Back link -->
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors mb-12"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Zurück zur Startseite
+      </a>
+
+      <p class="pill-label">Rechtliches</p>
+      <h1 class="display text-[2.5rem] md:text-[3.5rem] leading-[1.05] mt-4">
+        Impressum
+      </h1>
+
+      <!-- Main content card -->
+      <div class="mt-12 bg-card rounded-[28px] px-8 py-10 md:px-12 md:py-12 shadow-soft border border-border/60">
+
+        <section class="mb-10">
+          <h2
+            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
+            style="font-family: var(--font-body);"
+          >
+            Angaben gemäß §5 TMG
+          </h2>
+          <address class="not-italic leading-[1.9] text-ink">
+            Dorothee Simone Braun<br />
+            Sebastian-Sailer-Str. 16<br />
+            88499 Riedlingen<br />
+            Deutschland
+          </address>
+        </section>
+
+        <hr class="border-border/60 mb-10" />
+
+        <section class="mb-10">
+          <h2
+            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
+            style="font-family: var(--font-body);"
+          >
+            Kontakt
+          </h2>
+          <p class="text-ink leading-[1.9]">
+            E-Mail:&ensp;<a
+              href="mailto:sbraundeaguirre@web.de"
+              class="text-eucalyptus-deep hover:text-ink transition-colors underline-offset-4 hover:underline"
+            >sbraundeaguirre@web.de</a>
+          </p>
+        </section>
+
+        <hr class="border-border/60 mb-10" />
+
+        <section class="mb-10">
+          <h2
+            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
+            style="font-family: var(--font-body);"
+          >
+            Berufsbezeichnung
+          </h2>
+          <p class="text-ink leading-[1.9]">
+            Yogalehrerin und Soundhealerin (freiberuflich tätig nach §18 EStG)<br />
+            Verliehen in: Deutschland
+          </p>
+        </section>
+
+        <hr class="border-border/60 mb-10" />
+
+        <section>
+          <h2
+            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
+            style="font-family: var(--font-body);"
+          >
+            Verantwortlich für den Inhalt nach §18 Abs. 2 MStV
+          </h2>
+          <address class="not-italic leading-[1.9] text-ink">
+            Dorothee Simone Braun<br />
+            Sebastian-Sailer-Str. 16<br />
+            88499 Riedlingen
+          </address>
+        </section>
+
+      </div>
+
+      <!-- Haftungshinweis -->
+      <div class="mt-6 bg-card/60 rounded-[20px] px-8 py-8 md:px-10 border border-border/40">
+        <h2
+          class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
+          style="font-family: var(--font-body);"
+        >
+          Haftung für Inhalte
+        </h2>
+        <p class="text-sm text-ink-muted leading-[1.8]">
+          Als Diensteanbieter sind wir gemäß §7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
+          verantwortlich. Nach §§8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
+          gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
+          hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen
+          bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten
+          Rechtsverletzung möglich.
+        </p>
+      </div>
+
+      <!-- Stand-Hinweis -->
+      <p class="mt-8 text-xs text-ink-subtle text-center">
+        Stand: Mai 2025
+      </p>
+    </div>
+  </section>
+</Base>
