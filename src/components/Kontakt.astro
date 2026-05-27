@@ -1,0 +1,54 @@
+---
+const email = 'sbraundeaguirre@web.de';
+const subject = encodeURIComponent('Anfrage über somaiflow.de');
+const body = encodeURIComponent('Liebe Simone,\n\n');
+---
+
+<section id="kontakt" class="relative section-pad overflow-hidden">
+  <!-- Soft sky-blue glow, top-center -->
+  <div
+    class="absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[320px] rounded-full opacity-[0.18] pointer-events-none"
+    style="background: radial-gradient(ellipse, var(--color-sky) 0%, transparent 65%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-content relative text-center">
+    <p class="pill-label">Kontakt</p>
+    <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mt-4">
+      Lass uns ins<br />
+      <span class="italic">Gespräch</span> kommen.
+    </h2>
+
+    <p class="mt-6 text-lg text-ink-muted max-w-md mx-auto leading-[1.65]">
+      Schreib mir, wenn du eine Frage hast oder einen Termin vereinbaren möchtest.
+    </p>
+
+    <!-- Contact card -->
+    <div class="mt-12 inline-flex flex-col items-center gap-6 bg-card rounded-[28px] px-10 py-10 md:px-14 md:py-12 shadow-soft border border-border/60">
+      <div class="flex flex-col items-center gap-1">
+        <span class="display italic text-2xl">Simone Braun</span>
+        <a
+          href={`mailto:${email}?subject=${subject}&body=${body}`}
+          class="text-eucalyptus-deep hover:text-ink transition-colors text-[1.05rem] underline-offset-4 hover:underline"
+        >
+          {email}
+        </a>
+      </div>
+
+      <a
+        href={`mailto:${email}?subject=${subject}&body=${body}`}
+        class="btn-primary"
+      >
+        Jetzt schreiben
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 6 L 20 6 L 20 18 L 4 18 Z" />
+          <polyline points="4 6 12 13 20 6" />
+        </svg>
+      </a>
+    </div>
+
+    <p class="mt-12 text-sm italic text-blush" style="font-family: var(--font-display);">
+      Auf Spenden- und Tauschbasis. Vor Ort und online.
+    </p>
+  </div>
+</section>

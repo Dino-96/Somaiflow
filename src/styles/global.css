@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Somai Flow — Design Tokens
+   Source of truth: BRAND.md
+   ========================================================================== */
+
+@theme {
+  /* Foundation */
+  --color-canvas: #FCFAF6;
+  --color-card: #FFFFFF;
+  --color-sand: #E7DCC6;
+  --color-taupe: #D6C7B2;
+  --color-stone: #C9CCC9;
+
+  /* Text */
+  --color-ink: #2B2520;
+  --color-ink-muted: #5A5147;
+  --color-ink-subtle: #C9CCC9;
+
+  /* Brand Accents */
+  --color-eucalyptus: #9DB1A8;
+  --color-eucalyptus-deep: #7F968D;
+  --color-blush: #C99B91;
+  --color-sky: #A7C6E6;
+  --color-sky-deep: #8FB4D9;
+
+  /* Borders */
+  --color-border: #E0DAD0;
+
+  /* Fonts */
+  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-body: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 24px rgba(43, 37, 32, 0.06);
+  --shadow-medium: 0 8px 32px rgba(43, 37, 32, 0.08);
+  --shadow-strong: 0 16px 48px rgba(43, 37, 32, 0.12);
+  --shadow-glow: 0 0 40px rgba(167, 198, 230, 0.25);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-ink);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection {
+    background-color: var(--color-sky);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Reusable Component Classes
+   ========================================================================== */
+
+@layer components {
+  /* Containers */
+  .container-narrow  { max-width: 36rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .container-content { max-width: 48rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .container-wide    { max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }
+
+  @media (min-width: 768px) {
+    .container-narrow, .container-content, .container-wide {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Sections */
+  .section-pad { padding-block: 6rem; }
+  @media (min-width: 768px) { .section-pad { padding-block: 8rem; } }
+
+  /* Display Headlines */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .key-word {
+    color: var(--color-sky);
+    font-style: italic;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-sky);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    padding: 0.875rem 1.75rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: var(--color-sky-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(167, 198, 230, 0.4);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-eucalyptus);
+    outline-offset: 3px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-taupe);
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .btn-outline:hover {
+    background: var(--color-card);
+    border-color: var(--color-eucalyptus);
+  }
+
+  /* Caps Label (e.g. ÜBER MICH) */
+  .pill-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-eucalyptus-deep);
+  }
+
+  /* Card */
+  .card {
+    background: var(--color-card);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-border);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+}

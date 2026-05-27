@@ -1,0 +1,72 @@
+---
+// Mandala backdrop: 16-petal rosette + 3 concentric rings
+const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
+---
+
+<section id="philosophie" class="relative py-32 md:py-44 overflow-hidden">
+  <!-- Soft ivory→sand gradient base -->
+  <div class="absolute inset-0 bg-gradient-to-b from-canvas via-sand/30 to-canvas pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Centered transparent mandala -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+    <svg
+      viewBox="0 0 400 400"
+      class="w-[min(700px,90vw)] aspect-square text-eucalyptus opacity-[0.16]"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="0.5"
+      stroke-linecap="round"
+    >
+      <g transform="translate(200 200)">
+        <!-- 3 concentric rings -->
+        <circle r="60" />
+        <circle r="115" />
+        <circle r="180" />
+        <!-- inner dotted ring -->
+        {Array.from({ length: 24 }, (_, i) => i * 15).map((a) => (
+          <circle
+            cx={Math.cos((a * Math.PI) / 180) * 88}
+            cy={Math.sin((a * Math.PI) / 180) * 88}
+            r="1.6"
+            fill="currentColor"
+          />
+        ))}
+        <!-- 16 petals -->
+        {petals.map((a) => (
+          <g transform={`rotate(${a})`}>
+            <path d="M 0 -60 C -22 -90, -22 -135, 0 -180 C 22 -135, 22 -90, 0 -60 Z" />
+          </g>
+        ))}
+        <!-- 8 short inner petals offset -->
+        {Array.from({ length: 8 }, (_, i) => i * 45 + 22.5).map((a) => (
+          <g transform={`rotate(${a})`} opacity="0.7">
+            <path d="M 0 -10 C -10 -25, -10 -45, 0 -60 C 10 -45, 10 -25, 0 -10 Z" />
+          </g>
+        ))}
+        <!-- center seed -->
+        <circle r="6" />
+        <circle r="14" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Quote -->
+  <div class="container-content relative text-center">
+    <p class="pill-label">Philosophie</p>
+    <blockquote class="mt-8">
+      <p class="display text-[1.75rem] sm:text-[2.25rem] md:text-[2.875rem] lg:text-[3.25rem] leading-[1.18] text-ink italic">
+        „Wir sind hier, um uns in voller <span class="not-italic key-word">Präsenz</span> in diese Realität hineinzubegeben, einzutauchen, Teil zu sein —<br class="hidden md:block" />
+        in jedem Moment."
+      </p>
+    </blockquote>
+
+    <!-- Decorative divider -->
+    <div class="mt-10 flex items-center justify-center gap-3 text-eucalyptus" aria-hidden="true">
+      <span class="w-12 h-px bg-current opacity-50"></span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 4 C 8 8, 8 16, 12 20 C 16 16, 16 8, 12 4 Z" />
+      </svg>
+      <span class="w-12 h-px bg-current opacity-50"></span>
+    </div>
+  </div>
+</section>

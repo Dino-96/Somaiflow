@@ -1,0 +1,129 @@
+---
+const mandalaPetals = Array.from({ length: 12 }, (_, i) => {
+  const angle = (i * Math.PI * 2) / 12;
+  return {
+    x1: 100 + Math.cos(angle) * 42,
+    y1: 100 + Math.sin(angle) * 42,
+    x2: 100 + Math.cos(angle) * 88,
+    y2: 100 + Math.sin(angle) * 88,
+  };
+});
+
+const mandalaDots = Array.from({ length: 8 }, (_, i) => {
+  const angle = (i * Math.PI * 2) / 8 + Math.PI / 8;
+  return {
+    cx: 100 + Math.cos(angle) * 65,
+    cy: 100 + Math.sin(angle) * 65,
+  };
+});
+---
+
+<section class="relative min-h-[100svh] flex items-center pt-32 md:pt-36 pb-24 md:pb-32 overflow-hidden">
+  <!-- Mandala backdrop, off-center right, 15% opacity, eucalyptus -->
+  <div
+    class="absolute top-1/2 right-[-180px] -translate-y-1/2 pointer-events-none opacity-[0.13]"
+    aria-hidden="true"
+  >
+    <svg
+      width="780"
+      height="780"
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      class="text-eucalyptus"
+      stroke-width="0.25"
+    >
+      <circle cx="100" cy="100" r="42" />
+      <circle cx="100" cy="100" r="58" />
+      <circle cx="100" cy="100" r="74" />
+      <circle cx="100" cy="100" r="90" />
+      {mandalaPetals.map((p) => <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} />)}
+      {mandalaDots.map((d) => <circle cx={d.cx} cy={d.cy} r="6" />)}
+    </svg>
+  </div>
+
+  <!-- Decorative botanical line, top-left -->
+  <svg
+    class="absolute top-32 left-4 md:left-12 w-24 md:w-32 text-eucalyptus opacity-40 pointer-events-none rotate-[-8deg]"
+    viewBox="0 0 80 200"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="0.7"
+    aria-hidden="true"
+  >
+    <path d="M40 10 C 38 60, 42 120, 40 190" />
+    <path d="M40 40 C 50 45, 60 50, 65 60" />
+    <path d="M40 80 C 30 85, 20 90, 15 100" />
+    <path d="M40 120 C 50 125, 60 130, 65 140" />
+    <path d="M40 160 C 30 165, 20 170, 15 180" />
+  </svg>
+
+  <div class="container-wide relative grid grid-cols-12 gap-x-6 md:gap-x-12 gap-y-16 items-center">
+    <!-- Left: Headline + Subline + CTA -->
+    <div class="col-span-12 md:col-span-7 relative z-10">
+      <h1 class="display text-[2.5rem] sm:text-[3.25rem] md:text-[4rem] lg:text-[4.75rem] xl:text-[5.25rem] leading-[1.04]">
+        Yoga bedeutet<br />
+        <span class="key-word">Verbindung</span> —<br />
+        mit unserer inneren<br />
+        Natur und dem,<br />
+        was uns umgibt.
+      </h1>
+
+      <div class="mt-10 space-y-4 max-w-lg text-base text-ink-muted leading-[1.65]">
+        <p>
+          Fühlst du dich irgendwie festgefahren, in einer Zeitschleife gefangen und wünscht dir mehr <em class="text-blush not-italic">Flow</em> in deinem Leben?
+        </p>
+        <p>
+          Willst du deine innere Freude wieder entdecken und dein Körpergefühl zurückhaben?
+        </p>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-6">
+        <a href="#kontakt" class="btn-primary">
+          Kontakt aufnehmen
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="13 6 19 12 13 18" />
+          </svg>
+        </a>
+        <a href="#ueber-mich" class="text-sm text-eucalyptus-deep hover:text-ink transition-colors">
+          Lerne mich kennen →
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Floating photo + mantra card -->
+    <div class="col-span-12 md:col-span-5 relative">
+      <!-- Hero photo: Simone in Meditation -->
+      <figure class="relative aspect-[3/4] rounded-[28px] overflow-hidden shadow-medium">
+        <img
+          src="/hero.jpg"
+          alt="Simone im Lotussitz in Meditation unter weitem blauen Himmel, umgeben von Sträuchern in der Natur"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+
+      <!-- Floating mantra oval (overlaps photo) -->
+      <div
+        class="absolute -bottom-10 -left-8 md:-left-16 lg:-left-20 bg-sand rounded-full px-7 py-6 shadow-soft border border-border/60 max-w-[200px] text-center rotate-[-2deg]"
+      >
+        <p class="display italic text-base leading-[1.3]">
+          Atme.<br />
+          Fühle.<br />
+          Verbinde.
+        </p>
+        <div class="mt-2 flex justify-center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="text-eucalyptus" aria-hidden="true">
+            <path d="M12 4 C 8 8, 8 16, 12 20 C 16 16, 16 8, 12 4 Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misty bottom transition -->
+  <div class="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-b from-transparent to-sand/50 pointer-events-none" aria-hidden="true"></div>
+</section>

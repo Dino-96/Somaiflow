@@ -1,0 +1,45 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="relative pt-20 pb-10 bg-sand/30 border-t border-border/60">
+  <div class="container-wide grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8" loading="lazy" decoding="async" />
+        <span class="display italic text-xl">Somai Flow</span>
+      </div>
+      <p class="mt-4 italic text-sm text-ink-muted max-w-xs leading-relaxed" style="font-family: var(--font-display);">
+        Yoga. Verbindung. Balance.<br />
+        Für Körper, Geist und Seele.
+      </p>
+    </div>
+
+    <div>
+      <p class="pill-label">Praxis</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+        <li><a href="#angebote" class="hover:text-ink transition-colors">Angebote</a></li>
+        <li><a href="#philosophie" class="hover:text-ink transition-colors">Philosophie</a></li>
+        <li><a href="#ueber-mich" class="hover:text-ink transition-colors">Über mich</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="pill-label">Kontakt</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+        <li><a href="mailto:sbraundeaguirre@web.de" class="hover:text-ink transition-colors">sbraundeaguirre@web.de</a></li>
+        <li><a href="/impressum" class="hover:text-ink transition-colors">Impressum</a></li>
+        <li><a href="/datenschutz" class="hover:text-ink transition-colors">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container-wide mt-14 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="text-xs text-ink-subtle">
+      © {year} Dorothee Simone Braun
+    </p>
+    <p class="text-xs italic text-ink-subtle" style="font-family: var(--font-display);">
+      Diese Praxis lebt vom Tausch.
+    </p>
+  </div>
+</footer>

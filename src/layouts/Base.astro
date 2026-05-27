@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Somai Flow — Yoga & Soundhealing',
+  description = 'Yoga & Soundhealing-Praxis von Dorothee Simone Braun. Auf Spenden- und Tauschbasis. Vor Ort und online.',
+} = Astro.props;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'YogaStudio',
+  name: 'Somai Flow',
+  description,
+  founder: {
+    '@type': 'Person',
+    name: 'Dorothee Simone Braun',
+  },
+  url: 'https://somaiflow.de',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'DE',
+  },
+  priceRange: 'Spendenbasis',
+  inLanguage: 'de-DE',
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+  </head>
+  <body>
+    <Navigation />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

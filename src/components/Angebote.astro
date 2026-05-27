@@ -1,0 +1,148 @@
+---
+const yogaStyles = [
+  {
+    name: 'Hatha',
+    description: 'Ruhig und stetig — die Mutter aller Yoga-Arten. Hält dich und erneuert deinen Energiefluss.',
+  },
+  {
+    name: 'Ashtanga',
+    description: 'Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer.',
+  },
+  {
+    name: 'Yin Yoga',
+    description: 'Die Zeit steht still und du darfst dich ihr hingeben. Gefühle loslassen, Blockaden auflösen.',
+  },
+  {
+    name: 'Vinyasa',
+    description: 'Flows der Stärkung, Dehnung, des Loslassens — oder einer bestimmten Peak Pose. Immer im Fluss.',
+  },
+  {
+    name: 'Pranayam',
+    description: 'Uralte Atemtechniken aus den vedischen Schriften. Energie ausgleichen, aktivieren, beruhigen.',
+  },
+  {
+    name: 'Meditation & Mudras',
+    description: 'Das geheime Herzstück der Yoga-Philosophie. Ausgeglichenheit und Stärke durch das Inne-Halten.',
+  },
+];
+
+const massagen = [
+  {
+    name: 'Ayurveda & Marmapunkt-Massage',
+    description: 'Durch die geheimen Schlüsselpunkte der alten vedischen Schriften löst die ayurvedische Massage Verspannungen und Energieblockaden.',
+  },
+  {
+    name: 'Thai-Yoga-Massage',
+    description: 'Von sanft bis sehr intensiv. „Komplett auseinandergepuzzelt und wieder zusammengebaut. Jetzt fühle ich mich wie ein neuer Mensch." — Zitat einer Freundin.',
+  },
+];
+---
+
+<section id="angebote" class="relative section-pad overflow-hidden">
+  <!-- Subtle floating eucalyptus circle, top-right -->
+  <div
+    class="absolute top-20 right-[-120px] w-[420px] h-[420px] rounded-full opacity-[0.08] pointer-events-none"
+    style="background: radial-gradient(circle, var(--color-eucalyptus) 0%, transparent 70%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-wide relative">
+    <!-- Section header -->
+    <div class="max-w-2xl">
+      <p class="pill-label">Angebote</p>
+      <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">
+        Gebe dich dem<br />
+        <span class="italic">GlowFlow</span> hin.
+      </h2>
+      <p class="mt-6 text-lg italic text-ink-muted leading-[1.5] max-w-xl" style="font-family: var(--font-display);">
+        Mal langsam, mal schnell. Mal leicht, mal anspruchsvoll. Was passt, findet sich.
+      </p>
+    </div>
+
+    <!-- Yoga: full-width with style sub-grid -->
+    <div class="mt-20 card !p-8 md:!p-12 relative">
+      <div class="flex items-start gap-5 mb-8">
+        <!-- Lotus icon -->
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus flex-shrink-0 mt-1" aria-hidden="true">
+          <path d="M24 8 C 19 14, 19 26, 24 32 C 29 26, 29 14, 24 8 Z" />
+          <path d="M10 18 C 14 22, 22 28, 24 32 C 22 26, 18 18, 10 18 Z" opacity="0.7" />
+          <path d="M38 18 C 34 22, 26 28, 24 32 C 26 26, 30 18, 38 18 Z" opacity="0.7" />
+          <line x1="6" y1="36" x2="42" y2="36" stroke-width="0.8" />
+        </svg>
+        <div>
+          <h3 class="display text-3xl md:text-4xl">Yoga</h3>
+          <p class="text-sm text-ink-muted mt-2">Sechs Wege in deinen Fluss</p>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7">
+        {yogaStyles.map((style) => (
+          <li class="border-l-2 border-eucalyptus/40 pl-5">
+            <h4 class="display italic text-xl text-ink">{style.name}</h4>
+            <p class="mt-1.5 text-[0.95rem] text-ink-muted leading-[1.65]">{style.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Three smaller cards: Soundhealing · Auftritt · Massagen -->
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Soundhealing -->
+      <article class="card relative">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus" aria-hidden="true">
+          <circle cx="24" cy="30" r="14" />
+          <circle cx="24" cy="30" r="9" opacity="0.6" />
+          <circle cx="24" cy="30" r="4" opacity="0.4" />
+          <line x1="24" y1="30" x2="24" y2="6" />
+          <circle cx="24" cy="6" r="1.5" fill="currentColor" />
+        </svg>
+        <h3 class="display text-2xl mt-5">Soundhealing</h3>
+        <p class="mt-4 text-[0.95rem] text-ink-muted leading-[1.65]">
+          Tibetische Klangschalen wirken auf das Nervensystem. Hilft bei Rücken-/Schulterblockaden, Migräne, Unausgeglichenheit, Schlaflosigkeit — wie auch bei Antriebs- und Energielosigkeit.
+        </p>
+      </article>
+
+      <!-- Auftritt & Stimme -->
+      <article class="card relative">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus" aria-hidden="true">
+          <path d="M24 6 C 19 6, 16 10, 16 16 L 16 24 C 16 30, 19 34, 24 34 C 29 34, 32 30, 32 24 L 32 16 C 32 10, 29 6, 24 6 Z" />
+          <path d="M12 22 C 12 30, 17 38, 24 38 C 31 38, 36 30, 36 22" />
+          <line x1="24" y1="38" x2="24" y2="44" />
+          <line x1="20" y1="44" x2="28" y2="44" />
+        </svg>
+        <h3 class="display text-2xl mt-5">Auftritt & Stimme</h3>
+        <p class="mt-4 text-[0.95rem] text-ink-muted leading-[1.65]">
+          Mit theaterpädagogischen Methoden stärkst du dein Selbstvertrauen und entwickelst deine Aussenwirkung aus innerer Verbindung heraus. Nervosität wird zur Ausstrahlung.
+        </p>
+      </article>
+
+      <!-- Massagen (preview, then list below) -->
+      <article class="card relative">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus" aria-hidden="true">
+          <path d="M14 24 C 14 18, 18 14, 24 14 C 30 14, 34 18, 34 24" />
+          <circle cx="18" cy="28" r="2" fill="currentColor" />
+          <circle cx="24" cy="32" r="2" fill="currentColor" />
+          <circle cx="30" cy="28" r="2" fill="currentColor" />
+          <path d="M10 38 C 16 34, 32 34, 38 38" />
+        </svg>
+        <h3 class="display text-2xl mt-5">Massagen</h3>
+        <p class="mt-4 text-[0.95rem] text-ink-muted leading-[1.65]">
+          Zwei Wege, körperliche und energetische Blockaden zu lösen — die geheimen Schlüsselpunkte der vedischen Tradition oder die kraftvolle Thai-Yoga-Linie.
+        </p>
+      </article>
+    </div>
+
+    <!-- Massagen detail block -->
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      {massagen.map((m) => (
+        <div class="bg-sand/40 rounded-3xl p-7 border border-border/50">
+          <h4 class="display italic text-xl text-ink">{m.name}</h4>
+          <p class="mt-3 text-[0.95rem] text-ink-muted leading-[1.65]">{m.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Misty bottom transition -->
+  <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent to-sand/40 pointer-events-none" aria-hidden="true"></div>
+</section>

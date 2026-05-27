@@ -1,0 +1,102 @@
+---
+const navItems = [
+  { label: 'Über mich', href: '#ueber-mich' },
+  { label: 'Angebote', href: '#angebote' },
+  { label: 'Philosophie', href: '#philosophie' },
+  { label: 'Kontakt', href: '#kontakt' },
+];
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <div class="site-header-inner container-wide flex items-center justify-between transition-[padding] duration-300 py-6 md:py-7">
+    <a href="/" class="flex items-center gap-3 group" aria-label="Somai Flow Startseite">
+      <img
+        src="/logo.png"
+        alt=""
+        width="36"
+        height="36"
+        class="w-9 h-9 transition-transform duration-500 group-hover:rotate-12"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="display italic text-2xl tracking-tight">Somai Flow</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7" aria-label="Hauptnavigation">
+      {
+        navItems.slice(0, -1).map((item) => (
+          <a
+            href={item.href}
+            class="pill-label transition-colors hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="#kontakt" class="btn-outline hidden md:inline-flex">
+      Kontakt
+    </a>
+
+    <details class="md:hidden relative">
+      <summary class="list-none cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-full border border-taupe bg-canvas/70 backdrop-blur-sm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+        <span class="sr-only">Menü öffnen</span>
+      </summary>
+      <nav
+        class="absolute right-0 mt-3 w-64 bg-card rounded-3xl shadow-strong border border-border p-6 flex flex-col gap-4"
+        aria-label="Mobil-Navigation"
+      >
+        {
+          navItems.map((item) => (
+            <a href={item.href} class="text-base text-ink-muted hover:text-ink">
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style is:global>
+  #site-header.is-scrolled {
+    background-color: rgb(244 241 236 / 0.85);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid rgb(224 218 208 / 0.5);
+    box-shadow: 0 2px 12px rgba(43, 37, 32, 0.04);
+  }
+  #site-header.is-scrolled .site-header-inner {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+  @media (min-width: 768px) {
+    #site-header.is-scrolled .site-header-inner {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #site-header,
+    #site-header .site-header-inner {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  if (header) {
+    const update = () => {
+      if (window.scrollY > 40) header.classList.add('is-scrolled');
+      else header.classList.remove('is-scrolled');
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
