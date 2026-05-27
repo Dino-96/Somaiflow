@@ -28,7 +28,7 @@ const yogaStyles = [
 
 const massagen = [
   {
-    name: 'Ayurveda & Marmapunkt-Massage',
+    name: 'Ayurveda- & Marmapunkt-Massage',
     description: 'Durch die geheimen Schlüsselpunkte der alten vedischen Schriften löst die ayurvedische Massage Verspannungen und Energieblockaden.',
   },
   {
@@ -85,8 +85,8 @@ const massagen = [
       </ul>
     </div>
 
-    <!-- Three smaller cards: Soundhealing · Auftritt · Massagen -->
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Two smaller cards: Soundhealing · Auftritt & Stimme -->
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Soundhealing -->
       <article class="card relative">
         <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus" aria-hidden="true">
@@ -115,31 +115,32 @@ const massagen = [
           Mit theaterpädagogischen Methoden stärkst du dein Selbstvertrauen und entwickelst deine Aussenwirkung aus innerer Verbindung heraus. Nervosität wird zur Ausstrahlung.
         </p>
       </article>
+    </div>
 
-      <!-- Massagen (preview, then list below) -->
-      <article class="card relative">
-        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus" aria-hidden="true">
+    <!-- Massagen: full-width card with subcategories inline -->
+    <div class="mt-10 card !p-8 md:!p-12 relative">
+      <div class="flex items-start gap-5 mb-8">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" class="text-eucalyptus flex-shrink-0 mt-1" aria-hidden="true">
           <path d="M14 24 C 14 18, 18 14, 24 14 C 30 14, 34 18, 34 24" />
           <circle cx="18" cy="28" r="2" fill="currentColor" />
           <circle cx="24" cy="32" r="2" fill="currentColor" />
           <circle cx="30" cy="28" r="2" fill="currentColor" />
           <path d="M10 38 C 16 34, 32 34, 38 38" />
         </svg>
-        <h3 class="display text-2xl mt-5">Massagen</h3>
-        <p class="mt-4 text-[0.95rem] text-ink-muted leading-[1.65]">
-          Zwei Wege, körperliche und energetische Blockaden zu lösen — die geheimen Schlüsselpunkte der vedischen Tradition oder die kraftvolle Thai-Yoga-Linie.
-        </p>
-      </article>
-    </div>
-
-    <!-- Massagen detail block -->
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-      {massagen.map((m) => (
-        <div class="bg-sand/40 rounded-3xl p-7 border border-border/50">
-          <h4 class="display italic text-xl text-ink">{m.name}</h4>
-          <p class="mt-3 text-[0.95rem] text-ink-muted leading-[1.65]">{m.description}</p>
+        <div>
+          <h3 class="display text-3xl md:text-4xl">Massagen</h3>
+          <p class="text-sm text-ink-muted mt-2">Zwei Wege, körperliche und energetische Blockaden zu lösen</p>
         </div>
-      ))}
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7">
+        {massagen.map((m) => (
+          <li class="border-l-2 border-eucalyptus/40 pl-5">
+            <h4 class="display italic text-xl text-ink">{m.name}</h4>
+            <p class="mt-1.5 text-[0.95rem] text-ink-muted leading-[1.65]">{m.description}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 

@@ -1,0 +1,106 @@
+---
+---
+
+<section id="somai-flow" class="relative section-pad overflow-hidden">
+  <!-- Subtle blush glow, top-right -->
+  <div
+    class="absolute top-[10%] right-[-200px] w-[480px] h-[480px] rounded-full opacity-[0.10] pointer-events-none"
+    style="background: radial-gradient(circle, var(--color-blush) 0%, transparent 65%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Soft eucalyptus glow, bottom-left -->
+  <div
+    class="absolute bottom-[-220px] left-[-200px] w-[560px] h-[560px] rounded-full opacity-[0.13] pointer-events-none"
+    style="background: radial-gradient(circle, var(--color-eucalyptus) 0%, transparent 60%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-[1320px] mx-auto px-6 md:px-8">
+    <!-- Card wrapper (md+ only) -->
+    <div class="md:bg-card md:rounded-[36px] md:shadow-medium md:border md:border-border/60 md:px-12 lg:px-20 md:py-14 lg:py-16">
+
+      <!-- Asymmetric 2-column: prose (left) · termin-card (right) -->
+      <div class="md:grid md:grid-cols-[1fr_minmax(0,22rem)] md:gap-x-12 lg:gap-x-20 md:items-center">
+
+        <!-- LEFT — Prose flow -->
+        <div class="text-center md:text-left">
+          <p class="pill-label">Wöchentlicher Somai-Flow</p>
+
+          <h2 class="display text-[2.125rem] sm:text-[2.5rem] md:text-[2.5rem] lg:text-[3rem] leading-[1.08] mt-5">
+            Fliesse in dein<br />
+            <span class="key-word">Wochenende</span>.
+          </h2>
+
+          <p class="mt-6 text-lg italic text-ink-muted leading-[1.5] max-w-xl mx-auto md:mx-0" style="font-family: var(--font-display);">
+            Lasse den Stress der Woche los und sammle deine ur-eigene Energie für ein erfülltes Wochenende.
+          </p>
+
+          <p class="mt-7 text-base text-ink-muted leading-[1.7] max-w-md mx-auto md:mx-0">
+            Löse Verspannungen und Blockaden und empfange die Verbindung zu dir. Der Fokus liegt auf erforschender Körperwahrnehmung, Faszien- und Nervensystemarbeit, Blockaden und chronische Verspannungen auflösen.
+          </p>
+        </div>
+
+        <!-- RIGHT — Composite Termin-Card (Zeit + Ort) -->
+        <aside
+          class="mt-12 md:mt-0 mx-auto md:mx-0 md:justify-self-end w-full max-w-[20rem] bg-sand rounded-[28px] px-8 py-8 lg:px-9 lg:py-9 shadow-soft border border-border/60"
+          style="transform: rotate(1deg);"
+        >
+          <!-- Zeit -->
+          <div class="text-center">
+            <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium">Freitags</p>
+            <p class="display text-[2rem] lg:text-[2.25rem] leading-[1.05] mt-2 whitespace-nowrap">
+              15:30 — 17:00
+            </p>
+            <p class="text-xs text-ink-muted mt-2 italic" style="font-family: var(--font-display);">
+              90 Minuten nur für dich!
+            </p>
+          </div>
+
+          <!-- Hairline -->
+          <div class="my-6 h-px bg-eucalyptus/30" aria-hidden="true"></div>
+
+          <!-- Ort -->
+          <div class="flex gap-3 text-left">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="text-eucalyptus flex-shrink-0 mt-0.5" aria-hidden="true">
+              <path d="M24 6 C 16 6, 10 12, 10 20 C 10 28, 24 42, 24 42 C 24 42, 38 28, 38 20 C 38 12, 32 6, 24 6 Z" />
+              <circle cx="24" cy="20" r="5" />
+            </svg>
+            <div>
+              <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium">Wo</p>
+              <p class="display text-[1.1rem] leading-snug mt-1.5">Physio-Bereich, UG</p>
+              <p class="text-sm text-ink-muted mt-1 leading-[1.55]">Ehem. Krankenhaus · Riedlingen</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Divider between main content and footer (desktop only) -->
+      <div class="hidden md:block mt-12 h-px bg-border/50" aria-hidden="true"></div>
+
+      <!-- Footer: Poetic line + CTA -->
+      <div class="mt-14 md:mt-10 text-center">
+        <p class="display italic text-[1.25rem] md:text-[1.35rem] text-ink leading-[1.4]">
+          Bevor das Wochenende beginnt.
+        </p>
+
+        <div class="mt-7 md:mt-7 flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-5">
+          <a href="#kontakt" class="btn-primary">
+            Freitag dabei sein
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+          <a href="#kontakt" class="text-sm text-eucalyptus-deep hover:text-ink transition-colors">
+            Falls Freitag nicht passt — schreib mir →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Misty bottom transition -->
+  <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-b from-transparent to-canvas pointer-events-none" aria-hidden="true"></div>
+</section>
