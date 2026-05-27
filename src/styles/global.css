@@ -110,7 +110,7 @@
 
   /* Sections */
   .section-pad { padding-block: 6rem; }
-  @media (min-width: 768px) { .section-pad { padding-block: 8rem; } }
+  @media (min-width: 768px) { .section-pad { padding-block: 6rem; } }
 
   /* Display Headlines */
   .display {
