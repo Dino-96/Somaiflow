@@ -130,6 +130,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    position: relative;
     background: var(--color-sky);
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -142,6 +143,19 @@
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba(167, 198, 230, 0.55);
+    animation: btn-pulse 3s ease-out 2s infinite;
+    pointer-events: none;
+  }
+  .btn-primary:hover::after {
+    animation-play-state: paused;
+    opacity: 0;
+  }
   .btn-primary:hover {
     background: var(--color-sky-deep);
     transform: translateY(-1px);
@@ -150,6 +164,12 @@
   .btn-primary:focus-visible {
     outline: 2px solid var(--color-eucalyptus);
     outline-offset: 3px;
+  }
+
+  @keyframes btn-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(167, 198, 230, 0.55); }
+    70%  { box-shadow: 0 0 0 12px rgba(167, 198, 230, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(167, 198, 230, 0); }
   }
 
   .btn-outline {
@@ -195,5 +215,20 @@
   .card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-medium);
+  }
+
+  /* Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 }
