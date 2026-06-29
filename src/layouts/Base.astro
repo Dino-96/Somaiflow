@@ -42,20 +42,22 @@ const localBusiness = {
     latitude: 48.161294,
     longitude: 9.48000,
   },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Wednesday',
-      opens: '06:30',
-      closes: '07:15',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Friday',
-      opens: '15:30',
-      closes: '17:00',
-    },
-  ],
+  // Sommerpause bis September 2026: Kurszeiten aus den strukturierten Daten (Google) entfernt.
+  // Zum Reaktivieren im September einfach den folgenden Block wieder einkommentieren.
+  // openingHoursSpecification: [
+  //   {
+  //     '@type': 'OpeningHoursSpecification',
+  //     dayOfWeek: 'Wednesday',
+  //     opens: '06:30',
+  //     closes: '07:15',
+  //   },
+  //   {
+  //     '@type': 'OpeningHoursSpecification',
+  //     dayOfWeek: 'Friday',
+  //     opens: '15:30',
+  //     closes: '17:00',
+  //   },
+  // ],
   priceRange: 'Spendenbasis',
   inLanguage: 'de-DE',
   image: ogImage,

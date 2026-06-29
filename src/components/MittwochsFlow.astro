@@ -1,7 +1,7 @@
 ---
 ---
 
-<section id="mittwochs-flow" class="relative section-pad pb-10 md:pb-12 overflow-hidden reveal">
+<section id="mittwochs-flow" class="relative section-pad pt-12 md:pt-24 pb-12 overflow-hidden reveal">
   <!-- Subtle eucalyptus glow, top-left -->
   <div
     class="absolute top-[10%] left-[-200px] w-[480px] h-[480px] rounded-full opacity-[0.10] pointer-events-none"
@@ -42,37 +42,30 @@
           </p>
         </div>
 
-        <!-- RIGHT — Composite Termin-Card (Zeit + Ort) -->
+        <!-- RIGHT — Sommerpause-Hinweis (ersetzt die Termin-Karte bis September 2026) -->
+        <!-- Reaktivieren im September: Original-Termin = Mittwochs 06:30 bis 07:15, 45 Minuten, Ort Physio-Bereich UG, Riedlingen. Vollstaendige Original-Karte im git-Stand vor der Pause. -->
         <aside
           class="mt-12 md:mt-0 mx-auto md:mx-0 md:justify-self-end w-full max-w-[20rem] bg-sand rounded-[28px] px-8 py-8 lg:px-9 lg:py-9 shadow-soft border border-border/60"
           style="transform: rotate(-2deg);"
         >
-          <!-- Zeit -->
+          <!-- Pause -->
           <div class="text-center">
-            <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium">Mittwochs</p>
-            <p class="display text-[2rem] lg:text-[2.25rem] leading-[1.05] mt-2 whitespace-nowrap">
-              06:30 — 07:15
+            <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium">Sommerpause</p>
+            <p class="display text-[2rem] lg:text-[2.25rem] leading-[1.05] mt-2">
+              Bis September
             </p>
             <p class="text-xs text-ink-muted mt-2 italic" style="font-family: var(--font-display);">
-              45 Minuten im Morgenlicht.
+              Die Kurse machen eine Pause.
             </p>
           </div>
 
           <!-- Hairline -->
           <div class="my-6 h-px bg-eucalyptus/30" aria-hidden="true"></div>
 
-          <!-- Ort -->
-          <div class="flex gap-3 text-left">
-            <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="text-eucalyptus flex-shrink-0 mt-0.5" aria-hidden="true">
-              <path d="M24 6 C 16 6, 10 12, 10 20 C 10 28, 24 42, 24 42 C 24 42, 38 28, 38 20 C 38 12, 32 6, 24 6 Z" />
-              <circle cx="24" cy="20" r="5" />
-            </svg>
-            <div>
-              <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium">Wo</p>
-              <p class="display text-[1.1rem] leading-snug mt-1.5">Physio-Bereich, UG</p>
-              <p class="text-sm text-ink-muted mt-1 leading-[1.55]">Ehem. Krankenhaus · Riedlingen</p>
-            </div>
-          </div>
+          <!-- Kontakt-Einladung -->
+          <p class="text-sm text-ink-muted leading-[1.6] text-center">
+            Im Herbst geht es weiter. <a href="#kontakt" class="text-eucalyptus-deep hover:text-ink underline underline-offset-2 transition-colors">Schreib mir</a> und ich sag dir Bescheid, sobald es wieder losgeht.
+          </p>
         </aside>
       </div>
 
@@ -87,14 +80,14 @@
 
         <div class="mt-7 md:mt-7 flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-5">
           <a href="#kontakt" class="btn-primary">
-            Mittwoch dabei sein
+            Für September vormerken
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="13 6 19 12 13 18" />
             </svg>
           </a>
           <a href="#kontakt" class="text-sm text-eucalyptus-deep hover:text-ink transition-colors">
-            Falls Mittwoch nicht passt — schreib mir →
+            Oder schreib mir einfach →
           </a>
         </div>
       </div>
