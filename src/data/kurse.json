@@ -3,7 +3,7 @@
   "headline": "Komm in den *Fluss*.",
   "intro": "Wöchentliche Flows in Riedlingen. Ein lebendiger Wechsel zwischen Kraft und Loslassen.",
   "sommerpause": {
-    "aktiv": true,
+    "aktiv": false,
     "label": "Sommerpause",
     "text": "Die Kurse machen gerade Pause und starten in Kürze wieder. [Schreib mir](#kontakt), dann sag ich dir Bescheid, sobald es losgeht.",
     "button": "Für den Neustart vormerken"
