@@ -6,8 +6,8 @@ import { rich } from '../lib/text';
 const stimmen = daten.stimmen;
 
 const foto = {
-  src: '/stimmen-meditation.jpg',
-  alt: 'Simone sitzt im Lotussitz auf einer Matte unter blauem Himmel, umgeben von Sträuchern',
+  src: '/stimmen-gruppe.jpg',
+  alt: 'Gemeinsame Meditation in einer offenen Holzhalle im Morgenlicht, Simone in der Mitte',
 };
 ---
 
@@ -24,8 +24,8 @@ const foto = {
 
       <!-- Foto links, leicht gekippt -->
       <div class="md:col-span-5 relative">
-        <figure class="relative aspect-[3/4] max-w-md mx-auto rounded-[28px] overflow-hidden shadow-medium border border-border/40 rotate-[-1.5deg]">
-          <img src={foto.src} alt={foto.alt} width="1200" height="1600" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
+        <figure class="relative aspect-[4/3] md:aspect-[5/4] mx-auto rounded-[28px] overflow-hidden shadow-medium border border-border/40 rotate-[-1.5deg]">
+          <img src={foto.src} alt={foto.alt} width="1200" height="900" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
         </figure>
         <!-- Schwebendes Oval -->
         <div class="absolute -bottom-6 right-2 md:right-0 lg:-right-4 bg-sand rounded-full px-6 py-5 shadow-soft border border-border/60 text-center rotate-[2deg]">
