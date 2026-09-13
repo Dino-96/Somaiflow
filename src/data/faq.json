@@ -1,0 +1,30 @@
+{
+  "label": "Fragen",
+  "headline": "Gut zu *wissen*.",
+  "fragen": [
+    {
+      "frage": "Ich habe noch nie Yoga gemacht. Kann ich trotzdem kommen?",
+      "antwort": "Ja. Die Kurse sind für alle Level offen. Du machst, was dir gut tut, und lässt weg, was sich nicht stimmig anfühlt."
+    },
+    {
+      "frage": "Was soll ich mitbringen?",
+      "antwort": "Bequeme Kleidung, in der du dich bewegen kannst, und wenn du hast, deine eigene Matte. Eine Decke oder ein Kissen sind für Yin und Klang angenehm. Frag einfach nach, wenn dir etwas fehlt."
+    },
+    {
+      "frage": "Wie funktioniert Spenden- und Tauschbasis?",
+      "antwort": "Es gibt keinen festen Preis. Du gibst, was für dich stimmig ist, als Spende oder als Tausch gegen etwas, das du kannst oder hast. Sprich mich einfach an."
+    },
+    {
+      "frage": "Muss ich mich anmelden?",
+      "antwort": "Eine kurze Nachricht vorab hilft mir bei der Planung, vor allem wenn du zum ersten Mal kommst. Schreib mir einfach über das Kontaktformular."
+    },
+    {
+      "frage": "Wo finden die Kurse statt?",
+      "antwort": "Im Physio-Bereich im Untergeschoss des ehemaligen Krankenhauses in Riedlingen. Die Karte weiter unten zeigt dir den Weg."
+    },
+    {
+      "frage": "Gibt es die Angebote auch online?",
+      "antwort": "Ja, einzelne Angebote wie Auftritts- und Sprechtraining oder Pranayam sind auch online möglich. Frag einfach an."
+    }
+  ]
+}

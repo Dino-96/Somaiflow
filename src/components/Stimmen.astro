@@ -1,14 +1,9 @@
 ---
-const stimmen = [
-  {
-    text: 'Komplett auseinandergepuzzelt und wieder zusammengebaut. Jetzt fühle ich mich wie ein neuer Mensch.',
-    name: 'Eine Freundin',
-    kontext: 'nach der Thai-Yoga-Massage',
-  },
-  // Weitere Stimmen hier ergänzen (Simone fragt Teilnehmerinnen):
-  // { text: '…', name: 'Vorname', kontext: 'Mittwochs-Flow' },
-  // { text: '…', name: 'Vorname', kontext: 'Soundhealing' },
-];
+// Texte kommen aus src/data/stimmen.json (im CMS: "12 · Stimmen"). Dort neue Stimmen ergänzen.
+import daten from '../data/stimmen.json';
+import { rich } from '../lib/text';
+
+const stimmen = daten.stimmen;
 ---
 
 <section id="stimmen" class="relative py-12 md:py-24 overflow-hidden reveal">
@@ -22,10 +17,11 @@ const stimmen = [
   <div class="container-wide relative">
     <!-- Section header -->
     <div class="text-center max-w-2xl mx-auto">
-      <p class="pill-label">Stimmen</p>
-      <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">
-        Was andere <span class="italic">mitnehmen</span>.
-      </h2>
+      <p class="pill-label">{daten.label}</p>
+      <h2
+        class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4"
+        set:html={rich(daten.headline, { em: 'italic' })}
+      />
     </div>
 
     <!-- Quotes: centers with 1, 2 or 3 entries -->

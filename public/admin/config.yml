@@ -215,3 +215,34 @@ collections:
         fields:
           - { name: titel, label: Seitentitel (Browser-Tab & Google), widget: string }
           - { name: beschreibung, label: Beschreibung (Google-Snippet, ca. 150 Zeichen), widget: text }
+
+      - name: faq
+        label: 11 · Fragen (FAQ)
+        file: src/data/faq.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: '*Wort* wird kursiv gesetzt.' }
+          - name: fragen
+            label: Fragen und Antworten
+            label_singular: Frage
+            widget: list
+            hint: Die erste Frage ist auf der Seite aufgeklappt. Reihenfolge per Ziehen ändern.
+            fields:
+              - { name: frage, label: Frage, widget: string }
+              - { name: antwort, label: Antwort, widget: text }
+
+      - name: stimmen
+        label: 12 · Stimmen
+        file: src/data/stimmen.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: '*Wort* wird kursiv gesetzt.' }
+          - name: stimmen
+            label: Stimmen
+            label_singular: Stimme
+            widget: list
+            hint: Bis zu drei Stimmen stehen nebeneinander, mehr rutschen in die nächste Reihe.
+            fields:
+              - { name: text, label: Zitat, widget: text }
+              - { name: name, label: Name (z. B. Vorname), widget: string }
+              - { name: kontext, label: Zusatz (z. B. Mittwochs-Flow), widget: string, required: false }

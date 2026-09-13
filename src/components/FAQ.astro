@@ -1,19 +1,9 @@
 ---
-// Antworten von Simone bestätigen lassen
-const fragen = [
-  { q: 'Ich habe noch nie Yoga gemacht. Kann ich trotzdem kommen?',
-    a: 'Ja. Die Kurse sind für alle Level offen. Du machst, was dir gut tut, und lässt weg, was sich nicht stimmig anfühlt.' },
-  { q: 'Was soll ich mitbringen?',
-    a: 'Bequeme Kleidung, in der du dich bewegen kannst, und wenn du hast, deine eigene Matte. Eine Decke oder ein Kissen sind für Yin und Klang angenehm. Frag einfach nach, wenn dir etwas fehlt.' },
-  { q: 'Wie funktioniert Spenden- und Tauschbasis?',
-    a: 'Es gibt keinen festen Preis. Du gibst, was für dich stimmig ist, als Spende oder als Tausch gegen etwas, das du kannst oder hast. Sprich mich einfach an.' },
-  { q: 'Muss ich mich anmelden?',
-    a: 'Eine kurze Nachricht vorab hilft mir bei der Planung, vor allem wenn du zum ersten Mal kommst. Schreib mir einfach über das Kontaktformular.' },
-  { q: 'Wo finden die Kurse statt?',
-    a: 'Im Physio-Bereich im Untergeschoss des ehemaligen Krankenhauses in Riedlingen. Die Karte weiter unten zeigt dir den Weg.' },
-  { q: 'Gibt es die Angebote auch online?',
-    a: 'Ja, einzelne Angebote wie Auftritts- und Sprechtraining oder Pranayam sind auch online möglich. Frag einfach an.' },
-];
+// Texte kommen aus src/data/faq.json (im CMS: "11 · Fragen (FAQ)").
+import faq from '../data/faq.json';
+import { rich } from '../lib/text';
+
+const fragen = faq.fragen.map((f) => ({ q: f.frage, a: f.antwort }));
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -74,10 +64,11 @@ const faqSchema = {
   <div class="container-content relative">
     <!-- Section header -->
     <div class="max-w-2xl">
-      <p class="pill-label">Fragen</p>
-      <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">
-        Gut zu <span class="italic">wissen</span>.
-      </h2>
+      <p class="pill-label">{faq.label}</p>
+      <h2
+        class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4"
+        set:html={rich(faq.headline, { em: 'italic' })}
+      />
     </div>
 
     <!-- Accordion -->
