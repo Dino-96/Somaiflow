@@ -4,9 +4,34 @@ import { rich } from '../lib/text';
 
 // Mandala backdrop: 16-petal rosette + 3 concentric rings
 const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
+
+// Schwebende Fotos links und rechts vom Zitat (Composition Pattern C aus BRAND.md)
+const fotoLinks = {
+  src: '/philosophie-meditation.jpg',
+  alt: 'Simone sitzt in Meditation in einer offenen Holzhalle im warmen Morgenlicht',
+};
+const fotoRechts = {
+  src: '/philosophie-nebel.jpg',
+  alt: 'Nebel zieht durch einen tropischen Wald mit Bananenblättern',
+};
 ---
 
-<section id="philosophie" class="relative pt-44 pb-24 overflow-hidden reveal">
+<style>
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+    50%      { transform: translateY(-10px) rotate(var(--tilt)); }
+  }
+  .float-photo {
+    animation: float-slow 7s ease-in-out infinite;
+    transform: rotate(var(--tilt));
+  }
+  .float-photo.delay { animation-delay: -3.5s; }
+  @media (prefers-reduced-motion: reduce) {
+    .float-photo { animation: none; }
+  }
+</style>
+
+<section id="philosophie" class="relative pt-16 md:pt-32 pb-16 md:pb-28 overflow-hidden reveal">
   <!-- Soft ivory→sand gradient base -->
   <div class="absolute inset-0 bg-gradient-to-b from-canvas via-sand/30 to-canvas pointer-events-none" aria-hidden="true"></div>
 
@@ -14,18 +39,16 @@ const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
   <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
     <svg
       viewBox="0 0 400 400"
-      class="w-[min(700px,90vw)] aspect-square text-eucalyptus opacity-[0.16]"
+      class="w-[min(760px,90vw)] aspect-square text-eucalyptus opacity-[0.18]"
       fill="none"
       stroke="currentColor"
       stroke-width="0.5"
       stroke-linecap="round"
     >
       <g transform="translate(200 200)">
-        <!-- 3 concentric rings -->
         <circle r="60" />
         <circle r="115" />
         <circle r="180" />
-        <!-- inner dotted ring -->
         {Array.from({ length: 24 }, (_, i) => i * 15).map((a) => (
           <circle
             cx={Math.cos((a * Math.PI) / 180) * 88}
@@ -34,42 +57,59 @@ const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
             fill="currentColor"
           />
         ))}
-        <!-- 16 petals -->
         {petals.map((a) => (
           <g transform={`rotate(${a})`}>
             <path d="M 0 -60 C -22 -90, -22 -135, 0 -180 C 22 -135, 22 -90, 0 -60 Z" />
           </g>
         ))}
-        <!-- 8 short inner petals offset -->
         {Array.from({ length: 8 }, (_, i) => i * 45 + 22.5).map((a) => (
           <g transform={`rotate(${a})`} opacity="0.7">
             <path d="M 0 -10 C -10 -25, -10 -45, 0 -60 C 10 -45, 10 -25, 0 -10 Z" />
           </g>
         ))}
-        <!-- center seed -->
         <circle r="6" />
         <circle r="14" />
       </g>
     </svg>
   </div>
 
-  <!-- Quote -->
-  <div class="container-content relative text-center">
-    <p class="pill-label">{philosophie.label}</p>
-    <blockquote class="mt-8">
-      <p
-        class="display text-[1.75rem] sm:text-[2.25rem] md:text-[2.875rem] lg:text-[3.25rem] leading-[1.18] text-ink italic"
-        set:html={rich(philosophie.zitat, { em: 'not-italic key-word', br: 'hidden md:block' })}
-      />
-    </blockquote>
+  <div class="container-wide relative">
+    <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-10 items-center">
 
-    <!-- Decorative divider -->
-    <div class="mt-10 flex items-center justify-center gap-3 text-eucalyptus" aria-hidden="true">
-      <span class="w-12 h-px bg-current opacity-50"></span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M12 4 C 8 8, 8 16, 12 20 C 16 16, 16 8, 12 4 Z" />
-      </svg>
-      <span class="w-12 h-px bg-current opacity-50"></span>
+      <!-- Foto links (Querformat), auf Mobile unten links -->
+      <figure class="order-2 md:order-1 col-span-6 md:col-span-3 md:mt-24 float-photo" style="--tilt: -2.5deg;">
+        <div class="rounded-[24px] overflow-hidden shadow-medium border border-border/40 aspect-[4/3]">
+          <img src={fotoLinks.src} alt={fotoLinks.alt} width="900" height="675" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+
+      <!-- Zitat -->
+      <div class="order-1 md:order-2 col-span-12 md:col-span-6 text-center">
+        <p class="pill-label">{philosophie.label}</p>
+        <blockquote class="mt-8">
+          <p
+            class="display text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[3rem] leading-[1.18] text-ink italic"
+            set:html={rich(philosophie.zitat, { em: 'not-italic key-word', br: 'hidden md:block' })}
+          />
+        </blockquote>
+
+        <!-- Decorative divider -->
+        <div class="mt-10 flex items-center justify-center gap-3 text-eucalyptus" aria-hidden="true">
+          <span class="w-12 h-px bg-current opacity-50"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 4 C 8 8, 8 16, 12 20 C 16 16, 16 8, 12 4 Z" />
+          </svg>
+          <span class="w-12 h-px bg-current opacity-50"></span>
+        </div>
+      </div>
+
+      <!-- Foto rechts (Hochformat), auf Mobile unten rechts -->
+      <figure class="order-3 col-span-6 md:col-span-3 md:-mt-20 float-photo delay" style="--tilt: 2deg;">
+        <div class="rounded-[24px] overflow-hidden shadow-medium border border-border/40 aspect-[3/4]">
+          <img src={fotoRechts.src} alt={fotoRechts.alt} width="1000" height="1333" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+
     </div>
   </div>
 </section>
