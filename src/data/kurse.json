@@ -1,0 +1,37 @@
+{
+  "sommerpause": {
+    "aktiv": true,
+    "label": "Sommerpause",
+    "titel": "Bis September",
+    "hinweis": "Die Kurse machen eine Pause.",
+    "text": "Im Herbst geht es weiter. [Schreib mir](#kontakt) und ich sag dir Bescheid, sobald es wieder losgeht.",
+    "button": "Für September vormerken",
+    "link": "Oder schreib mir einfach"
+  },
+  "mittwoch": {
+    "label": "Wöchentlicher Flow",
+    "headline": "Komm mittwochs\nin den *Fluss*.",
+    "intro": "Ein lebendiger Flow zwischen Kraft und Loslassen — inspiriert von Vinyasa, Hatha und Yin.",
+    "text": "Wir bewegen uns im Fluss unserer Energie, finden Tiefe in der Atmung und schenken Körper und Seele Raum.",
+    "tag": "Mittwochs",
+    "von": "06:30",
+    "bis": "07:15",
+    "dauer": "45 Minuten im Morgenlicht.",
+    "schlusszeile": "Bevor der Tag laut wird.",
+    "button": "Mittwoch dabei sein",
+    "link": "Falls Mittwoch nicht passt — schreib mir"
+  },
+  "freitag": {
+    "label": "Wöchentlicher Somai-Flow",
+    "headline": "Fliesse in dein\n*Wochenende*.",
+    "intro": "Lasse den Stress der Woche los und sammle deine ur-eigene Energie für ein erfülltes Wochenende.",
+    "text": "Im Vinyasa, Yin und Sound-Flow lösen wir Verspannungen und Blockaden.\nFliesse durch dein Nervensystem und dein Fasziengewebe.\nUnser Fokus liegt auf somatisch erforschender Körperwahrnehmung.",
+    "tag": "Freitags",
+    "von": "15:30",
+    "bis": "17:00",
+    "dauer": "90 Minuten nur für dich!",
+    "schlusszeile": "Bevor das Wochenende beginnt.",
+    "button": "Freitag dabei sein",
+    "link": "Falls Freitag nicht passt — schreib mir"
+  }
+}

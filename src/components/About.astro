@@ -1,15 +1,20 @@
 ---
+import about from '../data/ueber-mich.json';
+import { rich } from '../lib/text';
+
 // Values float around the painted lotus — placed on cream areas only,
 // so they never collide with the black brushstrokes.
 // Mobile: pulled inside the box so nothing gets clipped. Desktop: floats outside the figure.
-const values = [
-  { label: 'präsent',    pos: 'left-[14%] top-[5%]',                     rotate: -2 },
-  { label: 'authentisch',    pos: 'left-[86%] top-[5%]',                     rotate:  2 },
-  { label: 'zugewandt',     pos: 'left-[12%] md:left-[-2%] top-[40%]',      rotate: -1 },
-  { label: 'embodied',      pos: 'left-[88%] md:left-[102%] top-[40%]',     rotate:  1 },
-  { label: 'entschleunigt', pos: 'left-[30%] top-[101%] md:top-[106%]',     rotate: -2 },
-  { label: 'tief verbunden',pos: 'left-[70%] top-[101%] md:top-[106%]',     rotate:  2 },
+// Die Wörter selbst kommen aus src/data/ueber-mich.json (werte), die Positionen bleiben hier.
+const positions = [
+  { pos: 'left-[14%] top-[5%]',                     rotate: -2 },
+  { pos: 'left-[86%] top-[5%]',                     rotate:  2 },
+  { pos: 'left-[12%] md:left-[-2%] top-[40%]',      rotate: -1 },
+  { pos: 'left-[88%] md:left-[102%] top-[40%]',     rotate:  1 },
+  { pos: 'left-[30%] top-[101%] md:top-[106%]',     rotate: -2 },
+  { pos: 'left-[70%] top-[101%] md:top-[106%]',     rotate:  2 },
 ];
+const values = positions.map((p, i) => ({ ...p, label: about.werte[i] })).filter((v) => v.label);
 ---
 
 <section id="ueber-mich" class="relative section-pad overflow-hidden reveal">
@@ -22,7 +27,7 @@ const values = [
           <figure class="absolute inset-0 overflow-hidden">
             <img
               src="/ueber-mich.jpg"
-              alt="Simone Braun, Rückansicht in farbigem Sarong, mit handgemaltem Lotus im Hintergrund"
+              alt={about.bildBeschreibung}
               class="absolute inset-0 w-full h-full object-contain"
               loading="lazy"
               decoding="async"
@@ -49,28 +54,24 @@ const values = [
 
       <!-- Right: Headline + Bio + CTA -->
       <div class="col-span-1 md:col-span-6">
-        <p class="pill-label">Über mich</p>
-        <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">
-          Willkommen auf dem<br />
-          Weg in deinen<br />
-          <span class="italic">energetischen Fluss</span>.
-        </h2>
+        <p class="pill-label">{about.label}</p>
+        <h2
+          class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4"
+          set:html={rich(about.headline, { em: 'italic' })}
+        />
 
         <div class="mt-8 space-y-5 max-w-[36em] text-ink-muted leading-[1.7]">
-          <p>
-            Ich bin <span class="text-ink">Simone Braun</span> — zertifizierte Yogalehrerin (500 h) mit Ausbildungen in Ayurveda-Marma, Thai-Yoga-Massage und Soundhealing. Lehrerin und Theaterpädagogin.
-          </p>
-          <p>
-            Durch Yoga, Pranayam, Soundhealing, Massagen und Impuls-, Sprech- und Auftrittstraining lassen wir alten Ballast los — um das Essentielle wiederzufinden, mit uns selbst in Kontakt zu treten und bei uns anzukommen.
-          </p>
+          {about.absaetze.map((absatz) => (
+            <p set:html={rich(absatz, { em: 'text-ink' })} />
+          ))}
         </div>
 
         <p class="mt-6 text-sm italic text-blush" style="font-family: var(--font-display);">
-          Auf Spenden- und Tauschbasis.
+          {about.fussnote}
         </p>
 
         <a href="#angebote" class="btn-outline mt-10">
-          Zu den Angeboten
+          {about.button}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="13 6 19 12 13 18" />

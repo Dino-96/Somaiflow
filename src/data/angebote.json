@@ -1,0 +1,33 @@
+{
+  "label": "Angebote",
+  "headline": "Gebe dich dem\n*GlowFlow* hin.",
+  "intro": "Mal langsam, mal schnell. Mal leicht, mal anspruchsvoll. Was passt, findet sich.",
+  "yoga": {
+    "titel": "Yoga",
+    "untertitel": "Sechs Wege in deinen Fluss",
+    "liste": [
+      { "name": "Hatha", "text": "Ruhig und stetig — die Mutter aller Yoga-Arten. Hält dich und erneuert deinen Energiefluss." },
+      { "name": "Ashtanga", "text": "Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer." },
+      { "name": "Yin Yoga", "text": "Die Zeit steht still und du darfst dich ihr hingeben. Gefühle loslassen, Blockaden auflösen." },
+      { "name": "Vinyasa", "text": "Flows der Stärkung, Dehnung, des Loslassens — oder einer bestimmten Peak Pose. Immer im Fluss." },
+      { "name": "Pranayam", "text": "Uralte Atemtechniken aus den vedischen Schriften. Energie ausgleichen, aktivieren, beruhigen." },
+      { "name": "Meditation & Mudras", "text": "Das geheime Herzstück der Yoga-Philosophie. Ausgeglichenheit und Stärke durch das Inne-Halten." }
+    ]
+  },
+  "soundhealing": {
+    "titel": "Soundhealing",
+    "text": "Tibetische Klangschalen wirken auf das Nervensystem. Hilft bei Rücken-/Schulterblockaden, Migräne, Unausgeglichenheit, Schlaflosigkeit — wie auch bei Antriebs- und Energielosigkeit."
+  },
+  "auftritt": {
+    "titel": "Auftritt & Stimme",
+    "text": "Mit theaterpädagogischen Methoden stärkst du dein Selbstvertrauen und entwickelst deine Aussenwirkung aus innerer Verbindung heraus. Nervosität wird zur Ausstrahlung."
+  },
+  "massagen": {
+    "titel": "Massagen",
+    "untertitel": "Zwei Wege, körperliche und energetische Blockaden zu lösen",
+    "liste": [
+      { "name": "Ayurveda- & Marmapunkt-Massage", "text": "Durch die geheimen Schlüsselpunkte der alten vedischen Schriften löst die ayurvedische Massage Verspannungen und Energieblockaden." },
+      { "name": "Thai-Yoga-Massage", "text": "Von sanft bis sehr intensiv. „Komplett auseinandergepuzzelt und wieder zusammengebaut. Jetzt fühle ich mich wie ein neuer Mensch.\" — Zitat einer Freundin." }
+    ]
+  }
+}

@@ -1,4 +1,7 @@
 ---
+import philosophie from '../data/philosophie.json';
+import { rich } from '../lib/text';
+
 // Mandala backdrop: 16-petal rosette + 3 concentric rings
 const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
 ---
@@ -52,12 +55,12 @@ const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
 
   <!-- Quote -->
   <div class="container-content relative text-center">
-    <p class="pill-label">Philosophie</p>
+    <p class="pill-label">{philosophie.label}</p>
     <blockquote class="mt-8">
-      <p class="display text-[1.75rem] sm:text-[2.25rem] md:text-[2.875rem] lg:text-[3.25rem] leading-[1.18] text-ink italic">
-        „Wir sind hier, um uns in voller <span class="not-italic key-word">Präsenz</span> in diese Realität hineinzubegeben, einzutauchen, Teil zu sein —<br class="hidden md:block" />
-        in jedem Moment."
-      </p>
+      <p
+        class="display text-[1.75rem] sm:text-[2.25rem] md:text-[2.875rem] lg:text-[3.25rem] leading-[1.18] text-ink italic"
+        set:html={rich(philosophie.zitat, { em: 'not-italic key-word', br: 'hidden md:block' })}
+      />
     </blockquote>
 
     <!-- Decorative divider -->

@@ -1,0 +1,232 @@
+# Sveltia CMS Konfiguration für somaiflow.de
+# Doku: https://sveltiacms.app/en/docs
+#
+# Ablauf: Simone meldet sich unter https://somaiflow.de/admin/ mit ihrem GitHub-Konto an.
+# Jede Änderung wird als Commit in das Repo geschrieben, Vercel baut die Seite danach
+# automatisch neu (ca. 1 Minute).
+
+backend:
+  name: github
+  repo: Dino-96/Somaiflow
+  branch: main
+  # Der Login läuft über zwei kleine Routen der Website selbst (src/pages/auth.ts + callback.ts),
+  # kein externer Dienst nötig. base_url = die Website, auth_endpoint = Pfad der Login-Route.
+  base_url: https://somaiflow.de
+  auth_endpoint: auth
+  commit_messages:
+    update: 'Text geändert: {{collection}} / {{slug}}'
+    create: 'Neu angelegt: {{collection}} / {{slug}}'
+    delete: 'Gelöscht: {{collection}} / {{slug}}'
+    uploadMedia: 'Bild hochgeladen: {{path}}'
+    deleteMedia: 'Bild gelöscht: {{path}}'
+
+site_url: https://somaiflow.de
+display_url: https://somaiflow.de
+logo_url: https://somaiflow.de/logo.png
+
+media_folder: public/bilder
+public_folder: /bilder
+
+collections:
+  - name: seite
+    label: Website-Texte
+    description: Alle Texte der Startseite. Nach dem Speichern dauert es etwa eine Minute, bis die Änderung online ist.
+    editor:
+      preview: false
+    files:
+      - name: hero
+        label: 1 · Startbereich (ganz oben)
+        file: src/data/hero.json
+        fields:
+          - { name: headline, label: Große Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+          - name: absaetze
+            label: Einleitungstext
+            widget: list
+            allow_add: true
+            hint: Ein Eintrag = ein Absatz. *Wort* wird farbig hervorgehoben.
+            field: { name: absatz, label: Absatz, widget: text }
+          - { name: button, label: Button-Text, widget: string }
+          - { name: link, label: Text-Link daneben, widget: string }
+          - { name: mantra, label: Mantra im Oval (drei Zeilen), widget: text }
+          - { name: bildBeschreibung, label: Bildbeschreibung (für Screenreader und Google), widget: string }
+
+      - name: kurse
+        label: 2 · Kurse (Mittwoch & Freitag)
+        file: src/data/kurse.json
+        fields:
+          - name: sommerpause
+            label: Pause
+            widget: object
+            collapsed: false
+            fields:
+              - name: aktiv
+                label: Pause aktiv?
+                widget: boolean
+                hint: An = statt der Uhrzeiten wird der Pausen-Hinweis angezeigt. Aus = normale Kurskarten mit Uhrzeit und Ort.
+              - { name: label, label: Kleine Zeile oben, widget: string }
+              - { name: titel, label: Große Zeile, widget: string }
+              - { name: hinweis, label: Kursive Zeile darunter, widget: string }
+              - { name: text, label: Text unter der Linie, widget: text, hint: 'Enter = neue Zeile. *Wort* = hervorgehoben. Link zum Kontakt so schreiben: [Schreib mir](#kontakt)' }
+              - { name: button, label: Button-Text während der Pause, widget: string }
+              - { name: link, label: Text-Link daneben während der Pause, widget: string }
+          - name: mittwoch
+            label: Mittwochs-Flow
+            widget: object
+            collapsed: true
+            fields:
+              - { name: label, label: Kleine Zeile oben, widget: string }
+              - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+              - { name: intro, label: Kursiver Einleitungssatz, widget: text }
+              - { name: text, label: Beschreibung, widget: text, hint: Enter = neue Zeile. }
+              - { name: tag, label: Wochentag (Anzeige), widget: string }
+              - { name: von, label: Beginn (z. B. 06:30), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 06:30'] }
+              - { name: bis, label: Ende (z. B. 07:15), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 07:15'] }
+              - { name: dauer, label: Kleine kursive Zeile unter der Uhrzeit, widget: string }
+              - { name: schlusszeile, label: Poetische Zeile unten, widget: string }
+              - { name: button, label: Button-Text, widget: string }
+              - { name: link, label: Text-Link daneben, widget: string }
+          - name: freitag
+            label: Freitags Somai-Flow
+            widget: object
+            collapsed: true
+            fields:
+              - { name: label, label: Kleine Zeile oben, widget: string }
+              - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+              - { name: intro, label: Kursiver Einleitungssatz, widget: text }
+              - { name: text, label: Beschreibung, widget: text, hint: Enter = neue Zeile. }
+              - { name: tag, label: Wochentag (Anzeige), widget: string }
+              - { name: von, label: Beginn (z. B. 15:30), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 15:30'] }
+              - { name: bis, label: Ende (z. B. 17:00), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 17:00'] }
+              - { name: dauer, label: Kleine kursive Zeile unter der Uhrzeit, widget: string }
+              - { name: schlusszeile, label: Poetische Zeile unten, widget: string }
+              - { name: button, label: Button-Text, widget: string }
+              - { name: link, label: Text-Link daneben, widget: string }
+
+      - name: ueber-mich
+        label: 3 · Über mich
+        file: src/data/ueber-mich.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+          - name: absaetze
+            label: Text über dich
+            widget: list
+            allow_add: true
+            hint: Ein Eintrag = ein Absatz. *Wort* wird dunkler hervorgehoben.
+            field: { name: absatz, label: Absatz, widget: text }
+          - { name: fussnote, label: Kursive Zeile darunter, widget: string }
+          - { name: button, label: Button-Text, widget: string }
+          - name: werte
+            label: Sechs Wörter rund um das Bild
+            widget: list
+            allow_add: false
+            allow_remove: false
+            hint: Genau sechs kurze Wörter, sie schweben um das Lotus-Bild.
+            field: { name: wort, label: Wort, widget: string }
+          - { name: bildBeschreibung, label: Bildbeschreibung (für Screenreader und Google), widget: string }
+
+      - name: angebote
+        label: 4 · Angebote
+        file: src/data/angebote.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+          - { name: intro, label: Kursiver Einleitungssatz, widget: text }
+          - name: yoga
+            label: Karte Yoga
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: untertitel, label: Untertitel, widget: string }
+              - name: liste
+                label: Yoga-Stile
+                widget: list
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: text, label: Beschreibung, widget: text }
+          - name: soundhealing
+            label: Karte Soundhealing
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+          - name: auftritt
+            label: Karte Auftritt & Stimme
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+          - name: massagen
+            label: Karte Massagen
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: untertitel, label: Untertitel, widget: string }
+              - name: liste
+                label: Massagen
+                widget: list
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: text, label: Beschreibung, widget: text }
+
+      - name: philosophie
+        label: 5 · Philosophie (Zitat)
+        file: src/data/philosophie.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: zitat, label: Zitat, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+
+      - name: spenden
+        label: 6 · Spenden- & Tauschbasis
+        file: src/data/spenden.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: '*Wort* wird kursiv gesetzt.' }
+          - { name: text, label: Text, widget: text }
+
+      - name: kontakt
+        label: 7 · Kontakt
+        file: src/data/kontakt.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+          - { name: text, label: Text, widget: text }
+          - { name: name, label: Name auf der Karte, widget: string }
+          - { name: email, label: E-Mail-Adresse, widget: string, hint: Wird auch im Footer und für Google verwendet. }
+          - { name: betreff, label: Vorausgefüllter Betreff der E-Mail, widget: string }
+          - { name: button, label: Button-Text, widget: string }
+          - { name: fussnote, label: Kursive Zeile unten, widget: string }
+
+      - name: standort
+        label: 8 · Standort
+        file: src/data/standort.json
+        fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+          - { name: ortTitel, label: Ort (Zeile 1), widget: string, hint: Erscheint auch auf den Kurskarten und in der Karte. }
+          - { name: ortZeile, label: Ort (Zeile 2), widget: string }
+          - { name: strasse, label: Straße (für Google), widget: string }
+          - { name: plz, label: PLZ, widget: string }
+          - { name: ort, label: Stadt, widget: string }
+          - { name: lat, label: Breitengrad (Karte), widget: number, value_type: float, step: 0.000001 }
+          - { name: lng, label: Längengrad (Karte), widget: number, value_type: float, step: 0.000001 }
+          - { name: routeButton, label: Text des Routen-Links, widget: string }
+
+      - name: footer
+        label: 9 · Fußzeile
+        file: src/data/footer.json
+        fields:
+          - { name: slogan, label: Slogan (zwei Zeilen), widget: text }
+          - { name: copyright, label: Name im Copyright, widget: string }
+          - { name: motto, label: Kurzer Satz rechts unten, widget: string }
+
+      - name: seo
+        label: 10 · Google-Vorschau (Titel & Beschreibung)
+        file: src/data/seo.json
+        fields:
+          - { name: titel, label: Seitentitel (Browser-Tab & Google), widget: string }
+          - { name: beschreibung, label: Beschreibung (Google-Snippet, ca. 150 Zeichen), widget: text }

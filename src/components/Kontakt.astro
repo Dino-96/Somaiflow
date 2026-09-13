@@ -1,6 +1,9 @@
 ---
-const email = 'sbraundeaguirre@web.de';
-const subject = encodeURIComponent('Anfrage über somaiflow.de');
+import kontakt from '../data/kontakt.json';
+import { rich } from '../lib/text';
+
+const email = kontakt.email;
+const subject = encodeURIComponent(kontakt.betreff);
 const body = encodeURIComponent('Liebe Simone,\n\n');
 ---
 
@@ -13,20 +16,20 @@ const body = encodeURIComponent('Liebe Simone,\n\n');
   ></div>
 
   <div class="container-content relative text-center">
-    <p class="pill-label">Kontakt</p>
-    <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mt-4">
-      Lass uns ins<br />
-      <span class="italic">Gespräch</span> kommen.
-    </h2>
+    <p class="pill-label">{kontakt.label}</p>
+    <h2
+      class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mt-4"
+      set:html={rich(kontakt.headline, { em: 'italic' })}
+    />
 
     <p class="mt-6 text-lg text-ink-muted max-w-md mx-auto leading-[1.65]">
-      Schreib mir, wenn du eine Frage hast oder einen Termin vereinbaren möchtest.
+      {kontakt.text}
     </p>
 
     <!-- Contact card -->
     <div class="mt-12 inline-flex flex-col items-center gap-6 bg-card rounded-[28px] px-10 py-10 md:px-14 md:py-12 shadow-soft border border-border/60">
       <div class="flex flex-col items-center gap-1">
-        <span class="display italic text-2xl">Simone Braun</span>
+        <span class="display italic text-2xl">{kontakt.name}</span>
         <a
           href={`mailto:${email}?subject=${subject}&body=${body}`}
           class="text-eucalyptus-deep hover:text-ink transition-colors text-[1.05rem] underline-offset-4 hover:underline"
@@ -39,7 +42,7 @@ const body = encodeURIComponent('Liebe Simone,\n\n');
         href={`mailto:${email}?subject=${subject}&body=${body}`}
         class="btn-primary"
       >
-        Jetzt schreiben
+        {kontakt.button}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M4 6 L 20 6 L 20 18 L 4 18 Z" />
           <polyline points="4 6 12 13 20 6" />
@@ -48,7 +51,7 @@ const body = encodeURIComponent('Liebe Simone,\n\n');
     </div>
 
     <p class="mt-12 text-sm italic text-blush" style="font-family: var(--font-display);">
-      Auf Spenden- und Tauschbasis. Vor Ort und online.
+      {kontakt.fussnote}
     </p>
   </div>
 </section>

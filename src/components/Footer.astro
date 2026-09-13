@@ -1,4 +1,8 @@
 ---
+import footer from '../data/footer.json';
+import kontakt from '../data/kontakt.json';
+import { rich } from '../lib/text';
+
 const year = new Date().getFullYear();
 ---
 
@@ -9,10 +13,11 @@ const year = new Date().getFullYear();
         <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8" loading="lazy" decoding="async" />
         <span class="display italic text-xl">Somai Flow</span>
       </div>
-      <p class="mt-4 italic text-sm text-ink-muted max-w-xs leading-relaxed" style="font-family: var(--font-display);">
-        Yoga. Verbindung. Balance.<br />
-        Für Körper, Geist und Seele.
-      </p>
+      <p
+        class="mt-4 italic text-sm text-ink-muted max-w-xs leading-relaxed"
+        style="font-family: var(--font-display);"
+        set:html={rich(footer.slogan)}
+      />
     </div>
 
     <div>
@@ -27,7 +32,7 @@ const year = new Date().getFullYear();
     <div>
       <p class="pill-label">Kontakt</p>
       <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
-        <li><a href="mailto:sbraundeaguirre@web.de" class="hover:text-ink transition-colors">sbraundeaguirre@web.de</a></li>
+        <li><a href={`mailto:${kontakt.email}`} class="hover:text-ink transition-colors">{kontakt.email}</a></li>
         <li><a href="/impressum" class="hover:text-ink transition-colors">Impressum</a></li>
         <li><a href="/datenschutz" class="hover:text-ink transition-colors">Datenschutz</a></li>
       </ul>
@@ -36,10 +41,10 @@ const year = new Date().getFullYear();
 
   <div class="container-wide mt-14 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-3">
     <p class="text-xs text-ink-subtle">
-      © {year} Dorothee Simone Braun
+      © {year} {footer.copyright}
     </p>
     <p class="text-xs italic text-ink-subtle" style="font-family: var(--font-display);">
-      Diese Praxis lebt vom Tausch.
+      {footer.motto}
     </p>
   </div>
 </footer>

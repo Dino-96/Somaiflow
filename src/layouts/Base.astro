@@ -2,16 +2,17 @@
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import seo from '../data/seo.json';
+import kontakt from '../data/kontakt.json';
+import standort from '../data/standort.json';
+import kurse from '../data/kurse.json';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'Somai Flow — Yoga & Soundhealing in Riedlingen',
-  description = 'Yoga, Soundhealing & Massage von Simone Braun in Riedlingen. Hatha, Vinyasa, Yin Yoga, Klangschalen – auf Spenden- und Tauschbasis.',
-} = Astro.props;
+const { title = seo.titel, description = seo.beschreibung } = Astro.props;
 
 const siteUrl = 'https://somaiflow.de';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
@@ -29,35 +30,28 @@ const localBusiness = {
     jobTitle: 'Yogalehrerin & Soundhealing-Praktikerin',
   },
   url: siteUrl,
-  email: 'sbraundeaguirre@web.de',
+  email: kontakt.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Sebastian-Sailer-Str. 16',
-    addressLocality: 'Riedlingen',
-    postalCode: '88499',
+    streetAddress: standort.strasse,
+    addressLocality: standort.ort,
+    postalCode: standort.plz,
     addressCountry: 'DE',
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 48.161294,
-    longitude: 9.48000,
+    latitude: standort.lat,
+    longitude: standort.lng,
   },
-  // Sommerpause bis September 2026: Kurszeiten aus den strukturierten Daten (Google) entfernt.
-  // Zum Reaktivieren im September einfach den folgenden Block wieder einkommentieren.
-  // openingHoursSpecification: [
-  //   {
-  //     '@type': 'OpeningHoursSpecification',
-  //     dayOfWeek: 'Wednesday',
-  //     opens: '06:30',
-  //     closes: '07:15',
-  //   },
-  //   {
-  //     '@type': 'OpeningHoursSpecification',
-  //     dayOfWeek: 'Friday',
-  //     opens: '15:30',
-  //     closes: '17:00',
-  //   },
-  // ],
+  // Kurszeiten für Google. Während einer Pause (kurse.json → sommerpause.aktiv) werden sie weggelassen.
+  ...(kurse.sommerpause.aktiv
+    ? {}
+    : {
+        openingHoursSpecification: [
+          { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: kurse.mittwoch.von, closes: kurse.mittwoch.bis },
+          { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: kurse.freitag.von, closes: kurse.freitag.bis },
+        ],
+      }),
   priceRange: 'Spendenbasis',
   inLanguage: 'de-DE',
   image: ogImage,

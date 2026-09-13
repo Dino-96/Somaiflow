@@ -1,6 +1,10 @@
 ---
-const address = 'Physio-Bereich, UG · Ehem. Krankenhaus · Riedlingen';
-const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=48.161294,9.480000';
+import standort from '../data/standort.json';
+import { rich } from '../lib/text';
+
+const address = `${standort.ortTitel} · ${standort.ortZeile}`;
+const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${standort.lat},${standort.lng}`;
+const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}`;
 ---
 
 <section id="standort" class="relative section-pad overflow-hidden md:h-full reveal">
@@ -19,11 +23,11 @@ const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=48.161294,9.
   ></div>
 
   <div class="container-content relative text-center">
-    <p class="pill-label">Standort</p>
-    <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mt-4">
-      So findest du<br />
-      <span class="italic">uns.</span>
-    </h2>
+    <p class="pill-label">{standort.label}</p>
+    <h2
+      class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mt-4"
+      set:html={rich(standort.headline, { em: 'italic' })}
+    />
 
     <p class="mt-5 text-base text-ink-muted italic leading-[1.65]" style="font-family: var(--font-display);">
       {address}
@@ -36,7 +40,10 @@ const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=48.161294,9.
         class="w-full"
         style="height: 320px;"
         role="region"
-        aria-label="Standort-Karte: Somai Flow in Riedlingen"
+        aria-label={`Standort-Karte: Somai Flow in ${standort.ort}`}
+        data-lat={standort.lat}
+        data-lng={standort.lng}
+        data-popup={popup}
       ></div>
     </div>
 
@@ -50,7 +57,7 @@ const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=48.161294,9.
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <polygon points="3 11 22 2 13 21 11 13 3 11" />
       </svg>
-      Route berechnen
+      {standort.routeButton}
     </a>
   </div>
 </section>
@@ -89,21 +96,25 @@ const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=48.161294,9.
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
   });
 
-  const LAT = 48.161294;
-  const LNG = 9.480000;
+  const el = document.getElementById('standort-map');
+  if (el) {
+    // Koordinaten und Popup kommen aus src/data/standort.json (per data-Attribute).
+    const LAT = Number(el.dataset.lat);
+    const LNG = Number(el.dataset.lng);
 
-  const map = L.map('standort-map', {
-    zoomControl: true,
-    scrollWheelZoom: false,
-  }).setView([LAT, LNG], 15);
+    const map = L.map(el, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+    }).setView([LAT, LNG], 15);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
-  }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
 
-  L.marker([LAT, LNG])
-    .addTo(map)
-    .bindPopup('<b>Somai Flow</b><br>Physio-Bereich, UG<br>Ehem. Krankenhaus · Riedlingen')
-    .openPopup();
+    L.marker([LAT, LNG])
+      .addTo(map)
+      .bindPopup(el.dataset.popup ?? 'Somai Flow')
+      .openPopup();
+  }
 </script>
