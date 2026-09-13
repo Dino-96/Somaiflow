@@ -1,9 +1,10 @@
 ---
 import footer from '../data/footer.json';
-import kontakt from '../data/kontakt.json';
+import { site } from '../config/site';
 import { rich } from '../lib/text';
 
 const year = new Date().getFullYear();
+const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}` : '';
 ---
 
 <footer class="relative pt-20 pb-10 bg-sand/30 border-t border-border/60">
@@ -32,7 +33,13 @@ const year = new Date().getFullYear();
     <div>
       <p class="pill-label">Kontakt</p>
       <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
-        <li><a href={`mailto:${kontakt.email}`} class="hover:text-ink transition-colors">{kontakt.email}</a></li>
+        <li><a href={`mailto:${site.email}`} class="hover:text-ink transition-colors">{site.email}</a></li>
+        {site.instagramUrl && (
+          <li><a href={site.instagramUrl} target="_blank" rel="noopener" class="hover:text-ink transition-colors">Instagram</a></li>
+        )}
+        {whatsappHref && (
+          <li><a href={whatsappHref} target="_blank" rel="noopener" class="hover:text-ink transition-colors">WhatsApp</a></li>
+        )}
         <li><a href="/impressum" class="hover:text-ink transition-colors">Impressum</a></li>
         <li><a href="/datenschutz" class="hover:text-ink transition-colors">Datenschutz</a></li>
       </ul>

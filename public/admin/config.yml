@@ -51,9 +51,12 @@ collections:
           - { name: bildBeschreibung, label: Bildbeschreibung (für Screenreader und Google), widget: string }
 
       - name: kurse
-        label: 2 · Kurse (Mittwoch & Freitag)
+        label: 2 · Kurse (Stundenplan)
         file: src/data/kurse.json
         fields:
+          - { name: label, label: Kleine Zeile oben, widget: string }
+          - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
+          - { name: intro, label: Kursiver Einleitungssatz, widget: text }
           - name: sommerpause
             label: Pause
             widget: object
@@ -62,45 +65,27 @@ collections:
               - name: aktiv
                 label: Pause aktiv?
                 widget: boolean
-                hint: An = statt der Uhrzeiten wird der Pausen-Hinweis angezeigt. Aus = normale Kurskarten mit Uhrzeit und Ort.
-              - { name: label, label: Kleine Zeile oben, widget: string }
-              - { name: titel, label: Große Zeile, widget: string }
-              - { name: hinweis, label: Kursive Zeile darunter, widget: string }
-              - { name: text, label: Text unter der Linie, widget: text, hint: 'Enter = neue Zeile. *Wort* = hervorgehoben. Link zum Kontakt so schreiben: [Schreib mir](#kontakt)' }
+                hint: An = über dem Stundenplan erscheint der Pausen-Hinweis und Google bekommt keine Kurszeiten. Aus = normaler Betrieb.
+              - { name: label, label: Kleine Zeile im Hinweis, widget: string }
+              - { name: text, label: Hinweis-Text, widget: text, hint: 'Link zum Kontakt so schreiben: [Schreib mir](#kontakt)' }
               - { name: button, label: Button-Text während der Pause, widget: string }
-              - { name: link, label: Text-Link daneben während der Pause, widget: string }
-          - name: mittwoch
-            label: Mittwochs-Flow
-            widget: object
-            collapsed: true
+          - { name: button, label: Button-Text (normaler Betrieb), widget: string }
+          - { name: link, label: Text-Link neben dem Button, widget: string }
+          - name: kurse
+            label: Stundenplan
+            widget: list
+            allow_add: true
+            summary: '{{fields.tag}} {{fields.von}} · {{fields.name}}'
+            hint: Ein Eintrag = eine Zeile im Stundenplan. Reihenfolge per Drag & Drop.
             fields:
-              - { name: label, label: Kleine Zeile oben, widget: string }
-              - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
-              - { name: intro, label: Kursiver Einleitungssatz, widget: text }
-              - { name: text, label: Beschreibung, widget: text, hint: Enter = neue Zeile. }
-              - { name: tag, label: Wochentag (Anzeige), widget: string }
+              - { name: tag, label: Wochentag, widget: select, options: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag] }
               - { name: von, label: Beginn (z. B. 06:30), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 06:30'] }
               - { name: bis, label: Ende (z. B. 07:15), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 07:15'] }
-              - { name: dauer, label: Kleine kursive Zeile unter der Uhrzeit, widget: string }
-              - { name: schlusszeile, label: Poetische Zeile unten, widget: string }
-              - { name: button, label: Button-Text, widget: string }
-              - { name: link, label: Text-Link daneben, widget: string }
-          - name: freitag
-            label: Freitags Somai-Flow
-            widget: object
-            collapsed: true
-            fields:
-              - { name: label, label: Kleine Zeile oben, widget: string }
-              - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
-              - { name: intro, label: Kursiver Einleitungssatz, widget: text }
-              - { name: text, label: Beschreibung, widget: text, hint: Enter = neue Zeile. }
-              - { name: tag, label: Wochentag (Anzeige), widget: string }
-              - { name: von, label: Beginn (z. B. 15:30), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 15:30'] }
-              - { name: bis, label: Ende (z. B. 17:00), widget: string, pattern: ['^\d{2}:\d{2}$', 'Bitte im Format 17:00'] }
-              - { name: dauer, label: Kleine kursive Zeile unter der Uhrzeit, widget: string }
-              - { name: schlusszeile, label: Poetische Zeile unten, widget: string }
-              - { name: button, label: Button-Text, widget: string }
-              - { name: link, label: Text-Link daneben, widget: string }
+              - { name: dauer, label: Dauer (z. B. 45 Minuten), widget: string }
+              - { name: name, label: Kursname, widget: string }
+              - { name: stile, label: Stile (z. B. Vinyasa · Hatha · Yin), widget: string }
+              - { name: beschreibung, label: Beschreibung, widget: text }
+              - { name: motto, label: Poetische Zeile, widget: string }
 
       - name: ueber-mich
         label: 3 · Über mich

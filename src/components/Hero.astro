@@ -95,10 +95,10 @@ const mandalaDots = Array.from({ length: 8 }, (_, i) => {
 
   <div class="container-wide relative grid grid-cols-12 gap-x-6 md:gap-x-12 gap-y-16 items-center">
     <!-- Left: Headline + Subline + CTA -->
-    <div class="col-span-12 md:col-span-7 relative z-10">
+    <div class="col-span-12 md:col-span-8 relative z-10">
       <!-- Drei Zeilen (Umbrüche stehen in hero.json), damit der CTA am Desktop über der Falz bleibt. -->
       <h1
-        class="display text-[2.25rem] sm:text-[2.75rem] md:text-[2.75rem] lg:text-[3.5rem] xl:text-[4.25rem] leading-[1.04]"
+        class="display text-[2.25rem] sm:text-[2.75rem] md:text-[2.75rem] lg:text-[3.5rem] xl:text-[4rem] leading-[1.04]"
         set:html={rich(hero.headline)}
       />
 
@@ -123,7 +123,7 @@ const mandalaDots = Array.from({ length: 8 }, (_, i) => {
     </div>
 
     <!-- Right: Floating photo + mantra card -->
-    <div class="col-span-12 md:col-span-5 relative">
+    <div class="col-span-12 md:col-span-4 relative">
       <!-- Hero photo: Simone in Meditation -->
       <figure class="relative aspect-[3/4] rounded-[28px] overflow-hidden shadow-medium">
         <img

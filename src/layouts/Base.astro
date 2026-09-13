@@ -7,6 +7,12 @@ import kontakt from '../data/kontakt.json';
 import standort from '../data/standort.json';
 import kurse from '../data/kurse.json';
 
+// Wochentag (Anzeige in kurse.json) → schema.org dayOfWeek
+const WOCHENTAGE: Record<string, string> = {
+  Montag: 'Monday', Dienstag: 'Tuesday', Mittwoch: 'Wednesday', Donnerstag: 'Thursday',
+  Freitag: 'Friday', Samstag: 'Saturday', Sonntag: 'Sunday',
+};
+
 interface Props {
   title?: string;
   description?: string;
@@ -47,10 +53,9 @@ const localBusiness = {
   ...(kurse.sommerpause.aktiv
     ? {}
     : {
-        openingHoursSpecification: [
-          { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: kurse.mittwoch.von, closes: kurse.mittwoch.bis },
-          { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: kurse.freitag.von, closes: kurse.freitag.bis },
-        ],
+        openingHoursSpecification: kurse.kurse
+          .filter((k) => WOCHENTAGE[k.tag])
+          .map((k) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: WOCHENTAGE[k.tag], opens: k.von, closes: k.bis })),
       }),
   priceRange: 'Spendenbasis',
   inLanguage: 'de-DE',
@@ -61,6 +66,7 @@ const localBusiness = {
 <!doctype html>
 <html lang="de">
   <head>
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />

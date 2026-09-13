@@ -217,18 +217,19 @@
     box-shadow: var(--shadow-medium);
   }
 
-  /* Scroll Reveal */
-  .reveal {
+  /* Scroll Reveal – greift nur, wenn JS läuft (html.js wird in Base.astro gesetzt).
+     Ohne JS bleibt alles sichtbar. */
+  html.js .reveal {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.75s ease-out, transform 0.75s ease-out;
     will-change: opacity, transform;
   }
-  .reveal.is-visible {
+  html.js .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 }
