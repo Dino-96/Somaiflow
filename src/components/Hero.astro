@@ -93,12 +93,12 @@ const mandalaDots = Array.from({ length: 8 }, (_, i) => {
     <path class="botanical-path" d="M40 160 C 30 165, 20 170, 15 180" />
   </svg>
 
-  <div class="container-wide relative grid grid-cols-12 gap-x-6 md:gap-x-12 gap-y-16 items-center">
+  <div class="container-wide w-full relative grid grid-cols-12 gap-x-6 md:gap-x-12 gap-y-16 items-center">
     <!-- Left: Headline + Subline + CTA -->
     <div class="col-span-12 md:col-span-8 relative z-10">
       <!-- Drei Zeilen (Umbrüche stehen in hero.json), damit der CTA am Desktop über der Falz bleibt. -->
       <h1
-        class="display text-[2.25rem] sm:text-[2.75rem] md:text-[2.75rem] lg:text-[3.5rem] xl:text-[4rem] leading-[1.04]"
+        class="display text-[clamp(2.25rem,3.9vw,4.75rem)] leading-[1.04]"
         set:html={rich(hero.headline)}
       />
 

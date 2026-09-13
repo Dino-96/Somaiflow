@@ -1,41 +1,8 @@
 ---
-const yogaStyles = [
-  {
-    name: 'Hatha',
-    description: 'Ruhig und stetig — die Mutter aller Yoga-Arten. Hält dich und erneuert deinen Energiefluss.',
-  },
-  {
-    name: 'Ashtanga',
-    description: 'Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer.',
-  },
-  {
-    name: 'Yin Yoga',
-    description: 'Die Zeit steht still und du darfst dich ihr hingeben. Gefühle loslassen, Blockaden auflösen.',
-  },
-  {
-    name: 'Vinyasa',
-    description: 'Flows der Stärkung, Dehnung, des Loslassens — oder einer bestimmten Peak Pose. Immer im Fluss.',
-  },
-  {
-    name: 'Pranayam',
-    description: 'Uralte Atemtechniken aus den vedischen Schriften. Energie ausgleichen, aktivieren, beruhigen.',
-  },
-  {
-    name: 'Meditation & Mudras',
-    description: 'Das geheime Herzstück der Yoga-Philosophie. Ausgeglichenheit und Stärke durch das Inne-Halten.',
-  },
-];
+/** Texte kommen aus src/data/angebote.json (CMS-Reiter "4 · Angebote"). */
+import angebote from '../data/angebote.json';
+import { rich } from '../lib/text';
 
-const massagen = [
-  {
-    name: 'Ayurveda- & Marmapunkt-Massage',
-    description: 'Durch die geheimen Schlüsselpunkte der alten vedischen Schriften löst die ayurvedische Massage Verspannungen und Energieblockaden.',
-  },
-  {
-    name: 'Thai-Yoga-Massage',
-    description: 'Von sanft bis sehr intensiv. „Komplett auseinandergepuzzelt und wieder zusammengebaut. Jetzt fühle ich mich wie ein neuer Mensch." — Zitat einer Freundin.',
-  },
-];
 ---
 
 <section id="angebote" class="relative section-pad pt-12 md:pt-16 pb-12 md:pb-24 overflow-hidden reveal">
@@ -49,13 +16,12 @@ const massagen = [
   <div class="container-wide relative">
     <!-- Section header -->
     <div class="max-w-2xl">
-      <p class="pill-label">Angebote</p>
+      <p class="pill-label">{angebote.label}</p>
       <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">
-        Gebe dich dem<br />
-        <span class="italic">GlowFlow</span> hin.
+        <Fragment set:html={rich(angebote.headline, { em: 'italic' })} />
       </h2>
       <p class="mt-6 text-lg italic text-ink-muted leading-[1.5] max-w-xl" style="font-family: var(--font-display);">
-        Mal langsam, mal schnell. Mal leicht, mal anspruchsvoll. Was passt, findet sich.
+        {angebote.intro}
       </p>
     </div>
 
@@ -73,17 +39,17 @@ const massagen = [
           <path d="M36 34 C30 37, 27 40, 24 40" />
         </svg>
         <div class="flex-1">
-          <h3 class="display text-3xl md:text-4xl">Yoga</h3>
-          <p class="text-sm text-ink-muted mt-2">Sechs Wege in deinen Fluss</p>
+          <h3 class="display text-3xl md:text-4xl">{angebote.yoga.titel}</h3>
+          <p class="text-sm text-ink-muted mt-2">{angebote.yoga.untertitel}</p>
         </div>
       </div>
 
       <p class="pill-label mt-8">Stile</p>
       <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 md:gap-y-7">
-        {yogaStyles.map((style) => (
+        {angebote.yoga.liste.map((style) => (
           <li class="border-l-2 border-eucalyptus/40 pl-5">
             <h4 class="display italic text-xl text-ink">{style.name}</h4>
-            <p class="mt-1.5 text-[0.95rem] text-ink-muted leading-[1.65]">{style.description}</p>
+            <p class="mt-1.5 text-[0.95rem] text-ink-muted leading-[1.65]">{style.text}</p>
           </li>
         ))}
       </ul>
@@ -100,9 +66,9 @@ const massagen = [
           <path d="M24 22 C24 18, 24 14, 24 10" />
           <path d="M30 24 C31 20, 30 16, 31 12" opacity="0.65" />
         </svg>
-        <h3 class="display text-2xl mt-5">Soundhealing</h3>
+        <h3 class="display text-2xl mt-5">{angebote.soundhealing.titel}</h3>
         <p class="mt-4 text-[0.95rem] text-ink-muted leading-[1.65]">
-          Tibetische Klangschalen wirken auf das Nervensystem. Hilft bei Rücken-/Schulterblockaden, Migräne, Unausgeglichenheit, Schlaflosigkeit — wie auch bei Antriebs- und Energielosigkeit.
+          {angebote.soundhealing.text}
         </p>
       </div>
 
@@ -114,9 +80,9 @@ const massagen = [
           <line x1="24" y1="38" x2="24" y2="44" />
           <line x1="20" y1="44" x2="28" y2="44" />
         </svg>
-        <h3 class="display text-2xl mt-5">Auftritt & Stimme</h3>
+        <h3 class="display text-2xl mt-5">{angebote.auftritt.titel}</h3>
         <p class="mt-4 text-[0.95rem] text-ink-muted leading-[1.65]">
-          Mit theaterpädagogischen Methoden stärkst du dein Selbstvertrauen und entwickelst deine Aussenwirkung aus innerer Verbindung heraus. Nervosität wird zur Ausstrahlung.
+          {angebote.auftritt.text}
         </p>
       </div>
     </div>
@@ -132,16 +98,16 @@ const massagen = [
           <circle cx="24" cy="32" r="1.5" fill="currentColor" />
         </svg>
         <div class="flex-1">
-          <h3 class="display text-3xl md:text-4xl">Massagen</h3>
-          <p class="text-sm text-ink-muted mt-2">Zwei Wege, körperliche und energetische Blockaden zu lösen</p>
+          <h3 class="display text-3xl md:text-4xl">{angebote.massagen.titel}</h3>
+          <p class="text-sm text-ink-muted mt-2">{angebote.massagen.untertitel}</p>
         </div>
       </div>
 
       <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 md:gap-y-7">
-        {massagen.map((m) => (
+        {angebote.massagen.liste.map((m) => (
           <li class="border-l-2 border-eucalyptus/40 pl-5">
             <h4 class="display italic text-xl text-ink">{m.name}</h4>
-            <p class="mt-1.5 text-[0.95rem] text-ink-muted leading-[1.65]">{m.description}</p>
+            <p class="mt-1.5 text-[0.95rem] text-ink-muted leading-[1.65]">{m.text}</p>
           </li>
         ))}
       </ul>
