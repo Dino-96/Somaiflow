@@ -57,6 +57,17 @@ const foto = {
         <p class="mt-5 text-base text-ink-muted leading-[1.65] max-w-xl mx-auto md:mx-0">
           {spenden.text}
         </p>
+
+        {spenden.punkte?.length > 0 && (
+          <ul class="mt-5 space-y-2.5 max-w-xl mx-auto md:mx-0 text-left text-[0.95rem] text-ink-muted leading-[1.6]">
+            {spenden.punkte.map((punkt) => (
+              <li class="flex gap-3">
+                <span class="mt-[0.6em] w-1.5 h-1.5 rounded-full bg-eucalyptus shrink-0" aria-hidden="true"></span>
+                <span>{punkt}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <a href="#faq" class="mt-7 inline-flex items-center gap-2 text-sm text-eucalyptus-deep hover:text-ink transition-colors mx-auto md:mx-0">
           Wie das funktioniert
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">

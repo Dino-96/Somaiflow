@@ -174,6 +174,13 @@ collections:
           - { name: label, label: Kleine Zeile oben, widget: string }
           - { name: headline, label: Überschrift, widget: text, hint: '*Wort* wird kursiv gesetzt.' }
           - { name: text, label: Text, widget: text }
+          - name: punkte
+            label: Stichpunkte (Richtwert, Tausch, wohin die Spenden gehen)
+            widget: list
+            allow_add: true
+            required: false
+            hint: Ein Eintrag = ein kurzer Satz. Leer lassen = keine Liste.
+            field: { name: punkt, label: Punkt, widget: string }
 
       - name: kontakt
         label: 7 · Kontakt

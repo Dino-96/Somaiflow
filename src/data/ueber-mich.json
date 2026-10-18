@@ -2,11 +2,20 @@
   "label": "Über mich",
   "headline": "Willkommen auf dem\nWeg in deinen\n*energetischen Fluss*.",
   "absaetze": [
-    "Ich bin *Simone Braun* — zertifizierte Yogalehrerin (500 h) mit Ausbildungen in Ayurveda-Marma, Thai-Yoga-Massage und Soundhealing. Lehrerin und Theaterpädagogin.",
-    "Durch Yoga, Pranayam, Soundhealing, Massagen und Impuls-, Sprech- und Auftrittstraining lassen wir alten Ballast los — um das Essentielle wiederzufinden, mit uns selbst in Kontakt zu treten und bei uns anzukommen."
+    "Ich bin *Simone Braun*. Ich glaube, das Yoga ist zu mir gekommen. Als wir uns begegnet sind, war es, als würde ich eine alte Bekannte wiedertreffen.",
+    "Thai-Yoga-Massage habe ich im Norden Thailands gelernt, noch vor meiner Yogalehrerausbildung (500 h). Im April 2025 kam Soundhealing dazu, außerdem Ayurveda-Marma. Seit November 2025 unterrichte ich, nach einem längeren Aufenthalt in Rishikesh. Ich bin außerdem Lehrerin und Theaterpädagogin.",
+    "Alles ist Schwingung und Energie, und die Wege zurück in die Balance sind vielfältig. Verschiedene Menschen brauchen unterschiedliche Ansätze. Deshalb verbinde ich Yoga, Atmung, Klang, Mudras, Meditation und Massage, dazu Sprech- und Auftrittstraining. Mir ist wichtig, dass sich Blockaden lösen, die Energie wieder fließt und du eine Verbindung zu dir selbst findest.",
+    "Wenn ich nicht unterrichte, zieht es mich in den Wald, an den Fluss oder ans Meer. Ich treffe Freundinnen und Freunde, tanze und mache Musik."
   ],
   "fussnote": "Auf Spenden- und Tauschbasis.",
   "button": "Zu den Angeboten",
-  "werte": ["präsent", "authentisch", "zugewandt", "embodied", "entschleunigt", "tief verbunden"],
+  "werte": [
+    "präsent",
+    "authentisch",
+    "zugewandt",
+    "embodied",
+    "entschleunigt",
+    "tief verbunden"
+  ],
   "bildBeschreibung": "Simone Braun, Rückansicht in farbigem Sarong, mit handgemaltem Lotus im Hintergrund"
 }
