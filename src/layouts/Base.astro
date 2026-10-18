@@ -6,6 +6,7 @@ import seo from '../data/seo.json';
 import kontakt from '../data/kontakt.json';
 import standort from '../data/standort.json';
 import kurse from '../data/kurse.json';
+import { site } from '../config/site';
 
 // Wochentag (Anzeige in kurse.json) → schema.org dayOfWeek
 const WOCHENTAGE: Record<string, string> = {
@@ -60,6 +61,7 @@ const localBusiness = {
   priceRange: 'Spendenbasis',
   inLanguage: 'de-DE',
   image: ogImage,
+  ...(site.instagramUrl && { sameAs: [site.instagramUrl] }),
 };
 ---
 
