@@ -5,5 +5,5 @@ export const site = {
   // Internationale Nummer ohne +, Leerzeichen oder Sonderzeichen, z. B. '4917612345678'. Leer = WhatsApp-Button ausblenden.
   whatsappNumber: '',
   // Volle URL, z. B. 'https://www.instagram.com/somaiflow'. Leer = Instagram-Link ausblenden.
-  instagramUrl: 'https://www.instagram.com/somaiflow',
+  instagramUrl: 'https://www.instagram.com/somai.flow/',
 };
