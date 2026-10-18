@@ -17,7 +17,7 @@ const positions = [
 const values = positions.map((p, i) => ({ ...p, label: about.werte[i] })).filter((v) => v.label);
 ---
 
-<section id="ueber-mich" class="relative section-pad overflow-hidden reveal">
+<section id="ueber-mich" class="relative section-pad pt-12 md:pt-24 pb-12 md:pb-16 overflow-hidden reveal">
   <div class="container-wide">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
       <!-- Painted lotus portrait + floating value-words -->
@@ -66,7 +66,7 @@ const values = positions.map((p, i) => ({ ...p, label: about.werte[i] })).filter
           ))}
         </div>
 
-        <p class="mt-6 text-sm italic text-blush" style="font-family: var(--font-display);">
+        <p class="mt-6 text-base italic text-blush-deep" style="font-family: var(--font-display);">
           {about.fussnote}
         </p>
 

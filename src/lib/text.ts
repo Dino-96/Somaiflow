@@ -18,7 +18,8 @@ export interface RichOptions {
 
 export function rich(text: string, opts: RichOptions = {}): string {
   const emClass = opts.em ?? 'key-word';
-  const br = opts.br ? `<br class="${opts.br}" />` : '<br />';
+  // Leerzeichen vor dem <br>, damit die Wörter nicht zusammenkleben, wenn der Umbruch per CSS ausgeblendet ist
+  const br = opts.br ? ` <br class="${opts.br}" />` : '<br />';
   return escapeHtml(text)
     .replace(
       /\[([^\]]+)\]\((#[\w-]+)\)/g,

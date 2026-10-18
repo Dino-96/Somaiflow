@@ -28,8 +28,10 @@
 
   /* Brand Accents */
   --color-eucalyptus: #9DB1A8;
-  --color-eucalyptus-deep: #7F968D;
+  /* -deep: Textvarianten der Akzente, erfüllen WCAG AA (≥ 4.5:1) auf Elfenbein */
+  --color-eucalyptus-deep: #5E776D;
   --color-blush: #C99B91;
+  --color-blush-deep: #9A645A;
   --color-sky: #A7C6E6;
   --color-sky-deep: #8FB4D9;
 
@@ -74,7 +76,10 @@
     color: var(--color-ink);
     line-height: 1.15;
     letter-spacing: -0.01em;
+    text-wrap: balance;
   }
+
+  p, li, blockquote { text-wrap: pretty; }
 
   a { color: inherit; text-decoration: none; }
 

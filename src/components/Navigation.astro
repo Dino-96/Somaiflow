@@ -21,10 +21,10 @@ const navItems = [
         loading="eager"
         decoding="async"
       />
-      <span class="display italic text-2xl tracking-tight">Somai Flow</span>
+      <span class="display italic text-2xl tracking-tight whitespace-nowrap">Somai Flow</span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-7" aria-label="Hauptnavigation">
+    <nav class="hidden lg:flex items-center gap-7" aria-label="Hauptnavigation">
       {
         navItems.slice(0, -1).map((item) => (
           <a
@@ -37,11 +37,11 @@ const navItems = [
       }
     </nav>
 
-    <a href="/#kontakt" class="btn-outline hidden md:inline-flex">
+    <a href="/#kontakt" class="btn-outline hidden lg:inline-flex">
       Kontakt
     </a>
 
-    <details id="mobile-nav" class="md:hidden relative">
+    <details id="mobile-nav" class="lg:hidden relative">
       <summary class="list-none cursor-pointer inline-flex items-center justify-center w-11 h-11">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <line x1="4" y1="8" x2="20" y2="8" />
@@ -67,7 +67,7 @@ const navItems = [
 
 <style is:global>
   #site-header.is-scrolled {
-    background-color: rgb(244 241 236 / 0.85);
+    background-color: rgb(252 250 246 / 0.85);
     -webkit-backdrop-filter: saturate(140%) blur(14px);
     backdrop-filter: saturate(140%) blur(14px);
     border-bottom: 1px solid rgb(224 218 208 / 0.5);

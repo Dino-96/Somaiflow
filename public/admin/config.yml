@@ -38,6 +38,7 @@ collections:
         label: 1 · Startbereich (ganz oben)
         file: src/data/hero.json
         fields:
+          - { name: label, label: Kleine Zeile über der Überschrift, widget: string, hint: 'Was und wo, z. B. Yoga & Soundhealing · Riedlingen' }
           - { name: headline, label: Große Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
           - name: absaetze
             label: Einleitungstext
@@ -47,6 +48,7 @@ collections:
             field: { name: absatz, label: Absatz, widget: text }
           - { name: button, label: Button-Text, widget: string }
           - { name: link, label: Text-Link daneben, widget: string }
+          - { name: hinweis, label: Hinweis unter dem Button, widget: string, hint: 'Nimmt die Hemmschwelle, z. B. ohne Anmeldung, Spendenbasis' }
           - { name: mantra, label: Mantra im Oval (drei Zeilen), widget: text }
           - { name: bildBeschreibung, label: Bildbeschreibung (für Screenreader und Google), widget: string }
 

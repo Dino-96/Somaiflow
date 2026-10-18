@@ -14,7 +14,7 @@ const whatsappHref = site.whatsappNumber
 const fieldClass =
   'w-full rounded-2xl border border-border bg-card px-4 py-3 text-base text-ink placeholder:text-ink-subtle transition-colors focus:border-eucalyptus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-eucalyptus aria-[invalid=true]:border-blush';
 const labelClass = 'block text-sm font-medium text-ink-muted mb-1.5';
-const errorClass = 'hidden mt-1.5 text-sm text-blush text-left';
+const errorClass = 'hidden mt-1.5 text-sm text-blush-deep text-left';
 ---
 
 <section id="kontakt" class="relative section-pad pt-12 md:pt-24 pb-12 md:pb-24 overflow-hidden md:h-full reveal">
@@ -176,7 +176,7 @@ const errorClass = 'hidden mt-1.5 text-sm text-blush text-left';
       </div>
     </div>
 
-    <p class="mt-12 text-sm italic text-blush" style="font-family: var(--font-display);">
+    <p class="mt-12 text-base italic text-blush-deep" style="font-family: var(--font-display);">
       {kontakt.fussnote}
     </p>
   </div>
@@ -189,8 +189,8 @@ const errorClass = 'hidden mt-1.5 text-sm text-blush text-left';
   const setStatus = (text: string, tone: 'ok' | 'err' = 'ok') => {
     if (!status) return;
     status.textContent = text;
-    status.classList.remove('hidden', 'text-blush', 'text-ink-muted');
-    status.classList.add(tone === 'err' ? 'text-blush' : 'text-ink-muted');
+    status.classList.remove('hidden', 'text-blush-deep', 'text-ink-muted');
+    status.classList.add(tone === 'err' ? 'text-blush-deep' : 'text-ink-muted');
   };
 
   const showError = (field: HTMLElement, show: boolean) => {
