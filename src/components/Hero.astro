@@ -22,24 +22,23 @@ const mandalaDots = Array.from({ length: 8 }, (_, i) => {
 ---
 
 <style>
-  @keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-8px); }
+    50%       { transform: translateY(-4px); }
   }
   @keyframes draw-path {
     to { stroke-dashoffset: 0; }
   }
 
+  /* Mandala steht jetzt still (kein Dauerreiz am Bildrand) */
   .mandala-svg {
-    animation: spin-slow 60s linear infinite;
     transform-origin: center;
   }
   .mantra-float {
-    animation: float 5s ease-in-out infinite;
+    animation: float 8s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mantra-float { animation: none; }
   }
   .botanical-path {
     stroke-dasharray: 300;

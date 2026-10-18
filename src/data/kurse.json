@@ -8,8 +8,9 @@
     "text": "Die Kurse machen gerade Pause und starten in Kürze wieder. [Schreib mir](#kontakt), dann sag ich dir Bescheid, sobald es losgeht.",
     "button": "Für den Neustart vormerken"
   },
-  "button": "Dabei sein",
-  "link": "Oder schreib mir einfach",
+  "button": "Weg zum Kursort",
+  "link": "Fragen? Schreib mir",
+  "hinweis": "Komm einfach vorbei, ohne Anmeldung.",
   "kurse": [
     {
       "tag": "Donnerstag",

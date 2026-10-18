@@ -71,8 +71,9 @@ collections:
               - { name: label, label: Kleine Zeile im Hinweis, widget: string }
               - { name: text, label: Hinweis-Text, widget: text, hint: 'Link zum Kontakt so schreiben: [Schreib mir](#kontakt)' }
               - { name: button, label: Button-Text während der Pause, widget: string }
-          - { name: button, label: Button-Text (normaler Betrieb), widget: string }
-          - { name: link, label: Text-Link neben dem Button, widget: string }
+          - { name: button, label: Button-Text (normaler Betrieb), widget: string, hint: 'z. B. Weg zum Kursort' }
+          - { name: link, label: Text-Link neben dem Button, widget: string, hint: 'z. B. Fragen? Schreib mir' }
+          - { name: hinweis, label: Hinweis über dem Button, widget: string, required: false, hint: 'z. B. ohne Anmeldung' }
           - name: kurse
             label: Stundenplan
             widget: list

@@ -161,7 +161,8 @@
     inset: 0;
     border-radius: inherit;
     box-shadow: 0 0 0 0 rgba(167, 198, 230, 0.55);
-    animation: btn-pulse 3s ease-out 2s infinite;
+    /* Pulsiert nur 2x nach dem Laden, dann Ruhe (kein Dauerreiz am Rand) */
+    animation: btn-pulse 2.4s ease-out 1.5s 2;
     pointer-events: none;
   }
   .btn-primary:hover::after {
@@ -227,6 +228,37 @@
   .card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-medium);
+  }
+
+  /* Einklappbar: <details class="mehr"> – ohne JS, der Inhalt bleibt für Google lesbar.
+     Im <summary> stehen zwei Texte: .mehr-auf (zu) und .mehr-zu (offen). */
+  .mehr > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    color: var(--color-eucalyptus-deep);
+    transition: color 0.2s;
+  }
+  .mehr > summary::-webkit-details-marker { display: none; }
+  .mehr > summary:hover { color: var(--color-ink); }
+  .mehr > summary:focus-visible {
+    outline: 2px solid var(--color-eucalyptus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .mehr-chevron { transition: transform 0.3s ease; }
+  .mehr[open] > summary .mehr-chevron { transform: rotate(180deg); }
+  .mehr .mehr-zu,
+  .mehr[open] .mehr-auf { display: none; }
+  .mehr[open] .mehr-zu { display: inline; }
+  .mehr[open] > .mehr-inhalt { animation: mehr-ein 0.3s ease; }
+  @keyframes mehr-ein {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
   }
 
   /* Scroll Reveal – greift nur, wenn JS läuft (html.js wird in Base.astro gesetzt).

@@ -60,13 +60,26 @@ const values = positions.map((p, i) => ({ ...p, label: about.werte[i] })).filter
           set:html={rich(about.headline, { em: 'italic' })}
         />
 
-        <div class="mt-8 space-y-5 max-w-[36em] text-ink-muted leading-[1.7]">
-          {about.absaetze.map((absatz) => (
-            <p set:html={rich(absatz, { em: 'text-ink' })} />
-          ))}
+        <!-- Erster Absatz immer sichtbar, der Rest klappt auf (weniger Text beim Scrollen) -->
+        <div class="mt-8 max-w-[36em] text-ink-muted leading-[1.7]">
+          <p set:html={rich(about.absaetze[0], { em: 'text-ink' })} />
+          {about.absaetze.length > 1 && (
+            <details class="mehr mt-3">
+              <summary>
+                <span class="mehr-auf">Mehr über mich</span>
+                <span class="mehr-zu">Weniger anzeigen</span>
+                <svg class="mehr-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+              </summary>
+              <div class="mehr-inhalt mt-2 space-y-5">
+                {about.absaetze.slice(1).map((absatz) => (
+                  <p set:html={rich(absatz, { em: 'text-ink' })} />
+                ))}
+              </div>
+            </details>
+          )}
         </div>
 
-        <p class="mt-6 text-base italic text-blush-deep" style="font-family: var(--font-display);">
+        <p class="mt-6 text-lg italic text-blush-deep" style="font-family: var(--font-display);">
           {about.fussnote}
         </p>
 
