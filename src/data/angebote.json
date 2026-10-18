@@ -1,22 +1,40 @@
 {
   "label": "Angebote",
   "headline": "Gib dich dem\n*GlowFlow* hin.",
-  "intro": "Mal langsam, mal schnell. Mal leicht, mal anspruchsvoll. Was passt, findet sich.",
+  "intro": "Mal langsam, mal schnell. Mal leicht, mal anspruchsvoll. Was genau zu Dir passt, wir finden es!",
   "yoga": {
     "titel": "Yoga",
     "untertitel": "Sechs Wege in deinen Fluss",
     "liste": [
-      { "name": "Hatha", "text": "Ruhig und stetig — die Mutter aller Yoga-Arten. Hält dich und erneuert deinen Energiefluss." },
-      { "name": "Ashtanga", "text": "Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer." },
-      { "name": "Yin Yoga", "text": "Die Zeit steht still und du darfst dich ihr hingeben. Gefühle loslassen, Blockaden auflösen." },
-      { "name": "Vinyasa", "text": "Flows der Stärkung, Dehnung, des Loslassens — oder einer bestimmten Peak Pose. Immer im Fluss." },
-      { "name": "Pranayam", "text": "Uralte Atemtechniken aus den vedischen Schriften. Energie ausgleichen, aktivieren, beruhigen." },
-      { "name": "Meditation & Mudras", "text": "Das geheime Herzstück der Yoga-Philosophie. Ausgeglichenheit und Stärke durch das Inne-Halten." }
+      {
+        "name": "Hatha",
+        "text": "Ruhig und stetig — die Mutter aller Yoga-Arten. Hält dich und erneuert deinen Energiefluss."
+      },
+      {
+        "name": "Ashtanga",
+        "text": "Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer."
+      },
+      {
+        "name": "Yin Yoga",
+        "text": "Die Zeit steht still und du darfst dich ihr hingeben. Gefühle loslassen, Blockaden auflösen."
+      },
+      {
+        "name": "Vinyasa",
+        "text": "Flows der Stärkung, Dehnung, des Loslassens — oder einer bestimmten Peak Pose. Immer im Fluss."
+      },
+      {
+        "name": "Pranayam",
+        "text": "Uralte Atemtechniken aus den vedischen Schriften. Energie ausgleichen, aktivieren, beruhigen."
+      },
+      {
+        "name": "Meditation & Mudras",
+        "text": "Das geheime Herzstück der Yoga-Philosophie. Ausgeglichenheit und Stärke durch das Inne-Halten."
+      }
     ]
   },
   "soundhealing": {
     "titel": "Soundhealing",
-    "text": "Tibetische Klangschalen wirken auf das Nervensystem. Hilft bei Rücken-/Schulterblockaden, Migräne, Unausgeglichenheit, Schlaflosigkeit — wie auch bei Antriebs- und Energielosigkeit."
+    "text": "Tibetische Klangschalen wirken auf das zentrale Nervensystem. Die heilende Wirkung der Klang-Anwendungen wirkt auf Personen, die an Überforderung, Rastlosigkeit, depressionsartigen Zuständen, Schlafproblemen und Energielosigkeit leiden, sowie bei  Rücken- oder Schulterblockaden und Migräne."
   },
   "auftritt": {
     "titel": "Auftritt & Stimme",
@@ -26,8 +44,14 @@
     "titel": "Massagen",
     "untertitel": "Zwei Wege, körperliche und energetische Blockaden zu lösen",
     "liste": [
-      { "name": "Ayurveda- & Marmapunkt-Massage", "text": "Durch die geheimen Schlüsselpunkte der alten vedischen Schriften löst die ayurvedische Massage Verspannungen und Energieblockaden." },
-      { "name": "Thai-Yoga-Massage", "text": "Von sanft bis sehr intensiv. „Komplett auseinandergepuzzelt und wieder zusammengebaut. Jetzt fühle ich mich wie ein neuer Mensch.\" — Luisa Beck." }
+      {
+        "name": "Ayurveda- & Marmapunkt-Massage",
+        "text": "Durch die geheimen Schlüsselpunkte der alten vedischen Schriften löst die ayurvedische Massage Verspannungen und Energieblockaden. Die Ölmassage kombiniert sanfte lange streichende und knetende Techniken mit Akkupressur."
+      },
+      {
+        "name": "Thai-Yoga-Massage",
+        "text": "Von sanft bis sehr intensiv. Die Thai-Yoga-Massage ist ein uraltes Wissen, das die Mönche in Asien erlernten und weitergaben. Es beruht auf dem System der energetischen Linien, die wir aus der Traditionellen Chinesischen Medizin kennen.  Massiert wird angekleidet auf einer Bodenmatte. Deine Energie kommt durch Druckmassage und Dehnungen wieder ins Fliessen und in die Harmonie."
+      }
     ]
   }
 }
