@@ -27,6 +27,18 @@ logo_url: https://somaiflow.de/logo.png
 media_folder: public/bilder
 public_folder: /bilder
 
+# Hochgeladene Fotos (z. B. direkt vom Handy) wandelt das CMS vor dem Speichern
+# in WebP um und verkleinert sie auf max. 1600 px, damit die Seite schnell bleibt.
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1600
+          height: 1600
+
 collections:
   - name: seite
     label: Website-Texte
@@ -209,6 +221,8 @@ collections:
           - { name: ort, label: Stadt, widget: string }
           - { name: lat, label: Breitengrad (Karte), widget: number, value_type: float, step: 0.000001 }
           - { name: lng, label: Längengrad (Karte), widget: number, value_type: float, step: 0.000001 }
+          - { name: foto, label: Foto vom Kursraum, widget: image, required: false, hint: 'Erscheint über der Karte. Querformat wirkt am besten. Leer lassen = kein Foto.' }
+          - { name: fotoAlt, label: Bildbeschreibung (für Google & Screenreader), widget: string, required: false, hint: 'Kurz beschreiben, was auf dem Foto zu sehen ist.' }
           - { name: routeButton, label: Text des Routen-Links, widget: string }
 
       - name: footer

@@ -5,6 +5,7 @@ import { rich } from '../lib/text';
 const address = `${standort.ortTitel} · ${standort.ortZeile}`;
 const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${standort.lat},${standort.lng}`;
 const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}`;
+
 ---
 
 <section id="standort" class="relative section-pad pt-12 md:pt-24 pb-12 md:pb-24 overflow-hidden md:h-full reveal">
@@ -33,9 +34,16 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
       {address}
     </p>
 
+    <!-- Foto vom Kursraum (im CMS: "8 · Standort"). Ohne Foto rückt die Karte nach oben. -->
+    {standort.foto && (
+      <figure class="mt-10 relative aspect-[16/9] md:aspect-[2/1] rounded-[24px] overflow-hidden border border-border/60 shadow-soft">
+        <img src={standort.foto} alt={standort.fotoAlt} width="1600" height="1046" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
+      </figure>
+    )}
+
     <!-- Map card -->
     <!-- Ab md füllt die Karte die Höhe neben dem Kontaktformular -->
-    <div class="mt-10 rounded-[24px] overflow-hidden border border-border/60 shadow-soft isolate md:flex-1 md:min-h-[420px] md:flex md:flex-col">
+    <div class:list={[standort.foto ? 'mt-4' : 'mt-10', 'rounded-[24px] overflow-hidden border border-border/60 shadow-soft isolate md:flex-1 md:min-h-[320px] md:flex md:flex-col']}>
       <div
         id="standort-map"
         class="w-full h-[320px] md:h-auto md:flex-1"
