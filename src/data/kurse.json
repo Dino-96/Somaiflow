@@ -3,10 +3,10 @@
   "headline": "Komm in den *Fluss*.",
   "intro": "Wöchentliche Flows in Riedlingen. Ein lebendiger Wechsel zwischen Kraft und Loslassen.",
   "sommerpause": {
-    "aktiv": false,
-    "label": "Sommerpause",
-    "text": "Die Kurse machen gerade Pause und starten in Kürze wieder. [Schreib mir](#kontakt), dann sag ich dir Bescheid, sobald es losgeht.",
-    "button": "Für den Neustart vormerken"
+    "aktiv": true,
+    "label": "Fortbildung",
+    "text": "Diese Woche fallen die Kurse aus (Donnerstag, 29.10. und Freitag, 30.10.). Ich bin auf Fortbildung und lerne Aerial Yoga, also Yoga im Tuch. Ab Donnerstag, 5.11., geht es wie gewohnt weiter. Fragen? [Schreib mir](#kontakt).",
+    "button": "Schreib mir"
   },
   "button": "Weg zum Kursort",
   "link": "Fragen? Schreib mir",
