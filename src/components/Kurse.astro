@@ -9,7 +9,9 @@ import standort from '../data/standort.json';
 import { rich } from '../lib/text';
 
 const SOMMERPAUSE = kurseData.sommerpause.aktiv;
-const ort = `${standort.ortTitel} · ${standort.ortZeile}`;
+// Aktueller Hinweis: nur im Normalbetrieb und nur, wenn ein Text eingetragen ist.
+const AKTUELL = !SOMMERPAUSE && Boolean(kurseData.aktuell?.text?.trim());
+const ort =`${standort.ortTitel} · ${standort.ortZeile}`;
 const ctaText = SOMMERPAUSE ? kurseData.sommerpause.button : kurseData.button;
 // Normalbetrieb: Button führt zum Standort (keine Anmeldung nötig). Sommerpause: weiter zum Kontakt.
 const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
@@ -58,6 +60,19 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
         >
           <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium shrink-0">{kurseData.sommerpause.label}</p>
           <p class="text-sm md:text-[0.9375rem] text-ink-muted leading-[1.6]" set:html={rich(kurseData.sommerpause.text)} />
+        </div>
+      )}
+
+      {AKTUELL && (
+        <!-- Aktueller Hinweis (kurse.json → aktuell.text), z. B. Ausfall oder geänderte Uhrzeit. Leer = kein Balken. -->
+        <div
+          class="mt-10 md:mt-12 bg-sand rounded-2xl px-6 py-5 md:px-7 flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-2 text-center sm:text-left"
+          role="status"
+        >
+          {kurseData.aktuell.label && (
+            <p class="text-[0.7rem] tracking-[0.24em] uppercase text-eucalyptus-deep font-medium shrink-0">{kurseData.aktuell.label}</p>
+          )}
+          <p class="text-base text-ink leading-[1.6]" set:html={rich(kurseData.aktuell.text)} />
         </div>
       )}
 

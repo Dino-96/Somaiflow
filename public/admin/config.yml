@@ -71,6 +71,13 @@ collections:
           - { name: label, label: Kleine Zeile oben, widget: string }
           - { name: headline, label: Überschrift, widget: text, hint: 'Enter = neue Zeile. Ein Wort zwischen Sternchen (*so*) wird hervorgehoben.' }
           - { name: intro, label: Kursiver Einleitungssatz, widget: text }
+          - name: aktuell
+            label: Aktueller Hinweis (Ausfall, geänderte Uhrzeit)
+            widget: object
+            collapsed: false
+            fields:
+              - { name: label, label: Kleine Zeile im Hinweis, widget: string, required: false, hint: 'z. B. Aktuell' }
+              - { name: text, label: Hinweis-Text, widget: text, required: false, hint: 'Erscheint als Balken über dem Stundenplan. Leer lassen = kein Balken. Die Uhrzeiten im Stundenplan unten bitte selbst anpassen.' }
           - name: sommerpause
             label: Pause
             widget: object

@@ -2,6 +2,10 @@
   "label": "Kurse",
   "headline": "Komm in den *Fluss*.",
   "intro": "Wöchentliche Flows in Riedlingen. Ein lebendiger Wechsel zwischen Kraft und Loslassen.",
+  "aktuell": {
+    "label": "Aktuell",
+    "text": "Am Freitag, 20.11. fällt der Somai-Flow aus. Ab 27.11. bis Weihnachten findet er freitags von 17:00 bis 19:30 Uhr statt."
+  },
   "sommerpause": {
     "aktiv": false,
     "label": "Sommerpause",
@@ -24,9 +28,9 @@
     },
     {
       "tag": "Freitag",
-      "von": "15:30",
-      "bis": "17:00",
-      "dauer": "90 Minuten",
+      "von": "17:00",
+      "bis": "19:30",
+      "dauer": "150 Minuten",
       "name": "Somai-Flow",
       "stile": "Vinyasa · Yin · Pranayam (Atemtechniken) · Sound",
       "beschreibung": "Lasse den Stress der Woche los und sammle deine ur-eigene Energie für ein erfülltes Wochenende. Im Vinyasa, Yin und Sound-Flow lösen wir Verspannungen und Blockaden. Unser Fokus liegt auf somatisch erforschender Körperwahrnehmung.",
