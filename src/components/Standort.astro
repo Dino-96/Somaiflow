@@ -34,7 +34,7 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
       {address}
     </p>
 
-    <!-- Foto vom Kursraum (im CMS: "8 · Standort"). Ohne Foto rückt die Karte nach oben. -->
+    <!-- Foto vom Kursraum. Ohne Foto rückt die Karte nach oben. -->
     {standort.foto && (
       <figure class="mt-10 relative aspect-[16/9] md:aspect-[2/1] rounded-[24px] overflow-hidden border border-border/60 shadow-soft">
         <img src={standort.foto} alt={standort.fotoAlt} width="1600" height="1046" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />

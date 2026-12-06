@@ -1,6 +1,6 @@
 /**
  * Wandelt die einfache Text-Notation aus den JSON-Dateien (src/data) in HTML um.
- * Regeln, die Simone im CMS sieht:
+ * Regeln für die Texte in src/data:
  *   Zeilenumbruch  -> <br />
  *   *Wort*         -> hervorgehobenes Wort (CSS-Klasse per Option, Standard: key-word)
  *   [Text](#ziel)  -> Link innerhalb der Seite

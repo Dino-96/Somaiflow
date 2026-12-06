@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /auth
-Disallow: /callback
 
 Sitemap: https://somaiflow.de/sitemap-index.xml
