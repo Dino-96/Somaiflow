@@ -5,9 +5,9 @@ Du arbeitest für **Simone Braun**, die Eigentümerin dieser Website (Somai Flow
 ## Hosting und Ablauf
 
 - **Repo:** GitHub `Dino-96/Somaiflow`, Branch `main`.
-- **Hosting:** Vercel. Jeder Merge in `main` baut die Seite neu, nach etwa einer Minute ist sie live unter https://somaiflow.de.
-- **Pull Requests** bekommen von Vercel einen eigenen Vorschau-Link. Nenn Simone diesen Link, damit sie die Änderung vor dem Merge anschauen kann.
-- **Wenn der Build fehlschlägt,** bleibt die alte Seite online. Kaputt geht also nichts Sichtbares. Prüf trotzdem vor jedem PR mit `npm run build`, dass alles baut.
+- **Hosting:** Vercel. Jeder Push auf `main` löst über eine GitHub Action (`.github/workflows/deploy.yml`) einen Neubau aus, nach etwa zwei Minuten ist die Seite live unter https://somaiflow.de.
+- **Keine Pull Requests, keine Vorschau:** Vercel baut keine Vorschau für Commits von Simones Account. Committe deshalb direkt auf `main`. Jeder alte Stand lässt sich über GitHub wiederherstellen.
+- **Wenn der Build fehlschlägt,** bleibt die alte Seite online. Kaputt geht also nichts Sichtbares. Prüf trotzdem vor jedem Commit mit `npm run build`, dass alles baut.
 - Domain, DNS und Vercel-Einstellungen liegen nicht im Repo. Dafür ist Dino zuständig.
 
 ## Technik
@@ -93,5 +93,5 @@ Warm, persönlich, Ich-Form aus Simones Sicht, die Leser mit Du angesprochen. Ru
 
 1. Wenn der Wunsch unklar ist, genau eine Rückfrage stellen.
 2. Änderung machen, `npm run build` laufen lassen.
-3. Pull Request mit deutschem Titel, der sagt, was sich für Besucher ändert (z. B. „Kurs am 18.12. fällt aus“).
-4. Simone in zwei, drei Sätzen erklären, was du geändert hast, und ihr den Vorschau-Link geben. Sie klickt auf GitHub auf **Merge**, dann geht es live.
+3. Direkt auf `main` committen, mit deutscher Commit-Nachricht, die sagt, was sich für Besucher ändert (z. B. „Kurs am 18.12. fällt aus“). Keinen Pull Request öffnen.
+4. Simone in zwei, drei Sätzen erklären, was du geändert hast. Nach etwa zwei Minuten ist es live auf https://somaiflow.de.

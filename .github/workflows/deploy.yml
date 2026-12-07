@@ -1,0 +1,17 @@
+name: Deploy auf Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vercel Deploy Hook aufrufen
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret VERCEL_DEPLOY_HOOK fehlt"; exit 1; fi
+          curl -fsS -X POST "$HOOK"
