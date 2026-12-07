@@ -7,7 +7,7 @@ Du arbeitest für **Simone Braun**, die Eigentümerin dieser Website (Somai Flow
 - **Repo:** GitHub `Dino-96/Somaiflow`, Branch `main`.
 - **Hosting:** Vercel. Jeder Push auf `main` löst über eine GitHub Action (`.github/workflows/deploy.yml`) einen Neubau aus, nach etwa zwei Minuten ist die Seite live unter https://somaiflow.de.
 - **Keine Pull Requests, keine Vercel-Vorschau:** Vercel baut für Commits von Simones Account keine Vorschau. Committe nach Simones Freigabe direkt auf `main`. Jeder alte Stand lässt sich über GitHub wiederherstellen.
-- **Wenn der Build fehlschlägt,** bleibt die alte Seite online. Kaputt geht also nichts Sichtbares. Prüf trotzdem vor jedem Commit mit `npm run build`, dass alles baut.
+- **Wenn der Build fehlschlägt,** bleibt die alte Seite online. Kaputt geht also nichts Sichtbares.
 - Domain, DNS und Vercel-Einstellungen liegen nicht im Repo. Dafür ist Dino zuständig.
 
 ## Technik
@@ -94,8 +94,8 @@ Warm, persönlich, Ich-Form aus Simones Sicht, die Leser mit Du angesprochen. Ru
 Simone sagt in einfachen Worten, was sie möchte (z. B. „Der Kurs am 18.12. fällt aus“). Sie muss nichts über Technik wissen. Ihre einzige Aufgabe ist, die Änderung anzuschauen und freizugeben.
 
 1. Wenn der Wunsch unklar ist, genau eine Rückfrage stellen.
-2. Änderung machen, `npm run build` laufen lassen.
-3. **Zeig Simone nur den geänderten Bereich:** Starte die gebaute Seite (`npm run preview`) und mach einen Screenshot nur von der betroffenen Sektion, einmal in Handy-Breite (390 px) und einmal am Computer (1280 px). Wenn du keinen Screenshot machen kannst, beschreib in zwei, drei Sätzen genau, wie es aussieht.
+2. Änderung machen. Kein `npm run build` und keine Browser-Screenshots nötig.
+3. **Zeig Simone nur den geänderten Bereich,** so wie er gecodet aussehen würde, direkt hier im Chat. Nicht die ganze Seite.
 4. **Sag ihr, wo der Bereich auf der Seite steht,** in ihren Worten, z. B. „unter dem großen Bild ganz oben, vor ‚Über mich‘“. Und in einem Satz, was sich gegenüber vorher ändert.
 5. Frag, ob du es freigeben sollst. Erst wenn sie zustimmt („passt“, „ja“, „freigeben“): direkt auf `main` committen und pushen, mit deutscher Commit-Nachricht, die sagt, was sich für Besucher ändert. Keinen Pull Request öffnen. Nach etwa zwei Minuten ist es live auf https://somaiflow.de.
 6. Will sie etwas anders haben, ändern und wieder ab Schritt 3.
