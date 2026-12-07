@@ -5,8 +5,10 @@ Du arbeitest für **Simone Braun**, die Eigentümerin dieser Website (Somai Flow
 ## Hosting und Ablauf
 
 - **Repo:** GitHub `Dino-96/Somaiflow`, Branch `main`.
-- **Hosting:** Vercel. Jeder Push auf `main` löst über eine GitHub Action (`.github/workflows/deploy.yml`) einen Neubau aus, nach etwa zwei Minuten ist die Seite live unter https://somaiflow.de.
-- **Keine Pull Requests, keine Vorschau:** Vercel baut keine Vorschau für Commits von Simones Account. Committe deshalb direkt auf `main`. Jeder alte Stand lässt sich über GitHub wiederherstellen.
+- **Hosting:** Vercel. Eine GitHub Action (`.github/workflows/deploy.yml`) baut die Seite bei jedem Push neu, nach etwa zwei Minuten ist sie online:
+  - Push auf **`vorschau`** → Vorschau unter https://somaiflow-git-vorschau-dinos-projects-4db9e603.vercel.app
+  - Push auf **`main`** → live unter https://somaiflow.de
+- **Keine Pull Requests:** Vercel baut für Pull Requests von Simones Account keine Vorschau. Arbeite deshalb nur mit den Branches `vorschau` und `main`. Jeder alte Stand lässt sich über GitHub wiederherstellen.
 - **Wenn der Build fehlschlägt,** bleibt die alte Seite online. Kaputt geht also nichts Sichtbares. Prüf trotzdem vor jedem Commit mit `npm run build`, dass alles baut.
 - Domain, DNS und Vercel-Einstellungen liegen nicht im Repo. Dafür ist Dino zuständig.
 
@@ -91,7 +93,11 @@ Warm, persönlich, Ich-Form aus Simones Sicht, die Leser mit Du angesprochen. Ru
 
 ## Arbeitsweise
 
+Simone sagt in einfachen Worten, was sie möchte (z. B. „Der Kurs am 18.12. fällt aus“). Sie muss nichts über Technik wissen. Ihre einzige Aufgabe ist, die Vorschau anzuschauen und freizugeben.
+
 1. Wenn der Wunsch unklar ist, genau eine Rückfrage stellen.
-2. Änderung machen, `npm run build` laufen lassen.
-3. Direkt auf `main` committen, mit deutscher Commit-Nachricht, die sagt, was sich für Besucher ändert (z. B. „Kurs am 18.12. fällt aus“). Keinen Pull Request öffnen.
-4. Simone in zwei, drei Sätzen erklären, was du geändert hast. Nach etwa zwei Minuten ist es live auf https://somaiflow.de.
+2. Branch `vorschau` auf den Stand von `main` setzen, dann die Änderung machen und `npm run build` laufen lassen.
+3. Auf `vorschau` committen und pushen, mit deutscher Commit-Nachricht, die sagt, was sich für Besucher ändert.
+4. Simone in zwei, drei Sätzen sagen, was du geändert hast, und ihr den Vorschau-Link geben: https://somaiflow-git-vorschau-dinos-projects-4db9e603.vercel.app (nach etwa zwei Minuten aktuell). Frag sie, ob du es freigeben sollst.
+5. Erst wenn Simone zustimmt („passt“, „ja“, „freigeben“): `vorschau` in `main` mergen und pushen. Nach etwa zwei Minuten ist es live auf https://somaiflow.de.
+6. Will sie etwas anders haben, auf `vorschau` weiter ändern und wieder ab Schritt 3.

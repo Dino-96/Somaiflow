@@ -1,8 +1,10 @@
 name: Deploy auf Vercel
 
+# main     -> Live-Seite (Secret VERCEL_DEPLOY_HOOK)
+# vorschau -> Vorschau-Seite (Secret VERCEL_DEPLOY_HOOK_VORSCHAU)
 on:
   push:
-    branches: [main]
+    branches: [main, vorschau]
   workflow_dispatch:
 
 jobs:
@@ -11,7 +13,7 @@ jobs:
     steps:
       - name: Vercel Deploy Hook aufrufen
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          HOOK: ${{ github.ref_name == 'vorschau' && secrets.VERCEL_DEPLOY_HOOK_VORSCHAU || secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -z "$HOOK" ]; then echo "Secret VERCEL_DEPLOY_HOOK fehlt"; exit 1; fi
+          if [ -z "$HOOK" ]; then echo "Deploy-Hook-Secret für ${{ github.ref_name }} fehlt"; exit 1; fi
           curl -fsS -X POST "$HOOK"
