@@ -1,0 +1,65 @@
+---
+import standort from '../data/standort.json';
+
+const donnerstage = [
+  '17.12.2026',
+  '14.01.2027',
+  '21.01.2027',
+  '28.01.2027',
+  '04.02.2027',
+  '11.02.2027',
+  '18.02.2027',
+  '25.02.2027',
+];
+const freitage = [
+  '18.12.2026',
+  '15.01.2027',
+  '22.01.2027',
+  '29.01.2027',
+  '05.02.2027',
+  '12.02.2027',
+  '26.02.2027',
+];
+const ort = `${standort.ortTitel} · ${standort.ortZeile}`;
+---
+
+<section id="termine" class="section-pad bg-canvas">
+  <div class="container-wide">
+    <div class="card !p-6 md:!p-12">
+      <header class="max-w-2xl">
+        <p class="pill-label">T E R M I N E</p>
+        <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">Komm in den Fluss.</h2>
+        <p class="mt-5 text-lg md:text-xl italic text-ink-muted leading-[1.5]" style="font-family: var(--font-display);">
+          Hier findest du die nächsten Termine für deine Auszeit in Riedlingen.
+        </p>
+      </header>
+
+      <div class="mt-9 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <div class="rounded-2xl bg-[#E7EDE5] p-5 md:p-7">
+          <h3 class="text-sm tracking-[0.18em] uppercase text-eucalyptus-deep font-medium">Donnerstag</h3>
+          <p class="mt-2 text-sm text-ink-muted">06:30 – 07:15 Uhr</p>
+          <ul class="mt-5 divide-y divide-eucalyptus/30">
+            {donnerstage.map((datum) => (
+              <li class="py-3 display text-xl md:text-2xl text-ink">{datum}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-sand/50 p-5 md:p-7">
+          <h3 class="text-sm tracking-[0.18em] uppercase text-ink-muted font-medium">Freitag</h3>
+          <p class="mt-2 text-sm text-ink-muted">17:00 – 18:30 Uhr</p>
+          <ul class="mt-5 divide-y divide-taupe/60">
+            {freitage.map((datum) => (
+              <li class="py-3 display text-xl md:text-2xl text-ink">{datum}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-border/60 pt-6">
+        <a href="#standort" class="text-sm text-eucalyptus-deep hover:text-ink transition-colors">{ort} · Weg zum Kursort →</a>
+        <p class="mt-4 text-sm text-ink-muted">Schreib mir gerne, wenn du Fragen zu einem der Termine hast.</p>
+        <a href="#kontakt" class="inline-block mt-3 text-sm text-eucalyptus-deep hover:text-ink transition-colors">Fragen? Schreib mir →</a>
+      </div>
+    </div>
+  </div>
+</section>
