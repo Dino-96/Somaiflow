@@ -5,14 +5,7 @@ import Footer from '../components/Footer.astro';
 import seo from '../data/seo.json';
 import kontakt from '../data/kontakt.json';
 import standort from '../data/standort.json';
-import kurse from '../data/kurse.json';
 import { site } from '../config/site';
-
-// Wochentag (Anzeige in kurse.json) → schema.org dayOfWeek
-const WOCHENTAGE: Record<string, string> = {
-  Montag: 'Monday', Dienstag: 'Tuesday', Mittwoch: 'Wednesday', Donnerstag: 'Thursday',
-  Freitag: 'Friday', Samstag: 'Saturday', Sonntag: 'Sunday',
-};
 
 interface Props {
   title?: string;
@@ -50,14 +43,6 @@ const localBusiness = {
     latitude: standort.lat,
     longitude: standort.lng,
   },
-  // Kurszeiten für Google. Während einer Pause (kurse.json → sommerpause.aktiv) werden sie weggelassen.
-  ...(kurse.sommerpause.aktiv
-    ? {}
-    : {
-        openingHoursSpecification: kurse.kurse
-          .filter((k) => WOCHENTAGE[k.tag])
-          .map((k) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: WOCHENTAGE[k.tag], opens: k.von, closes: k.bis })),
-      }),
   priceRange: 'Spendenbasis',
   inLanguage: 'de-DE',
   image: ogImage,

@@ -1,7 +1,7 @@
 {
-  "label": "Kurse",
+  "label": "Termine",
   "headline": "Komm in den *Fluss*.",
-  "intro": "Wöchentliche Flows in Riedlingen. Ein lebendiger Wechsel zwischen Kraft und Loslassen.",
+  "intro": "Hier findest du die nächsten Termine für deine Auszeit in Riedlingen.",
   "aktuell": {
     "label": "Aktuell",
     "text": ""
@@ -14,27 +14,22 @@
   },
   "button": "Weg zum Kursort",
   "link": "Fragen? Schreib mir",
-  "hinweis": "Schreib mir gerne vorher oder komm einfach vorbei, auch ohne Anmeldung.",
-  "kurse": [
-    {
-      "tag": "Donnerstag",
-      "von": "06:30",
-      "bis": "07:15",
-      "dauer": "45 Minuten",
-      "name": "Morgen-Flow",
-      "stile": "Vinyasa · Hatha · Yin",
-      "beschreibung": "Ein lebendiger Flow zwischen Kraft und Loslassen. Wir bewegen uns im Fluss unserer Energie, finden Tiefe in der Atmung und schenken Körper und Seele Raum.",
-      "motto": "Bevor der Tag laut wird."
-    },
-    {
-      "tag": "Freitag",
-      "von": "17:00",
-      "bis": "18:30",
-      "dauer": "90 Minuten",
-      "name": "Somai-Flow",
-      "stile": "Vinyasa · Yin · Pranayam (Atemtechniken) · Sound",
-      "beschreibung": "Lasse den Stress der Woche los und sammle deine ur-eigene Energie für ein erfülltes Wochenende. Im Vinyasa, Yin und Sound-Flow lösen wir Verspannungen und Blockaden. Unser Fokus liegt auf somatisch erforschender Körperwahrnehmung.",
-      "motto": "Bevor das Wochenende beginnt."
-    }
+  "hinweis": "Schreib mir gerne, wenn du Fragen zu einem der Termine hast.",
+  "termine": [
+    { "datum": "2026-12-17", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2026-12-18", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-01-14", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-01-15", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-01-21", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-01-22", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-01-28", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-01-29", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-02-04", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-02-05", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-02-11", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-02-12", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-02-18", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-02-25", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-02-26", "tag": "Freitag", "von": "17:00", "bis": "18:30" }
   ]
 }
