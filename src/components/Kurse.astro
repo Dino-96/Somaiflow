@@ -1,34 +1,24 @@
 ---
 /**
- * Stundenplan: alle wöchentlichen Kurse in einer Sektion.
- * Texte, Pausen-Schalter und Kursliste kommen aus src/data/kurse.json.
+ * Individuelle Termine in einer übersichtlichen Tabelle.
+ * Termine und Texte kommen aus src/data/kurse.json.
  * Der Ort kommt aus src/data/standort.json.
  */
 import kurseData from '../data/kurse.json';
 import standort from '../data/standort.json';
 import { rich } from '../lib/text';
 
-const SOMMERPAUSE = kurseData.sommerpause.aktiv;
-// Aktueller Hinweis: nur im Normalbetrieb und nur, wenn ein Text eingetragen ist.
-const AKTUELL = !SOMMERPAUSE && Boolean(kurseData.aktuell?.text?.trim());
-const ort =`${standort.ortTitel} · ${standort.ortZeile}`;
-const ctaText = SOMMERPAUSE ? kurseData.sommerpause.button : kurseData.button;
-// Normalbetrieb: Button führt zum Standort (keine Anmeldung nötig). Sommerpause: weiter zum Kontakt.
-const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
+const AKTUELL = Boolean(kurseData.aktuell?.text?.trim());
+const ort = `${standort.ortTitel} · ${standort.ortZeile}`;
 ---
 
 <section id="kurse" class="relative section-pad pt-12 md:pt-24 pb-12 md:pb-24 overflow-hidden reveal">
-  <!-- Misty top transition: nimmt den Sand-Ton vom Hero-Ende auf, damit keine Kante entsteht -->
   <div class="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-sand/40 to-transparent pointer-events-none" aria-hidden="true"></div>
-
-  <!-- Subtle eucalyptus glow, top-left -->
   <div
     class="absolute top-[10%] left-[-200px] w-[480px] h-[480px] rounded-full opacity-[0.10] pointer-events-none"
     style="background: radial-gradient(circle, var(--color-eucalyptus) 0%, transparent 65%);"
     aria-hidden="true"
   ></div>
-
-  <!-- Soft sky glow, bottom-right -->
   <div
     class="absolute bottom-[-220px] right-[-200px] w-[560px] h-[560px] rounded-full opacity-[0.13] pointer-events-none"
     style="background: radial-gradient(circle, var(--color-sky) 0%, transparent 60%);"
@@ -36,39 +26,19 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
   ></div>
 
   <div class="relative z-10 max-w-[92rem] xl:max-w-[min(92rem,92vw)] mx-auto px-6 md:px-8">
-    <!-- Card wrapper (md+ only) -->
     <div class="md:bg-card md:rounded-[36px] md:shadow-medium md:border md:border-border/60 md:px-12 lg:px-20 md:py-14 lg:py-16">
-
-      <!-- Kopf -->
       <header class="text-center md:text-left max-w-2xl mx-auto md:mx-0">
         <p class="pill-label">{kurseData.label}</p>
-
         <h2 class="display text-[2.125rem] sm:text-[2.5rem] lg:text-[3rem] leading-[1.08] mt-5">
           <Fragment set:html={rich(kurseData.headline)} />
         </h2>
-
         <p class="mt-6 text-xl md:text-[1.375rem] italic text-ink-muted leading-[1.5]" style="font-family: var(--font-display);">
           {kurseData.intro}
         </p>
       </header>
 
-      {SOMMERPAUSE && (
-        <!-- Sommerpause-Hinweis (kurse.json → sommerpause.aktiv) -->
-        <div
-          class="mt-10 md:mt-12 bg-sand rounded-2xl px-6 py-5 md:px-7 flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-2 text-center sm:text-left"
-          role="status"
-        >
-          <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium shrink-0">{kurseData.sommerpause.label}</p>
-          <p class="text-sm md:text-[0.9375rem] text-ink-muted leading-[1.6]" set:html={rich(kurseData.sommerpause.text)} />
-        </div>
-      )}
-
       {AKTUELL && (
-        <!-- Aktueller Hinweis (kurse.json → aktuell.text), z. B. Ausfall oder geänderte Uhrzeit. Leer = kein Balken. -->
-        <div
-          class="mt-10 md:mt-12 bg-sand rounded-2xl px-6 py-5 md:px-7 flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-2 text-center sm:text-left"
-          role="status"
-        >
+        <div class="mt-10 md:mt-12 bg-sand rounded-2xl px-6 py-5 md:px-7 flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-2 text-center sm:text-left" role="status">
           {kurseData.aktuell.label && (
             <p class="text-[0.7rem] tracking-[0.24em] uppercase text-eucalyptus-deep font-medium shrink-0">{kurseData.aktuell.label}</p>
           )}
@@ -76,39 +46,31 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
         </div>
       )}
 
-      <!-- Stundenplan -->
-      <ul class="mt-12 md:mt-14 border-t border-border/60" aria-label="Wöchentlicher Stundenplan">
-        {kurseData.kurse.map((k) => (
-          <li class="border-b border-border/60 py-9 md:py-11 md:grid md:grid-cols-[minmax(0,13rem)_1fr_minmax(0,12rem)] md:gap-x-10 lg:gap-x-16 md:items-start">
+      <div class="mt-12 md:mt-14 overflow-x-auto">
+        <table class="w-full border-collapse text-left" aria-label="Übersicht der kommenden Termine">
+          <thead>
+            <tr class="border-y border-border/60">
+              <th scope="col" class="py-4 pr-4 text-[0.7rem] tracking-[0.18em] uppercase text-ink-muted font-medium">Datum</th>
+              <th scope="col" class="py-4 px-4 text-[0.7rem] tracking-[0.18em] uppercase text-ink-muted font-medium">Wochentag</th>
+              <th scope="col" class="py-4 pl-4 text-[0.7rem] tracking-[0.18em] uppercase text-ink-muted font-medium text-right">Uhrzeit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {kurseData.termine.map((termin) => (
+              <tr class="border-b border-border/60">
+                <td class="py-5 pr-4 display text-[1.25rem] md:text-[1.4rem] text-ink whitespace-nowrap">
+                  <time datetime={termin.datum}>{new Date(`${termin.datum}T12:00:00`).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}</time>
+                </td>
+                <td class="py-5 px-4 text-sm md:text-base text-ink-muted">{termin.tag}</td>
+                <td class="py-5 pl-4 text-right text-sm md:text-base text-ink whitespace-nowrap">
+                  <time datetime={termin.von}>{termin.von}</time> – <time datetime={termin.bis}>{termin.bis}</time>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-            <!-- Links: Tag + Uhrzeit -->
-            <div class="text-center md:text-left">
-              <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium">{k.tag}</p>
-              <p class="display text-[1.85rem] md:text-[2rem] leading-[1.05] mt-2 whitespace-nowrap">
-                <time datetime={k.von}>{k.von}</time>
-                <span aria-hidden="true"> – </span>
-                <span class="sr-only">bis</span>
-                <time datetime={k.bis}>{k.bis}</time>
-              </p>
-              <p class="text-sm text-ink-muted mt-2">{k.dauer}</p>
-            </div>
-
-            <!-- Mitte: Name + Stile + Beschreibung -->
-            <div class="mt-6 md:mt-0 text-center md:text-left">
-              <h3 class="display italic text-[1.5rem] md:text-[1.625rem] leading-[1.15]">{k.name}</h3>
-              <p class="mt-1.5 text-xs tracking-[0.12em] uppercase text-eucalyptus-deep font-medium">{k.stile}</p>
-              <p class="mt-4 text-base text-ink-muted leading-[1.7] max-w-[32em] mx-auto md:mx-0">{k.beschreibung}</p>
-            </div>
-
-            <!-- Rechts: Motto -->
-            <p class="mt-6 md:mt-1 display italic text-[1.25rem] md:text-[1.3rem] text-ink leading-[1.4] text-center md:text-right">
-              {k.motto}
-            </p>
-          </li>
-        ))}
-      </ul>
-
-      <!-- Ort -->
       <a
         href="#standort"
         class="mt-7 inline-flex items-center gap-3 mx-auto md:mx-0 w-full md:w-auto justify-center md:justify-start text-ink-muted hover:text-ink transition-colors"
@@ -121,34 +83,24 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
         <span class="sr-only">Zum Standort</span>
       </a>
 
-      {kurseData.hinweis && !SOMMERPAUSE && (
+      {kurseData.hinweis && (
         <p class="mt-14 md:mt-12 text-center text-base text-ink">{kurseData.hinweis}</p>
       )}
 
-      <!-- CTA -->
-      <div class:list={['flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-5', kurseData.hinweis && !SOMMERPAUSE ? 'mt-6 md:mt-5' : 'mt-14 md:mt-12']}>
-        <a href={ctaHref} class="btn-primary">
-          {ctaText}
-          {SOMMERPAUSE ? (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="13 6 19 12 13 18" />
-            </svg>
-          ) : (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2c-3.9 0-7 3.1-7 7 0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7Z" />
-              <circle cx="12" cy="9" r="2.5" />
-            </svg>
-          )}
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-5 mt-6 md:mt-5">
+        <a href="#standort" class="btn-primary">
+          {kurseData.button}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2c-3.9 0-7 3.1-7 7 0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7Z" />
+            <circle cx="12" cy="9" r="2.5" />
+          </svg>
         </a>
         <a href="#kontakt" class="text-sm text-eucalyptus-deep hover:text-ink transition-colors">
           {kurseData.link} →
         </a>
       </div>
-
     </div>
   </div>
 
-  <!-- Misty bottom transition -->
   <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-b from-transparent to-canvas pointer-events-none" aria-hidden="true"></div>
 </section>
