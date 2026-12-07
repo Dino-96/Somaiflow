@@ -27,6 +27,9 @@
     { "datum": "2027-02-04", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
     { "datum": "2027-02-05", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
     { "datum": "2027-02-11", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
-    { "datum": "2027-02-12", "tag": "Freitag", "von": "17:00", "bis": "18:30" }
+    { "datum": "2027-02-12", "tag": "Freitag", "von": "17:00", "bis": "18:30" },
+    { "datum": "2027-02-18", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-02-25", "tag": "Donnerstag", "von": "06:30", "bis": "07:15" },
+    { "datum": "2027-02-26", "tag": "Freitag", "von": "17:00", "bis": "18:30" }
   ]
 }
