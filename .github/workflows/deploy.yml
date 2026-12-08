@@ -2,7 +2,7 @@ name: Deploy auf Vercel
 
 # Baut die Seite hier auf GitHub und lädt sie per Vercel CLI hoch.
 # So prüft Vercel keinen Commit-Autor (Simones Commits wären sonst blockiert).
-# Secret: VERCEL_TOKEN (Projekt wird �ber Name + Team-Slug verkn�pft)
+# Secret: VERCEL_TOKEN (Projekt wird über Name + Team-Slug verknüpft)
 on:
   push:
     branches: [main]
