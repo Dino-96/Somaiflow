@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Vercel CLI installieren
-        run: npm install --global vercel@latest
+        run: npm install --global vercel@68.9.0
       - name: Projekt verknuepfen
         run: vercel link --yes --project somaiflow --scope dinos-projects-4db9e603 --token="$VERCEL_TOKEN"
       - name: Projekt-Einstellungen holen
