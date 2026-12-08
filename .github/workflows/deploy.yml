@@ -2,7 +2,7 @@ name: Deploy auf Vercel
 
 # Baut die Seite hier auf GitHub und lÃ¤dt sie per Vercel CLI hoch.
 # So prÃ¼ft Vercel keinen Commit-Autor (Simones Commits wÃ¤ren sonst blockiert).
-# Secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# Secret: VERCEL_TOKEN (Projekt wird über Name + Team-Slug verknüpft)
 on:
   push:
     branches: [main]
@@ -16,8 +16,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +24,8 @@ jobs:
           node-version: 22
       - name: Vercel CLI installieren
         run: npm install --global vercel@latest
+      - name: Projekt verknüpfen
+        run: vercel link --yes --project somaiflow --scope dinos-projects-4db9e603 --token="$VERCEL_TOKEN"
       - name: Projekt-Einstellungen holen
         run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
       - name: Seite bauen
