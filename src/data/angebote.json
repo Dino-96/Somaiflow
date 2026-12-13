@@ -4,26 +4,30 @@
   "intro": "Mal langsam, mal schnell. Mal leicht, mal anspruchsvoll. Was genau zu Dir passt, wir finden es!",
   "yoga": {
     "titel": "Yoga",
-    "untertitel": "Sechs Wege in deinen Fluss",
+    "untertitel": "Sieben Wege in deinen Fluss",
     "liste": [
       {
         "name": "Hatha",
         "text": "Ruhig und stetig — die Mutter aller Yoga-Arten. Hält dich und erneuert deinen Energiefluss."
       },
       {
-        "name": "Ashtanga",
-        "text": "Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer."
+        "name": "Vinyasa",
+        "text": "Flows der Stärkung und Dehnung — oder einer bestimmten Peak Pose. Immer im Fluss."
       },
       {
         "name": "Yin Yoga",
         "text": "Die Zeit steht still und du darfst dich ihr hingeben. Gefühle loslassen, Blockaden auflösen."
       },
       {
-        "name": "Vinyasa",
-        "text": "Flows der Stärkung und Dehnung — oder einer bestimmten Peak Pose. Immer im Fluss."
+        "name": "Aerial",
+        "text": "Flow in the Air? Dehnung und Stärkung mit Unterstützung des Yogatuchs. Gedanken- und Wirbelsäule aushängen lassen, fast wie fliegen."
       },
       {
-        "name": "Pranayam",
+        "name": "Ashtanga",
+        "text": "Der aktive, herausfordernde Style. Trainiert innere Stärke, Beweglichkeit & Ausdauer."
+      },
+      {
+        "name": "Pranayama",
         "text": "Das Gedanken-Karusell mal anhalten? Uralte Atemtechniken aus den vedischen Schriften. Energie ausgleichen, aktivieren, beruhigen. Klären, reinigen, erneuern. Der Atem ist die Schnittstelle zwischen Körper, Emotionen und Gedanken."
       },
       {
