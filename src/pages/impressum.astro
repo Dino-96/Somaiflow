@@ -3,39 +3,24 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Impressum — Somai Flow" description="Pflichtangaben gemäß §5 TMG für somaiflow.de">
-  <section class="relative section-pad overflow-hidden">
-    <!-- Soft eucalyptus glow -->
-    <div
-      class="absolute top-0 right-1/4 w-[480px] h-[280px] rounded-full opacity-[0.12] pointer-events-none"
-      style="background: radial-gradient(ellipse, var(--color-eucalyptus) 0%, transparent 65%);"
-      aria-hidden="true"
-    ></div>
+  <!-- Flacher Look wie die Startseite: keine Karten, Abschnitte durch Haarlinien getrennt.
+       Oben mehr Luft, weil die Navigation über der Seite schwebt. -->
+  <section class="abschnitt !pt-32 md:!pt-40">
 
-    <div class="container-content relative">
+    <div class="container-content">
       <!-- Back link -->
-      <a
-        href="/"
-        class="flex w-fit items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors mb-12"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-        Zurück zur Startseite
-      </a>
+      <a href="/" class="textlink block w-fit text-sm mb-12">← Zurück zur Startseite</a>
 
       <p class="pill-label">Rechtliches</p>
-      <h1 class="display text-[2.5rem] md:text-[3.5rem] leading-[1.05] mt-4">
+      <h1 class="titel">
         Impressum
       </h1>
 
-      <!-- Main content card -->
-      <div class="mt-12 bg-card rounded-[28px] px-8 py-10 md:px-12 md:py-12 shadow-soft border border-border/60">
+      <!-- Pflichtangaben -->
+      <div class="mt-12 border-t border-line pt-10">
 
         <section class="mb-10">
-          <h2
-            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
-            style="font-family: var(--font-body);"
-          >
+          <h2 class="zeile-klein mb-4">
             Angaben gemäß §5 TMG
           </h2>
           <address class="not-italic leading-[1.9] text-ink">
@@ -46,30 +31,24 @@ import Base from '../layouts/Base.astro';
           </address>
         </section>
 
-        <hr class="border-border/60 mb-10" />
+        <hr class="border-line mb-10" />
 
         <section class="mb-10">
-          <h2
-            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
-            style="font-family: var(--font-body);"
-          >
+          <h2 class="zeile-klein mb-4">
             Kontakt
           </h2>
           <p class="text-ink leading-[1.9]">
             E-Mail:&ensp;<a
               href="mailto:sbraundeaguirre@web.de"
-              class="text-eucalyptus-deep hover:text-ink transition-colors underline-offset-4 hover:underline"
+              class="textlink"
             >sbraundeaguirre@web.de</a>
           </p>
         </section>
 
-        <hr class="border-border/60 mb-10" />
+        <hr class="border-line mb-10" />
 
         <section class="mb-10">
-          <h2
-            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
-            style="font-family: var(--font-body);"
-          >
+          <h2 class="zeile-klein mb-4">
             Berufsbezeichnung
           </h2>
           <p class="text-ink leading-[1.9]">
@@ -78,13 +57,10 @@ import Base from '../layouts/Base.astro';
           </p>
         </section>
 
-        <hr class="border-border/60 mb-10" />
+        <hr class="border-line mb-10" />
 
         <section>
-          <h2
-            class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
-            style="font-family: var(--font-body);"
-          >
+          <h2 class="zeile-klein mb-4">
             Verantwortlich für den Inhalt nach §18 Abs. 2 MStV
           </h2>
           <address class="not-italic leading-[1.9] text-ink">
@@ -97,11 +73,8 @@ import Base from '../layouts/Base.astro';
       </div>
 
       <!-- Haftungshinweis -->
-      <div class="mt-6 bg-card/60 rounded-[20px] px-8 py-8 md:px-10 border border-border/40">
-        <h2
-          class="text-xs font-medium tracking-[0.18em] uppercase text-eucalyptus-deep mb-4"
-          style="font-family: var(--font-body);"
-        >
+      <div class="mt-10 border-t border-line pt-10">
+        <h2 class="zeile-klein mb-4">
           Haftung für Inhalte
         </h2>
         <p class="text-sm text-ink-muted leading-[1.8]">
