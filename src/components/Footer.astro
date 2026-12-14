@@ -7,15 +7,15 @@ const year = new Date().getFullYear();
 const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}` : '';
 ---
 
-<footer class="relative pt-20 pb-10 bg-sand/30 border-t border-border/60">
+<footer class="dunkel pt-20 pb-10">
   <div class="container-wide grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
     <div>
       <div class="flex items-center gap-2.5">
-        <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8" loading="lazy" decoding="async" />
+        <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8 invert brightness-200" loading="lazy" decoding="async" />
         <span class="display italic text-xl">Somai Flow</span>
       </div>
       <p
-        class="mt-4 italic text-base text-ink-muted max-w-xs leading-relaxed"
+        class="mt-4 italic text-base opacity-80 max-w-xs leading-relaxed"
         style="font-family: var(--font-display);"
         set:html={rich(footer.slogan)}
       />
@@ -23,34 +23,34 @@ const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}
 
     <div>
       <p class="pill-label">Praxis</p>
-      <ul class="mt-4 space-y-2.5 text-base text-ink-muted">
-        <li><a href="#angebote" class="hover:text-ink transition-colors">Angebote</a></li>
-        <li><a href="#philosophie" class="hover:text-ink transition-colors">Philosophie</a></li>
-        <li><a href="#ueber-mich" class="hover:text-ink transition-colors">Über mich</a></li>
+      <ul class="mt-4 space-y-2.5 text-base">
+        <li><a href="#angebote" class="opacity-80 hover:opacity-100 transition-opacity">Angebote</a></li>
+        <li><a href="#philosophie" class="opacity-80 hover:opacity-100 transition-opacity">Philosophie</a></li>
+        <li><a href="#ueber-mich" class="opacity-80 hover:opacity-100 transition-opacity">Über mich</a></li>
       </ul>
     </div>
 
     <div>
       <p class="pill-label">Kontakt</p>
-      <ul class="mt-4 space-y-2.5 text-base text-ink-muted">
-        <li><a href={`mailto:${site.email}`} class="hover:text-ink transition-colors">{site.email}</a></li>
+      <ul class="mt-4 space-y-2.5 text-base">
+        <li><a href={`mailto:${site.email}`} class="opacity-80 hover:opacity-100 transition-opacity">{site.email}</a></li>
         {site.instagramUrl && (
-          <li><a href={site.instagramUrl} target="_blank" rel="noopener" class="hover:text-ink transition-colors">Instagram</a></li>
+          <li><a href={site.instagramUrl} target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity">Instagram</a></li>
         )}
         {whatsappHref && (
-          <li><a href={whatsappHref} target="_blank" rel="noopener" class="hover:text-ink transition-colors">WhatsApp</a></li>
+          <li><a href={whatsappHref} target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity">WhatsApp</a></li>
         )}
-        <li><a href="/impressum" class="hover:text-ink transition-colors">Impressum</a></li>
-        <li><a href="/datenschutz" class="hover:text-ink transition-colors">Datenschutz</a></li>
+        <li><a href="/impressum" class="opacity-80 hover:opacity-100 transition-opacity">Impressum</a></li>
+        <li><a href="/datenschutz" class="opacity-80 hover:opacity-100 transition-opacity">Datenschutz</a></li>
       </ul>
     </div>
   </div>
 
-  <div class="container-wide mt-14 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-3">
-    <p class="text-sm text-ink-muted">
+  <div class="container-wide mt-14 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="text-sm opacity-70">
       © {year} {footer.copyright}
     </p>
-    <p class="text-sm italic text-ink-muted" style="font-family: var(--font-display);">
+    <p class="text-sm italic opacity-70" style="font-family: var(--font-display);">
       {footer.motto}
     </p>
   </div>

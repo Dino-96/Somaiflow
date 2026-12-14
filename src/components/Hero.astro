@@ -2,176 +2,61 @@
 import hero from '../data/hero.json';
 import { rich } from '../lib/text';
 
-const mandalaPetals = Array.from({ length: 12 }, (_, i) => {
-  const angle = (i * Math.PI * 2) / 12;
-  return {
-    x1: 100 + Math.cos(angle) * 42,
-    y1: 100 + Math.sin(angle) * 42,
-    x2: 100 + Math.cos(angle) * 88,
-    y2: 100 + Math.sin(angle) * 88,
-  };
-});
-
-const mandalaDots = Array.from({ length: 8 }, (_, i) => {
-  const angle = (i * Math.PI * 2) / 8 + Math.PI / 8;
-  return {
-    cx: 100 + Math.cos(angle) * 65,
-    cy: 100 + Math.sin(angle) * 65,
-  };
-});
+// Mantra aus hero.json: eine Zeile pro Wort, hier als ruhige Zeile am unteren Bildrand
+const mantra = hero.mantra.split(/\r?\n/).map((w) => w.trim()).filter(Boolean);
 ---
 
-<style>
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-4px); }
-  }
-  @keyframes draw-path {
-    to { stroke-dashoffset: 0; }
-  }
+<!-- Startbereich: ein Foto über die ganze Fläche, Text mittig darauf. Texte: src/data/hero.json -->
+<section class="dunkel relative min-h-[100svh] flex flex-col items-center justify-center text-center overflow-hidden">
+  <img
+    src="/bilder/hero-halle-leer-2048.webp"
+    srcset="/bilder/hero-halle-leer-1200.webp 1200w, /bilder/hero-halle-leer-2048.webp 2048w"
+    sizes="100vw"
+    width="2048"
+    height="1536"
+    alt={hero.bildBeschreibung}
+    class="hero-foto absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <!-- Dunkler Schleier, damit die helle Schrift lesbar bleibt -->
+  <div class="absolute inset-0 bg-ink/55" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent" aria-hidden="true"></div>
 
-  /* Mandala steht jetzt still (kein Dauerreiz am Bildrand) */
-  .mandala-svg {
-    transform-origin: center;
+  <div class="relative z-10 w-full max-w-4xl px-6 pt-28 pb-24">
+    <p class="pill-label">{hero.label}</p>
+
+    <h1
+      class="display mt-6 text-[clamp(2.25rem,6vw,4.75rem)] leading-[1.06]"
+      set:html={rich(hero.headline, { br: 'hidden md:block' })}
+    />
+
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="#kurse" class="btn-flach w-full sm:w-auto">{hero.button}</a>
+      <a href="#ueber-mich" class="btn-rand w-full sm:w-auto">{hero.link}</a>
+    </div>
+
+    {hero.hinweis && <p class="mt-6 text-[0.9375rem] text-canvas/85">{hero.hinweis}</p>}
+  </div>
+
+  <p class="absolute bottom-7 inset-x-0 z-10 zeile-klein">
+    {mantra.join(' · ')}
+  </p>
+</section>
+
+<style>
+  /* Das Foto zieht ganz langsam auf. Ersetzt ein Video, kostet keine Daten. */
+  @keyframes hero-zoom {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1); }
   }
-  .mantra-float {
-    animation: float 8s ease-in-out infinite;
+  /* Wärmerer Farbton fürs Foto. sepia = wie warm (0 = aus), saturate = wie kräftig die Farben. */
+  .hero-foto {
+    animation: hero-zoom 14s ease-out both;
+    filter: sepia(0.28) saturate(1.25) brightness(1.04);
   }
   @media (prefers-reduced-motion: reduce) {
-    .mantra-float { animation: none; }
+    .hero-foto { animation: none; }
   }
-  .botanical-path {
-    stroke-dasharray: 300;
-    stroke-dashoffset: 300;
-    animation: draw-path 1.6s ease-out forwards;
-  }
-  .botanical-path:nth-child(1) { animation-delay: 0.15s; }
-  .botanical-path:nth-child(2) { animation-delay: 0.55s; }
-  .botanical-path:nth-child(3) { animation-delay: 0.85s; }
-  .botanical-path:nth-child(4) { animation-delay: 1.15s; }
-  .botanical-path:nth-child(5) { animation-delay: 1.45s; }
 </style>
-
-<section class="relative min-h-[100svh] flex items-center pt-28 md:pt-32 pb-12 md:pb-32 overflow-hidden">
-  <!-- Mandala backdrop, off-center right, 15% opacity, eucalyptus -->
-  <div
-    class="absolute top-1/2 right-[-180px] -translate-y-1/2 pointer-events-none opacity-[0.13]"
-    aria-hidden="true"
-  >
-    <svg
-      width="780"
-      height="780"
-      viewBox="0 0 200 200"
-      fill="none"
-      stroke="currentColor"
-      class="text-eucalyptus mandala-svg"
-      stroke-width="0.25"
-    >
-      <circle cx="100" cy="100" r="42" />
-      <circle cx="100" cy="100" r="58" />
-      <circle cx="100" cy="100" r="74" />
-      <circle cx="100" cy="100" r="90" />
-      {mandalaPetals.map((p) => <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} />)}
-      {mandalaDots.map((d) => <circle cx={d.cx} cy={d.cy} r="6" />)}
-    </svg>
-  </div>
-
-  <!-- Decorative botanical line, top-left -->
-  <svg
-    class="hidden md:block absolute top-32 left-12 w-32 text-eucalyptus opacity-40 pointer-events-none rotate-[-8deg]"
-    viewBox="0 0 80 200"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="0.7"
-    aria-hidden="true"
-  >
-    <path class="botanical-path" d="M40 10 C 38 60, 42 120, 40 190" />
-    <path class="botanical-path" d="M40 40 C 50 45, 60 50, 65 60" />
-    <path class="botanical-path" d="M40 80 C 30 85, 20 90, 15 100" />
-    <path class="botanical-path" d="M40 120 C 50 125, 60 130, 65 140" />
-    <path class="botanical-path" d="M40 160 C 30 165, 20 170, 15 180" />
-  </svg>
-
-  <!--
-    Mobil: die linke Spalte löst sich auf (contents), damit die Überschrift in dieselbe Grid-Zelle
-    wie das Foto rutscht und auf der Bildkarte steht. Reihenfolge: Label → Foto mit Überschrift → Text → Button.
-    Ab md: klassisch zweispaltig, Text links, Foto rechts.
-  -->
-  <div class="container-wide w-full relative z-10 grid grid-cols-12 gap-x-6 md:gap-x-12 md:gap-y-16 items-center">
-    <!-- Left: Headline + Subline + CTA -->
-    <div class="contents md:block md:col-start-1 md:row-start-1 md:col-span-7 md:relative md:z-10">
-      <!-- Was und wo: in den ersten Sekunden lesbar, bevor die poetische Überschrift kommt -->
-      <p class="pill-label col-span-12 row-start-1">{hero.label}</p>
-
-      <!-- Desktop: drei Zeilen (Umbrüche stehen in hero.json), damit der CTA über der Falz bleibt. -->
-      <h1
-        class:list={[
-          'display leading-[1.04] text-[clamp(2.25rem,3.9vw,4.75rem)] md:mt-5',
-          'max-md:col-start-1 max-md:col-span-12 max-md:row-start-2 max-md:self-start max-md:relative max-md:z-20',
-          'max-md:text-[2rem] max-md:leading-[1.08] max-md:text-white max-md:px-6 max-md:pt-7',
-          'max-md:[text-shadow:0_1px_14px_rgba(43,37,32,0.35)]',
-        ]}
-        set:html={rich(hero.headline, { br: 'hidden md:block' })}
-      />
-
-      <div class="col-span-12 row-start-3 mt-14 md:mt-7 space-y-4 max-w-lg text-base text-ink-muted leading-[1.65]">
-        {hero.absaetze.map((absatz) => (
-          <p set:html={rich(absatz, { em: 'text-blush-deep' })} />
-        ))}
-      </div>
-
-      <div class="col-span-12 row-start-4 mt-8 flex flex-wrap items-center gap-6">
-        <a href="#kurse" class="btn-primary">
-          {hero.button}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="13 6 19 12 13 18" />
-          </svg>
-        </a>
-        <a href="#ueber-mich" class="text-base text-eucalyptus-deep hover:text-ink transition-colors">
-          {hero.link} →
-        </a>
-      </div>
-
-      {hero.hinweis && (
-        <p class="col-span-12 row-start-5 mt-5 text-[0.9375rem] text-ink-muted">{hero.hinweis}</p>
-      )}
-    </div>
-
-    <!-- Right: Floating photo + mantra card -->
-    <div class="col-start-1 col-span-12 row-start-2 md:col-start-8 md:row-start-1 md:col-span-5 relative md:max-w-[440px] md:ml-auto w-full max-md:mt-5">
-      <!-- Hero photo: Simone in Meditation -->
-      <figure class="relative aspect-[3/4] md:aspect-[4/5] rounded-[28px] overflow-hidden shadow-medium">
-        <img
-          src="/hero.webp"
-          width="960"
-          height="1200"
-          alt={hero.bildBeschreibung}
-          class="absolute inset-0 w-full h-full object-cover object-center"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <!-- Mobil: dunkler Verlauf oben über dem Himmel, damit die Überschrift lesbar ist und Simone frei bleibt -->
-        <div class="md:hidden absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-ink/70 via-ink/35 to-transparent pointer-events-none" aria-hidden="true"></div>
-      </figure>
-
-      <!-- Floating mantra oval (overlaps photo) -->
-      <!-- Mobil unten links am Kartenrand, damit es weder Überschrift noch Simone verdeckt -->
-      <div class="absolute -bottom-8 left-3 md:-bottom-10 md:-left-16 lg:-left-20 mantra-float">
-        <div class="bg-sand rounded-full px-7 py-6 shadow-soft border border-border/60 max-w-[200px] text-center rotate-[-2deg]">
-          <p class="display italic text-base leading-[1.3]" set:html={rich(hero.mantra)} />
-          <div class="mt-2 flex justify-center">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="text-eucalyptus" aria-hidden="true">
-              <path d="M12 3 C 6 8, 6 16, 12 21 C 18 16, 18 8, 12 3 Z" />
-              <line x1="12" y1="7" x2="12" y2="18" />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Misty bottom transition -->
-  <div class="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-b from-transparent to-sand/40 pointer-events-none" aria-hidden="true"></div>
-</section>

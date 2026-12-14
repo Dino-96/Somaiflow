@@ -1,66 +1,33 @@
 ---
 import about from '../data/ueber-mich.json';
 import { rich } from '../lib/text';
-
-// Values float around the painted lotus — placed on cream areas only,
-// so they never collide with the black brushstrokes.
-// Mobile: pulled inside the box so nothing gets clipped. Desktop: floats outside the figure.
-// Die Wörter selbst kommen aus src/data/ueber-mich.json (werte), die Positionen bleiben hier.
-const positions = [
-  { pos: 'left-[14%] top-[5%]',                     rotate: -2 },
-  { pos: 'left-[86%] top-[5%]',                     rotate:  2 },
-  { pos: 'left-[12%] md:left-[-2%] top-[40%]',      rotate: -1 },
-  { pos: 'left-[88%] md:left-[102%] top-[40%]',     rotate:  1 },
-  { pos: 'left-[30%] top-[101%] md:top-[106%]',     rotate: -2 },
-  { pos: 'left-[70%] top-[101%] md:top-[106%]',     rotate:  2 },
-];
-const values = positions.map((p, i) => ({ ...p, label: about.werte[i] })).filter((v) => v.label);
 ---
 
-<section id="ueber-mich" class="relative section-pad pt-12 md:pt-24 pb-12 md:pb-16 overflow-hidden reveal">
+<section id="ueber-mich" class="abschnitt reveal">
   <div class="container-wide">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
-      <!-- Painted lotus portrait + floating value-words -->
+      <!-- Links: Porträt (quadratisch, das Gemälde hat einen eigenen cremefarbenen Grund) und die Werte als ruhige Zeile -->
       <div class="col-span-1 md:col-span-6">
-        <div class="relative max-w-[460px] mx-auto aspect-square">
-          <!-- Portrait: square, blends into canvas (image background is already cream) -->
-          <figure class="absolute inset-0 overflow-hidden">
-            <img
-              src="/ueber-mich.webp"
-              width="1080"
-              height="1080"
-              alt={about.bildBeschreibung}
-              class="absolute inset-0 w-full h-full object-contain"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
-          <!-- Values: framing the composition without crowding the lotus -->
-          <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-            {values.map((v) => (
-              <span
-                class:list={[
-                  'absolute italic text-eucalyptus-deep whitespace-nowrap select-none',
-                  'text-[1.125rem] sm:text-[1.25rem] md:text-[1.3125rem] lg:text-[1.4375rem]',
-                  v.pos,
-                ]}
-                style={`transform: translate(-50%, -50%) rotate(${v.rotate}deg); font-family: var(--font-display);`}
-              >
-                {v.label}
-              </span>
-            ))}
-          </div>
-        </div>
+        <figure class="max-w-[460px] mx-auto">
+          <img
+            src="/ueber-mich.webp"
+            width="1080"
+            height="1080"
+            alt={about.bildBeschreibung}
+            class="w-full aspect-square object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <p class="display italic text-eucalyptus-deep text-center text-[1.125rem] md:text-[1.3125rem] leading-[1.5] mt-6">
+          {about.werte.join(' · ')}
+        </p>
       </div>
 
-      <!-- Right: Headline + Bio + CTA -->
+      <!-- Rechts: Überschrift, Bio, Button -->
       <div class="col-span-1 md:col-span-6">
         <p class="pill-label">{about.label}</p>
-        <h2
-          class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4"
-          set:html={rich(about.headline, { em: 'italic' })}
-        />
+        <h2 class="titel" set:html={rich(about.headline, { em: 'italic' })} />
 
         <!-- Erster Absatz immer sichtbar, der Rest klappt auf (weniger Text beim Scrollen) -->
         <div class="mt-8 max-w-[36em] text-ink-muted leading-[1.7]">
@@ -85,7 +52,7 @@ const values = positions.map((p, i) => ({ ...p, label: about.werte[i] })).filter
           {about.fussnote}
         </p>
 
-        <a href="#angebote" class="btn-outline mt-10">
+        <a href="#angebote" class="btn-rand mt-10">
           {about.button}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />

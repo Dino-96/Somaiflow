@@ -68,7 +68,14 @@ const localBusiness = {
 <!doctype html>
 <html lang="de">
   <head>
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Scroll-Effekte sofort anmelden, damit die Seitenhöhe von Anfang an stimmt (Sprungmarken wie /#kontakt).
+      // Nicht bei "Bewegung reduzieren". Rest: src/scripts/scroll-effekte.ts
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('scroll-fx');
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
@@ -105,6 +112,9 @@ const localBusiness = {
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/scroll-effekte';
+    </script>
     <script is:inline>
       (function () {
         function initReveal() {

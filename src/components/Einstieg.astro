@@ -1,0 +1,66 @@
+---
+// Ruhiger Einstieg direkt nach dem Foto: die beiden Fragen aus hero.json (absaetze)
+// stehen allein auf der Fläche und werden beim Scrollen Wort für Wort scharf.
+// Um den Text malt sich dabei der Pinselkreis aus dem Logo.
+// Logik: src/scripts/scroll-effekte.ts
+import hero from '../data/hero.json';
+import { rich } from '../lib/text';
+---
+
+<section class="szene relative" data-scroll="szene" aria-label="Einstieg">
+  <div class="szene-inhalt relative overflow-hidden px-6 py-24">
+    <!-- Pinselkreis (public/bilder/pinselkreis.webp, aus dem Logo geschnitten). Reine Zierde. -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+      <div class="pinselkreis"></div>
+    </div>
+
+    <div class="einstieg-text relative mx-auto text-center space-y-6" data-woerter>
+      {hero.absaetze.map((absatz) => (
+        <p
+          class="display leading-[1.22] text-ink"
+          set:html={rich(absatz, { em: 'italic text-blush-deep' })}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Kreis: so groß, dass der Text hineinpasst. Am Handy ragt er links und rechts leicht über den Rand. */
+  .pinselkreis {
+    --groesse: min(118vw, 96svh);
+    width: var(--groesse);
+    height: var(--groesse);
+    flex: none;
+    background-color: var(--color-ink);
+    opacity: 0.85;
+    -webkit-mask-image: url('/bilder/pinselkreis.webp');
+    mask-image: url('/bilder/pinselkreis.webp');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  /* Mit Scroll-Effekten: der Strich wird gemalt. Er beginnt oben, wo der Pinsel im Logo ansetzt,
+     und läuft gegen den Uhrzeigersinn einmal herum. --p kommt aus scroll-effekte.ts. */
+  :global(html.scroll-fx) .pinselkreis {
+    --t: clamp(0, var(--p, 0) / 0.9, 1); /* bei --p = 0.9 ist der Kreis zu */
+    --offen: calc((1 - var(--t)) * 380deg - 20deg);
+    opacity: calc(0.85 * clamp(0, var(--p, 0) * 6, 1));
+    -webkit-mask-image: url('/bilder/pinselkreis.webp'), conic-gradient(from 12deg, transparent var(--offen), #000 calc(var(--offen) + 20deg));
+    mask-image: url('/bilder/pinselkreis.webp'), conic-gradient(from 12deg, transparent var(--offen), #000 calc(var(--offen) + 20deg));
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  /* Text sitzt im Kreis: schmaler und etwas kleiner als eine normale Überschrift */
+  .einstieg-text {
+    max-width: min(29rem, 63vw);
+    font-size: clamp(1.0625rem, 2.3vw, 1.875rem);
+    /* Der Strich ist unten dicker als oben. Darum sitzt der Text optisch erst mittig, wenn er etwas tiefer steht. */
+    transform: translateY(clamp(0.6rem, 2svh, 1.25rem));
+  }
+</style>

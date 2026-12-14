@@ -2,115 +2,50 @@
 import philosophie from '../data/philosophie.json';
 import { rich } from '../lib/text';
 
-// Mandala backdrop: 16-petal rosette + 3 concentric rings
-const petals = Array.from({ length: 16 }, (_, i) => i * (360 / 16));
-
-// Schwebende Fotos links und rechts vom Zitat (Composition Pattern C aus BRAND.md)
-const fotoLinks = {
-  src: '/philosophie-meditation.webp',
-  alt: 'Simone sitzt in Meditation in einer offenen Holzhalle im warmen Morgenlicht',
-};
-const fotoRechts = {
+// Hintergrund: Nebel im Wald, bewusst weich und dunkel, damit das Zitat davor steht
+const foto = {
   src: '/philosophie-nebel.webp',
   alt: 'Nebel zieht durch einen tropischen Wald mit Bananenblättern',
 };
 ---
 
-<style>
-  @keyframes float-slow {
-    0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
-    50%      { transform: translateY(-5px) rotate(var(--tilt)); }
-  }
-  .float-photo {
-    animation: float-slow 9s ease-in-out infinite;
-    transform: rotate(var(--tilt));
-  }
-  .float-photo.delay { animation-delay: -3.5s; }
-  @media (prefers-reduced-motion: reduce) {
-    .float-photo { animation: none; }
-  }
-</style>
+<!-- Szene: bleibt beim Scrollen kurz stehen, das Zitat wird Wort für Wort scharf,
+     die Ringe zeichnen sich. Logik: src/scripts/scroll-effekte.ts -->
+<section id="philosophie" class="szene dunkel relative" data-scroll="szene">
+  <div class="szene-inhalt relative overflow-hidden px-6 py-24">
+    <img
+      src="/bilder/philosophie-nebel-1536.webp"
+      srcset={`${foto.src} 720w, /bilder/philosophie-nebel-1536.webp 1536w`}
+      sizes="100vw"
+      alt={foto.alt}
+      width="1536"
+      height="2048"
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-ink/65" aria-hidden="true"></div>
 
-<section id="philosophie" class="relative pt-16 md:pt-32 pb-16 md:pb-28 overflow-hidden reveal">
-  <!-- Soft ivory→sand gradient base -->
-  <div class="absolute inset-0 bg-gradient-to-b from-sand/30 via-sand/25 to-canvas pointer-events-none" aria-hidden="true"></div>
+    <!-- Drei Ringe, die sich beim Scrollen zeichnen -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="w-[min(820px,130vw)] aspect-square text-canvas opacity-30" fill="none" stroke="currentColor" stroke-width="0.4">
+        <g transform="translate(200 200) rotate(-90)">
+          <circle r="110" class="zeichnen" pathLength="1" style="--ab: 0; --bis: 0.5;" />
+          <circle r="150" class="zeichnen" pathLength="1" style="--ab: 0.1; --bis: 0.65;" />
+          <circle r="190" class="zeichnen" pathLength="1" style="--ab: 0.2; --bis: 0.9;" />
+        </g>
+      </svg>
+    </div>
 
-  <!-- Centered transparent mandala -->
-  <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
-    <svg
-      viewBox="0 0 400 400"
-      class="w-[min(760px,90vw)] aspect-square text-eucalyptus opacity-[0.18]"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="0.5"
-      stroke-linecap="round"
-    >
-      <g transform="translate(200 200)">
-        <circle r="60" />
-        <circle r="115" />
-        <circle r="180" />
-        {Array.from({ length: 24 }, (_, i) => i * 15).map((a) => (
-          <circle
-            cx={Math.cos((a * Math.PI) / 180) * 88}
-            cy={Math.sin((a * Math.PI) / 180) * 88}
-            r="1.6"
-            fill="currentColor"
-          />
-        ))}
-        {petals.map((a) => (
-          <g transform={`rotate(${a})`}>
-            <path d="M 0 -60 C -22 -90, -22 -135, 0 -180 C 22 -135, 22 -90, 0 -60 Z" />
-          </g>
-        ))}
-        {Array.from({ length: 8 }, (_, i) => i * 45 + 22.5).map((a) => (
-          <g transform={`rotate(${a})`} opacity="0.7">
-            <path d="M 0 -10 C -10 -25, -10 -45, 0 -60 C 10 -45, 10 -25, 0 -10 Z" />
-          </g>
-        ))}
-        <circle r="6" />
-        <circle r="14" />
-      </g>
-    </svg>
-  </div>
-
-  <div class="container-wide relative">
-    <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-10 items-center">
-
-      <!-- Foto links (Querformat), auf Mobile unten links -->
-      <figure class="order-2 md:order-1 col-span-6 md:col-span-3 md:mt-24 float-photo" style="--tilt: -2.5deg;">
-        <div class="rounded-[24px] overflow-hidden shadow-medium border border-border/40 aspect-[4/3]">
-          <img src={fotoLinks.src} alt={fotoLinks.alt} width="900" height="675" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-        </div>
-      </figure>
-
-      <!-- Zitat -->
-      <div class="order-1 md:order-2 col-span-12 md:col-span-6 text-center">
-        <p class="pill-label">{philosophie.label}</p>
-        <blockquote class="mt-8">
-          <p
-            class="display text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[3rem] leading-[1.18] text-ink italic"
-            set:html={rich(philosophie.zitat, { em: 'not-italic key-word', br: 'hidden md:block' })}
-          />
-        </blockquote>
-
-        <!-- Decorative divider -->
-        <div class="mt-10 flex items-center justify-center gap-3 text-eucalyptus" aria-hidden="true">
-          <span class="w-12 h-px bg-current opacity-50"></span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-            <path d="M12 3 C 6 8, 6 16, 12 21 C 18 16, 18 8, 12 3 Z" />
-            <line x1="12" y1="7" x2="12" y2="18" />
-          </svg>
-          <span class="w-12 h-px bg-current opacity-50"></span>
-        </div>
-      </div>
-
-      <!-- Foto rechts (Hochformat), auf Mobile unten rechts -->
-      <figure class="order-3 col-span-6 md:col-span-3 md:-mt-20 float-photo delay" style="--tilt: 2deg;">
-        <div class="rounded-[24px] overflow-hidden shadow-medium border border-border/40 aspect-[3/4]">
-          <img src={fotoRechts.src} alt={fotoRechts.alt} width="720" height="960" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-        </div>
-      </figure>
-
+    <div class="relative max-w-4xl mx-auto text-center">
+      <p class="pill-label">{philosophie.label}</p>
+      <blockquote class="mt-8">
+        <p
+          class="display italic text-[clamp(1.75rem,4.2vw,3.25rem)] leading-[1.18] text-canvas"
+          data-woerter
+          set:html={rich(philosophie.zitat, { em: 'not-italic key-word', br: 'hidden md:block' })}
+        />
+      </blockquote>
     </div>
   </div>
 </section>

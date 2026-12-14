@@ -1,5 +1,7 @@
 ---
-import standort from '../data/standort.json';
+// Die nächsten Termine, kompakt: zwei Spalten (Donnerstag, Freitag), die Daten laufen waagrecht.
+// Steht innerhalb der Kurse-Sektion (Kurse.astro), direkt unter dem Stundenplan.
+// Neue Termine: einfach unten in die Listen eintragen, Format TT.MM.JJJJ.
 
 const donnerstage = [
   '17.12.2026',
@@ -20,46 +22,29 @@ const freitage = [
   '12.02.2027',
   '26.02.2027',
 ];
-const ort = `${standort.ortTitel} · ${standort.ortZeile}`;
+const gruppen = [
+  { tag: 'Donnerstag', zeit: '06:30 – 07:15 Uhr', daten: donnerstage },
+  { tag: 'Freitag', zeit: '17:00 – 18:30 Uhr', daten: freitage },
+];
+// 17.12.2026 → Anzeige "17.12." und maschinenlesbar "2026-12-17"
+const kurz = (d: string) => d.slice(0, 6);
+const iso = (d: string) => d.split('.').reverse().join('-');
 ---
 
-<section id="termine" class="section-pad bg-canvas">
-  <div class="container-wide">
-    <div class="card !p-6 md:!p-12">
-      <header class="max-w-2xl">
-        <p class="pill-label">T E R M I N E</p>
-        <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">Komm in den Fluss.</h2>
-        <p class="mt-5 text-lg md:text-xl text-ink-muted leading-[1.5]" style="font-family: var(--font-display);">
-          Hier findest du die nächsten Termine für deine Auszeit in Riedlingen.
-        </p>
-      </header>
-
-      <div class="mt-9 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-        <div class="rounded-2xl bg-[#E7EDE5] p-5 md:p-7">
-          <h3 class="text-sm tracking-[0.18em] uppercase text-eucalyptus-deep font-medium">Donnerstag</h3>
-          <p class="mt-2 text-base text-ink-muted">06:30 – 07:15 Uhr</p>
-          <ul class="mt-5 divide-y divide-eucalyptus/30">
-            {donnerstage.map((datum) => (
-              <li class="py-3 display text-xl md:text-2xl text-ink">{datum}</li>
-            ))}
-          </ul>
-        </div>
-        <div class="rounded-2xl bg-sand/50 p-5 md:p-7">
-          <h3 class="text-sm tracking-[0.18em] uppercase text-ink-muted font-medium">Freitag</h3>
-          <p class="mt-2 text-base text-ink-muted">17:00 – 18:30 Uhr</p>
-          <ul class="mt-5 divide-y divide-taupe/60">
-            {freitage.map((datum) => (
-              <li class="py-3 display text-xl md:text-2xl text-ink">{datum}</li>
-            ))}
-          </ul>
-        </div>
+<div id="termine" class="mt-10 md:mt-12 scroll-mt-28">
+  <p class="zeile-klein text-center">Die nächsten Termine</p>
+  <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20 gap-y-8">
+    {gruppen.map((g) => (
+      <div class="border-t border-line pt-5">
+        <h3 class="text">
+          <span class="text-ink">{g.tag}</span> · {g.zeit}
+        </h3>
+        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 display text-xl md:text-[1.35rem]">
+          {g.daten.map((datum) => (
+            <li><time datetime={iso(datum)}>{kurz(datum)}</time></li>
+          ))}
+        </ul>
       </div>
-
-      <div class="mt-8 border-t border-border/60 pt-6">
-        <a href="#standort" class="text-base text-eucalyptus-deep hover:text-ink transition-colors">{ort} · Weg zum Kursort →</a>
-        <p class="mt-4 text-base text-ink-muted">Schreib mir gerne, wenn du Fragen zu einem der Termine hast.</p>
-        <a href="#kontakt" class="inline-block mt-3 text-base text-eucalyptus-deep hover:text-ink transition-colors">Fragen? Schreib mir →</a>
-      </div>
-    </div>
+    ))}
   </div>
-</section>
+</div>

@@ -37,10 +37,15 @@
 
   /* Borders */
   --color-border: #E0DAD0;
+  /* Haarlinie zwischen Zeilen und Abschnitten (flaches Layout) */
+  --color-line: rgb(43 37 32 / 0.16);
 
   /* Fonts */
   --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
   --font-body: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Bewegung: kräftiges Ease-out. Startet schnell, läuft weich aus. Für alles, was erscheint oder reagiert. */
+  --ease-aus: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* Shadows */
   --shadow-soft: 0 4px 24px rgba(43, 37, 32, 0.06);
@@ -250,12 +255,12 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
-  .mehr-chevron { transition: transform 0.3s ease; }
+  .mehr-chevron { transition: transform 0.2s var(--ease-aus); }
   .mehr[open] > summary .mehr-chevron { transform: rotate(180deg); }
   .mehr .mehr-zu,
   .mehr[open] .mehr-auf { display: none; }
   .mehr[open] .mehr-zu { display: inline; }
-  .mehr[open] > .mehr-inhalt { animation: mehr-ein 0.3s ease; }
+  .mehr[open] > .mehr-inhalt { animation: mehr-ein 0.22s var(--ease-aus); }
   @keyframes mehr-ein {
     from { opacity: 0; transform: translateY(-6px); }
     to   { opacity: 1; transform: none; }
@@ -265,9 +270,8 @@
      Ohne JS bleibt alles sichtbar. */
   html.js .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
-    will-change: opacity, transform;
+    transform: translateY(16px);
+    transition: opacity 0.6s var(--ease-aus), transform 0.6s var(--ease-aus);
   }
   html.js .reveal.is-visible {
     opacity: 1;
@@ -275,5 +279,168 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+}
+
+/* ==========================================================================
+   Scroll-Effekte (Prototyp)
+   Die Zahlen --p (0 bis 1) setzt src/scripts/scroll-effekte.ts.
+   Alles hängt an html.scroll-fx: ohne JS oder bei "Bewegung reduzieren"
+   greift keine dieser Regeln und die Seite sieht aus wie vorher.
+   ========================================================================== */
+
+/* 1) Hintergrund wechselt weich zwischen den Abschnitten */
+body {
+  background-color: var(--color-canvas);
+  transition: background-color 0.8s ease;
+}
+body[data-flaeche="sand"]       { background-color: color-mix(in srgb, var(--color-sand) 38%, var(--color-canvas)); }
+body[data-flaeche="eukalyptus"] { background-color: color-mix(in srgb, var(--color-eucalyptus) 20%, var(--color-canvas)); }
+/* Auf getöntem Grund werden die Akzent-Textfarben etwas dunkler, damit sie lesbar bleiben (WCAG AA) */
+body[data-flaeche] {
+  --color-eucalyptus-deep: #526A60;
+  --color-blush-deep: #8A574E;
+}
+
+/* 2) Szene: Abschnitt bleibt stehen, während der Text scharf wird */
+/* 140svh = die Szene steht für 40 % einer Bildschirmhöhe still. Länger fühlt sich nach Hängenbleiben an. */
+html.scroll-fx .szene { height: 140svh; }
+html.scroll-fx .szene-inhalt {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Wörter werden nacheinander scharf. Das Skript gibt jedem Wort, das dran ist, die Klasse .da.
+   Der Übergang läuft dann von allein und ruckelt nicht mit dem Mausrad mit.
+   Scharfe Wörter haben gar keinen Filter mehr, das spart dem Browser Arbeit. */
+html.scroll-fx [data-woerter] .wort {
+  opacity: 0.1;
+  filter: blur(8px);
+  transition: opacity 0.7s ease, filter 0.7s ease;
+}
+html.scroll-fx [data-woerter] .wort.da {
+  opacity: 1;
+  filter: none;
+}
+
+/* 3) Linien zeichnen sich beim Scrollen. Pfade brauchen pathLength="1".
+   --ab / --bis legen fest, in welchem Teil von --p die Linie entsteht. */
+html.scroll-fx .zeichnen {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - var(--ab, 0)) / (var(--bis, 1) - var(--ab, 0)), 1));
+}
+html.scroll-fx .einblenden {
+  opacity: clamp(0, (var(--p, 0) - var(--ab, 0)) / (var(--bis, 1) - var(--ab, 0)), 1);
+}
+
+/* ==========================================================================
+   Flaches Layout (Startseite)
+   Keine Karten, keine Schatten, keine gekippten Fotos. Abschnitte gehen über
+   die volle Breite, getrennt durch Farbe und Haarlinien. Viel Luft, Text mittig.
+   ========================================================================== */
+
+@layer components {
+  /* Abschnitt mit viel Luft oben und unten */
+  .abschnitt { padding-block: clamp(3.25rem, 6.5vw, 5.5rem); }
+
+  /* Kopf eines Abschnitts: Label, große Überschrift, Vorspann, alles mittig */
+  .abschnitt-kopf { max-width: 46rem; margin-inline: auto; text-align: center; }
+  .titel {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-top: 1.25rem;
+  }
+  .titel-klein {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    line-height: 1.15;
+  }
+  .vorspann {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+    margin-top: 1.5rem;
+  }
+
+  /* Fließtext */
+  .text { font-size: 1rem; line-height: 1.7; color: var(--color-ink-muted); }
+
+  /* Kleine Zeile in Großbuchstaben (Tag, Kategorie) */
+  .zeile-klein {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  /* Liste mit Haarlinien: oben eine Linie, unter jedem Eintrag eine */
+  .reihen { border-top: 1px solid var(--color-line); }
+  .reihen > * { border-bottom: 1px solid var(--color-line); padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+
+  /* Foto: gerade, ohne Schatten, nur leicht gerundet */
+  .bild { border-radius: 6px; overflow: hidden; }
+  .bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Knöpfe: flach und eckig */
+  .btn-flach, .btn-rand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ease-aus);
+  }
+  /* Drücken: der Knopf gibt leicht nach, damit man spürt, dass er reagiert */
+  .btn-flach:active, .btn-rand:active { transform: scale(0.97); }
+  .btn-flach { background: var(--color-ink); color: var(--color-canvas); border: 1px solid var(--color-ink); }
+  .btn-rand { border: 1px solid rgb(43 37 32 / 0.4); color: var(--color-ink); }
+  /* Hover nur mit Maus. Am Handy bliebe die Hover-Farbe nach dem Antippen sonst hängen. */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-flach:hover { background: var(--color-ink-muted); border-color: var(--color-ink-muted); }
+    .btn-rand:hover { background: var(--color-ink); color: var(--color-canvas); border-color: var(--color-ink); }
+  }
+  .btn-flach:focus-visible, .btn-rand:focus-visible, .textlink:focus-visible {
+    outline: 2px solid var(--color-eucalyptus);
+    outline-offset: 3px;
+  }
+
+  /* Textlink mit Pfeil oder ohne */
+  .textlink {
+    color: var(--color-eucalyptus-deep);
+    text-decoration: underline;
+    text-decoration-color: rgb(94 119 109 / 0.4);
+    text-underline-offset: 4px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .textlink:hover { color: var(--color-ink); text-decoration-color: currentColor; }
+
+  /* Dunkler Abschnitt: helle Schrift auf dunklem Grund oder Foto */
+  .dunkel { background: var(--color-ink); color: var(--color-canvas); --color-line: rgb(252 250 246 / 0.22); }
+  .dunkel h1, .dunkel h2, .dunkel h3, .dunkel h4 { color: var(--color-canvas); }
+  .dunkel .pill-label, .dunkel .zeile-klein { color: var(--color-sand); }
+  .dunkel .text, .dunkel .vorspann { color: rgb(252 250 246 / 0.82); }
+  .dunkel .textlink { color: var(--color-sand); text-decoration-color: rgb(231 220 198 / 0.5); }
+  .dunkel .textlink:hover { color: var(--color-canvas); }
+  .dunkel .btn-flach { background: var(--color-canvas); color: var(--color-ink); border-color: var(--color-canvas); }
+  .dunkel .btn-rand { border-color: rgb(252 250 246 / 0.6); color: var(--color-canvas); }
+  @media (hover: hover) and (pointer: fine) {
+    .dunkel .btn-flach:hover { background: var(--color-sand); border-color: var(--color-sand); }
+    .dunkel .btn-rand:hover { background: var(--color-canvas); color: var(--color-ink); border-color: var(--color-canvas); }
   }
 }
