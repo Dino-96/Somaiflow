@@ -13,8 +13,8 @@ const whatsappHref = site.whatsappNumber
 
 const fieldClass =
   'w-full rounded-2xl border border-border bg-card px-4 py-3 text-base text-ink placeholder:text-ink-subtle transition-colors focus:border-eucalyptus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-eucalyptus aria-[invalid=true]:border-blush';
-const labelClass = 'block text-sm font-medium text-ink-muted mb-1.5';
-const errorClass = 'hidden mt-1.5 text-sm text-blush-deep text-left';
+const labelClass = 'block text-base font-medium text-ink-muted mb-1.5';
+const errorClass = 'hidden mt-1.5 text-[0.9375rem] text-blush-deep text-left';
 ---
 
 <section id="kontakt" class="relative section-pad pt-12 md:pt-24 pb-12 md:pb-24 overflow-hidden md:h-full reveal">
@@ -95,7 +95,7 @@ const errorClass = 'hidden mt-1.5 text-sm text-blush-deep text-left';
         </div>
 
         <div>
-          <label class="flex items-start gap-3 text-sm text-ink-muted cursor-pointer">
+          <label class="flex items-start gap-3 text-[0.9375rem] text-ink-muted cursor-pointer">
             <input
               id="kf-privacy"
               name="privacy"
@@ -124,7 +124,7 @@ const errorClass = 'hidden mt-1.5 text-sm text-blush-deep text-left';
         </div>
       </form>
 
-      <p id="kontakt-status" role="status" aria-live="polite" class="hidden mt-5 text-sm text-ink-muted leading-relaxed"></p>
+      <p id="kontakt-status" role="status" aria-live="polite" class="hidden mt-5 text-base text-ink-muted leading-relaxed"></p>
 
       <!-- Direct channels -->
       <div class="mt-8 pt-6 border-t border-border/60">
@@ -141,7 +141,7 @@ const errorClass = 'hidden mt-1.5 text-sm text-blush-deep text-left';
             <button
               type="button"
               id="kontakt-copy"
-              class="btn-outline !py-1.5 !px-3.5 text-xs shrink-0"
+              class="btn-outline !py-1.5 !px-3.5 !text-sm shrink-0"
               data-email={email}
               aria-label="E-Mail-Adresse kopieren"
             >

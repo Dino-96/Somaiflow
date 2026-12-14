@@ -52,7 +52,20 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
         data-lat={standort.lat}
         data-lng={standort.lng}
         data-popup={popup}
-      ></div>
+      >
+        <!-- Zwei-Klick-Lösung: Die Karte lädt erst nach Klick, vorher geht keine Anfrage an OpenStreetMap -->
+        <div id="standort-map-consent" class="h-full min-h-[320px] flex flex-col items-center justify-center gap-4 px-6 py-10 bg-card text-center">
+          <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true">
+            <path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.8 1.5 28.5 17 42.5 17 42.5S32.5 28.5 32.5 16.8C32.5 8.3 25.6 1.5 17 1.5Z" fill="#5E776D" stroke="#FCFAF6" stroke-width="2"/>
+            <circle cx="17" cy="16.5" r="5.5" fill="#FCFAF6"/>
+          </svg>
+          <button type="button" id="standort-map-load" class="btn-outline">Karte laden</button>
+          <p class="max-w-sm text-[0.9375rem] text-ink-muted leading-[1.6]">
+            Beim Laden wird eine Verbindung zu OpenStreetMap hergestellt und deine IP-Adresse übertragen.
+            Mehr dazu in der <a href="/datenschutz#karte" class="underline underline-offset-2 hover:text-ink">Datenschutzerklärung</a>.
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- Directions link -->
@@ -60,7 +73,7 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
       href={mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="mt-8 self-center inline-flex items-center gap-2 text-sm text-eucalyptus-deep hover:text-ink transition-colors"
+      class="mt-8 self-center inline-flex items-center gap-2 text-base text-eucalyptus-deep hover:text-ink transition-colors"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <polygon points="3 11 22 2 13 21 11 13 3 11" />
@@ -96,26 +109,32 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
 </style>
 
 <script>
-  import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
 
-  // Eigener Marker als SVG in Markenfarbe: lädt nichts von fremden Servern (DSGVO)
-  const pin = L.divIcon({
-    className: 'standort-pin',
-    html: `<svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true">
-      <path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.8 1.5 28.5 17 42.5 17 42.5S32.5 28.5 32.5 16.8C32.5 8.3 25.6 1.5 17 1.5Z" fill="#5E776D" stroke="#FCFAF6" stroke-width="2"/>
-      <circle cx="17" cy="16.5" r="5.5" fill="#FCFAF6"/>
-    </svg>`,
-    iconSize: [34, 44],
-    iconAnchor: [17, 43],
-    popupAnchor: [0, -40],
-  });
-
   const el = document.getElementById('standort-map');
-  if (el) {
+  const loadBtn = document.getElementById('standort-map-load');
+
+  async function ladeKarte() {
+    if (!el) return;
+    const L = (await import('leaflet')).default;
+
+    // Eigener Marker als SVG in Markenfarbe: lädt nichts von fremden Servern (DSGVO)
+    const pin = L.divIcon({
+      className: 'standort-pin',
+      html: `<svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true">
+        <path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.8 1.5 28.5 17 42.5 17 42.5S32.5 28.5 32.5 16.8C32.5 8.3 25.6 1.5 17 1.5Z" fill="#5E776D" stroke="#FCFAF6" stroke-width="2"/>
+        <circle cx="17" cy="16.5" r="5.5" fill="#FCFAF6"/>
+      </svg>`,
+      iconSize: [34, 44],
+      iconAnchor: [17, 43],
+      popupAnchor: [0, -40],
+    });
+
     // Koordinaten und Popup kommen aus src/data/standort.json (per data-Attribute).
     const LAT = Number(el.dataset.lat);
     const LNG = Number(el.dataset.lng);
+
+    document.getElementById('standort-map-consent')?.remove();
 
     const map = L.map(el, {
       zoomControl: true,
@@ -135,4 +154,10 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
     // Höhe steht erst nach dem Layout fest (Flex neben dem Kontaktformular)
     new ResizeObserver(() => map.invalidateSize()).observe(el);
   }
+
+  loadBtn?.addEventListener('click', () => {
+    if (loadBtn.hasAttribute('disabled')) return;
+    loadBtn.setAttribute('disabled', '');
+    ladeKarte().catch(() => loadBtn.removeAttribute('disabled'));
+  });
 </script>

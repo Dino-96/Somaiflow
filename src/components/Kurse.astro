@@ -47,7 +47,7 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
           <Fragment set:html={rich(kurseData.headline)} />
         </h2>
 
-        <p class="mt-6 text-xl md:text-[1.375rem] italic text-ink-muted leading-[1.5]" style="font-family: var(--font-display);">
+        <p class="mt-6 text-xl md:text-[1.375rem] text-ink-muted leading-[1.5]" style="font-family: var(--font-display);">
           {kurseData.intro}
         </p>
       </header>
@@ -59,7 +59,7 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
           role="status"
         >
           <p class="text-[0.7rem] tracking-[0.24em] uppercase text-ink-muted font-medium shrink-0">{kurseData.sommerpause.label}</p>
-          <p class="text-sm md:text-[0.9375rem] text-ink-muted leading-[1.6]" set:html={rich(kurseData.sommerpause.text)} />
+          <p class="text-base text-ink-muted leading-[1.6]" set:html={rich(kurseData.sommerpause.text)} />
         </div>
       )}
 
@@ -90,13 +90,13 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
                 <span class="sr-only">bis</span>
                 <time datetime={k.bis}>{k.bis}</time>
               </p>
-              <p class="text-sm text-ink-muted mt-2">{k.dauer}</p>
+              <p class="text-[0.9375rem] text-ink-muted mt-2">{k.dauer}</p>
             </div>
 
             <!-- Mitte: Name + Stile + Beschreibung -->
             <div class="mt-6 md:mt-0 text-center md:text-left">
               <h3 class="display italic text-[1.5rem] md:text-[1.625rem] leading-[1.15]">{k.name}</h3>
-              <p class="mt-1.5 text-xs tracking-[0.12em] uppercase text-eucalyptus-deep font-medium">{k.stile}</p>
+              <p class="mt-1.5 text-[0.8125rem] tracking-[0.1em] uppercase text-eucalyptus-deep font-medium">{k.stile}</p>
               <p class="mt-4 text-base text-ink-muted leading-[1.7] max-w-[32em] mx-auto md:mx-0">{k.beschreibung}</p>
             </div>
 
@@ -141,7 +141,7 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
             </svg>
           )}
         </a>
-        <a href="#kontakt" class="text-sm text-eucalyptus-deep hover:text-ink transition-colors">
+        <a href="#kontakt" class="text-base text-eucalyptus-deep hover:text-ink transition-colors">
           {kurseData.link} →
         </a>
       </div>

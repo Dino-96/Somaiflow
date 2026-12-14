@@ -23,7 +23,7 @@ const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}
 
     <div>
       <p class="pill-label">Praxis</p>
-      <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+      <ul class="mt-4 space-y-2.5 text-base text-ink-muted">
         <li><a href="#angebote" class="hover:text-ink transition-colors">Angebote</a></li>
         <li><a href="#philosophie" class="hover:text-ink transition-colors">Philosophie</a></li>
         <li><a href="#ueber-mich" class="hover:text-ink transition-colors">Über mich</a></li>
@@ -32,7 +32,7 @@ const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}
 
     <div>
       <p class="pill-label">Kontakt</p>
-      <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+      <ul class="mt-4 space-y-2.5 text-base text-ink-muted">
         <li><a href={`mailto:${site.email}`} class="hover:text-ink transition-colors">{site.email}</a></li>
         {site.instagramUrl && (
           <li><a href={site.instagramUrl} target="_blank" rel="noopener" class="hover:text-ink transition-colors">Instagram</a></li>
@@ -47,7 +47,7 @@ const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}
   </div>
 
   <div class="container-wide mt-14 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-3">
-    <p class="text-xs text-ink-muted">
+    <p class="text-sm text-ink-muted">
       © {year} {footer.copyright}
     </p>
     <p class="text-sm italic text-ink-muted" style="font-family: var(--font-display);">

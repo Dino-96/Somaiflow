@@ -41,6 +41,7 @@ import Base from '../layouts/Base.astro';
           <li><a href="#verantwortliche" class="hover:text-ink transition-colors">Verantwortliche Person</a></li>
           <li><a href="#hosting" class="hover:text-ink transition-colors">Hosting durch Vercel</a></li>
           <li><a href="#schriftarten" class="hover:text-ink transition-colors">Schriftarten (selbst-gehostet)</a></li>
+          <li><a href="#karte" class="hover:text-ink transition-colors">Karte (OpenStreetMap)</a></li>
           <li><a href="#kontakt" class="hover:text-ink transition-colors">Kontaktaufnahme per E-Mail</a></li>
           <li><a href="#cookies" class="hover:text-ink transition-colors">Keine Cookies, kein Tracking</a></li>
           <li><a href="#rechte" class="hover:text-ink transition-colors">Deine Rechte</a></li>
@@ -116,9 +117,34 @@ import Base from '../layouts/Base.astro';
           </p>
         </div>
 
-        <!-- 4. Kontakt -->
+        <!-- 4. Karte -->
+        <div id="karte" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
+          <h2 class="display text-xl mb-5">4. Karte (OpenStreetMap)</h2>
+          <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
+            <p>
+              Im Bereich „Kursort“ kann eine Karte von OpenStreetMap angezeigt werden. Anbieter ist die OpenStreetMap
+              Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Großbritannien.
+            </p>
+            <p>
+              Die Karte lädt erst, wenn du auf „Karte laden“ klickst. Vorher wird keine Verbindung zu OpenStreetMap
+              aufgebaut. Nach dem Klick lädt dein Browser die Kartenbilder von den Servern der OpenStreetMap Foundation.
+              Dabei wird deine IP-Adresse dorthin übertragen. Cookies setzt die Karte nicht.
+            </p>
+            <p>
+              <strong class="text-ink font-medium">Rechtsgrundlage:</strong> deine Einwilligung durch den Klick
+              (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Einwilligung gilt nur für den jeweiligen Seitenaufruf.
+              Für Großbritannien besteht ein Angemessenheitsbeschluss der EU-Kommission.
+            </p>
+            <p>
+              Mehr dazu in der Datenschutzerklärung von OpenStreetMap:
+              <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer" class="text-eucalyptus-deep underline underline-offset-2 hover:text-ink">wiki.osmfoundation.org/wiki/Privacy_Policy</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Kontakt -->
         <div id="kontakt" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
-          <h2 class="display text-xl mb-5">4. Kontaktaufnahme per E-Mail</h2>
+          <h2 class="display text-xl mb-5">5. Kontaktaufnahme per E-Mail</h2>
           <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
             <p>
               Wenn du mir per E-Mail schreibst, werden die von dir übermittelten Daten — mindestens deine E-Mail-Adresse,
@@ -139,9 +165,9 @@ import Base from '../layouts/Base.astro';
           </div>
         </div>
 
-        <!-- 5. Cookies -->
+        <!-- 6. Cookies -->
         <div id="cookies" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
-          <h2 class="display text-xl mb-5">5. Keine Cookies, kein Tracking</h2>
+          <h2 class="display text-xl mb-5">6. Keine Cookies, kein Tracking</h2>
           <p class="text-sm text-ink-muted leading-[1.8]">
             Diese Website setzt <strong class="text-ink font-medium">keine Cookies</strong> und verwendet
             <strong class="text-ink font-medium">keine Analyse- oder Tracking-Werkzeuge</strong> (z. B. Google Analytics,
@@ -149,9 +175,9 @@ import Base from '../layouts/Base.astro';
           </p>
         </div>
 
-        <!-- 6. Rechte -->
+        <!-- 7. Rechte -->
         <div id="rechte" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
-          <h2 class="display text-xl mb-5">6. Deine Rechte</h2>
+          <h2 class="display text-xl mb-5">7. Deine Rechte</h2>
           <p class="text-sm text-ink-muted leading-[1.8] mb-5">
             Als betroffene Person stehen dir gegenüber der verantwortlichen Person folgende Rechte zu:
           </p>
@@ -190,9 +216,9 @@ import Base from '../layouts/Base.astro';
           </p>
         </div>
 
-        <!-- 7. Beschwerderecht -->
+        <!-- 8. Beschwerderecht -->
         <div id="beschwerde" class="bg-card rounded-[24px] px-8 py-9 md:px-10 shadow-soft border border-border/60">
-          <h2 class="display text-xl mb-5">7. Beschwerderecht bei der Aufsichtsbehörde</h2>
+          <h2 class="display text-xl mb-5">8. Beschwerderecht bei der Aufsichtsbehörde</h2>
           <p class="text-sm text-ink-muted leading-[1.8] mb-4">
             Wenn du der Meinung bist, dass die Verarbeitung deiner Daten gegen die DSGVO verstößt, hast du das Recht,
             dich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Die zuständige Behörde
@@ -215,7 +241,7 @@ import Base from '../layouts/Base.astro';
 
       <!-- Stand -->
       <p class="mt-10 text-xs text-ink-muted text-center">
-        Stand: Mai 2026
+        Stand: Dezember 2026
       </p>
     </div>
   </section>

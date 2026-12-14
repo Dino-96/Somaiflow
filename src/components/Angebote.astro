@@ -20,7 +20,7 @@ import { rich } from '../lib/text';
       <h2 class="display text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.08] mt-4">
         <Fragment set:html={rich(angebote.headline, { em: 'italic' })} />
       </h2>
-      <p class="mt-6 text-xl md:text-[1.375rem] italic text-ink-muted leading-[1.5] max-w-xl" style="font-family: var(--font-display);">
+      <p class="mt-6 text-xl md:text-[1.375rem] text-ink-muted leading-[1.5] max-w-xl" style="font-family: var(--font-display);">
         {angebote.intro}
       </p>
     </div>
@@ -40,7 +40,7 @@ import { rich } from '../lib/text';
         </svg>
         <div class="flex-1">
           <h3 class="display text-3xl md:text-4xl">{angebote.yoga.titel}</h3>
-          <p class="text-sm text-ink-muted mt-2">{angebote.yoga.untertitel}</p>
+          <p class="text-[0.9375rem] text-ink-muted mt-2">{angebote.yoga.untertitel}</p>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ import { rich } from '../lib/text';
         </svg>
         <div class="flex-1">
           <h3 class="display text-3xl md:text-4xl">{angebote.massagen.titel}</h3>
-          <p class="text-sm text-ink-muted mt-2">{angebote.massagen.untertitel}</p>
+          <p class="text-[0.9375rem] text-ink-muted mt-2">{angebote.massagen.untertitel}</p>
         </div>
       </div>
 
