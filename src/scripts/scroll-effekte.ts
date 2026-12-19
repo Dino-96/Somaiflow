@@ -6,6 +6,8 @@
  *                            während man durch ihn hindurchscrollt.
  *   data-scroll="durchlauf"  --p läuft von 0 bis 1, während das Element
  *                            von unten bis zur Bildschirmmitte wandert.
+ *   data-scroll="weg"        --p ist der Anteil des Elements, der schon über der Linie
+ *                            bei 72 % der Bildschirmhöhe liegt (Yoga-Stile, YogaWeg.astro).
  *   data-woerter             Text wird in Wörter zerlegt, die nacheinander scharf werden.
  *   data-bg="sand|eukalyptus" Seitenhintergrund wechselt, solange der Abschnitt
  *                            in der Bildschirmmitte liegt.
@@ -55,6 +57,9 @@ function fortschritt(el: HTMLElement, vh: number): number {
     const start = vh * 0.65;
     const strecke = start + Math.max(0, r.height - vh) * 0.9;
     return begrenze((start - r.top) / strecke);
+  }
+  if (el.dataset.scroll === 'weg') {
+    return begrenze((vh * 0.72 - r.top) / r.height);
   }
   // durchlauf: von "taucht unten auf" bis "Mitte des Elements in der Bildschirmmitte"
   const start = vh * 0.95;

@@ -1,0 +1,72 @@
+---
+/**
+ * Yoga-Stile als Weg: ein Pinselstrich im Stil des Logos schlängelt sich nach unten,
+ * an jeder Biegung steht ein Stil. Beim Scrollen malt sich der Strich weiter.
+ * Texte kommen aus src/data/angebote.json (yoga.titel, yoga.untertitel, yoga.liste).
+ * Den Strich zeichnet src/scripts/yoga-weg.ts passend zu den Textpositionen.
+ */
+import angebote from '../data/angebote.json';
+const stile = angebote.yoga.liste;
+---
+
+<section id="yoga-stile" class="abschnitt scroll-mt-20" data-bg="sand">
+  <div class="container-wide">
+    <header class="abschnitt-kopf">
+      <p class="pill-label">{angebote.yoga.titel}</p>
+      <h2 class="titel">{angebote.yoga.untertitel}</h2>
+    </header>
+
+    <div class="weg" data-weg data-scroll="weg">
+      <!-- Hier setzt das Skript den Pinselstrich ein. Reine Zierde. -->
+      <div class="weg-strich" aria-hidden="true"></div>
+
+      <ol class="weg-liste">
+        {stile.map((stil, i) => (
+          <li class="weg-station einblenden" data-seite={i % 2 === 0 ? 'rechts' : 'links'} style={`--zeile: ${i + 1}`}>
+            <h3 class="titel-klein italic">{stil.name}</h3>
+            <p class="text mt-2">{stil.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .weg {
+    position: relative;
+    max-width: 62rem;
+    margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    padding-bottom: 5rem; /* Platz, damit der Strich unten auslaufen kann */
+    color: var(--color-ink);
+  }
+  .weg-strich { position: absolute; inset: 0; pointer-events: none; }
+  .weg-strich :global(svg) { display: block; overflow: visible; }
+
+  /* Handy: Strich links, Texte rechts daneben */
+  .weg-liste { display: grid; row-gap: 2.75rem; padding-left: 4.25rem; padding-top: 2.5rem; }
+  .weg-station { position: relative; max-width: 26rem; }
+
+  /* Ab Tablet: Strich in der Mitte, Texte abwechselnd rechts und links */
+  @media (min-width: 768px) {
+    .weg-liste {
+      padding-left: 0;
+      grid-template-columns: 1fr 15rem 1fr; /* Mitte bleibt frei für den Strich */
+      row-gap: 0.75rem;
+    }
+    /* Jede Station bekommt ihre eigene Zeile, damit der Strich von einer zur nächsten schwingt */
+    .weg-station { grid-row: var(--zeile); }
+    .weg-station[data-seite='rechts'] { grid-column: 3; }
+    .weg-station[data-seite='links'] { grid-column: 1; justify-self: end; text-align: right; }
+  }
+
+  /* Mit Scroll-Effekten: der Strich wird von oben nach unten sichtbar, so weit man gescrollt hat.
+     --p setzt src/scripts/scroll-effekte.ts, --ab/--bis je Station setzt yoga-weg.ts. */
+  :global(html.scroll-fx) .weg-strich {
+    clip-path: inset(0 -3rem calc((1 - var(--p, 0)) * 100%) -3rem);
+  }
+</style>
+
+<script>
+  import '../scripts/yoga-weg';
+</script>
