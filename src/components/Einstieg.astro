@@ -42,6 +42,9 @@ import { rich } from '../lib/text';
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
+    /* Safari am iPhone malt beim Scrollen eine Haarlinie an der Ober- und Unterkante des Kastens.
+       Rund zugeschnitten gibt es keine Kante mehr. Der Pinselstrich reicht nur bis 90 % des Radius. */
+    clip-path: circle(46.5%);
   }
 
   /* Mit Scroll-Effekten: der Strich wird gemalt. Er beginnt oben, wo der Pinsel im Logo ansetzt,
