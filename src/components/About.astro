@@ -6,7 +6,9 @@ import { rich } from '../lib/text';
 <section id="ueber-mich" class="abschnitt reveal">
   <div class="container-wide">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
-      <!-- Links: Porträt (quadratisch, das Gemälde hat einen eigenen cremefarbenen Grund) und die Werte als ruhige Zeile -->
+      <!-- Links: Porträt (quadratisch) und die Werte als ruhige Zeile.
+           Das Bild hat einen festen cremefarbenen Grund (= canvas). mix-blend-darken lässt ihn in die
+           jeweilige Seitenfarbe übergehen, sonst bleibt beim Sand-Hintergrund des Yoga-Abschnitts ein heller Kasten stehen. -->
       <div class="col-span-1 md:col-span-6">
         <figure class="max-w-[460px] mx-auto">
           <img
@@ -14,7 +16,7 @@ import { rich } from '../lib/text';
             width="1080"
             height="1080"
             alt={about.bildBeschreibung}
-            class="w-full aspect-square object-contain"
+            class="w-full aspect-square object-contain mix-blend-darken"
             loading="lazy"
             decoding="async"
           />
