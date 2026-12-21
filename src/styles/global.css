@@ -8,6 +8,64 @@
 @import "@fontsource/manrope/600.css";
 @import "tailwindcss";
 
+/* Ersatzschriften, bis die Webfonts geladen sind: Systemschriften, auf die Maße von Cormorant und
+   Manrope angeglichen. So springt der Text beim Schriftwechsel nicht. Georgia/Arial = Windows, Mac,
+   iPhone; Noto Serif/Roboto = Android. Bei neuen Schriften müssen die Werte neu berechnet werden. */
+@font-face {
+  font-family: "Cormorant Ersatz";
+  src: local("Georgia");
+  font-style: normal;
+  size-adjust: 88.20%;
+  ascent-override: 104.76%;
+  descent-override: 32.54%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Cormorant Ersatz";
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  font-style: italic;
+  size-adjust: 78.20%;
+  ascent-override: 118.16%;
+  descent-override: 36.70%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Cormorant Ersatz Android";
+  src: local("Noto Serif"), local("NotoSerif");
+  font-style: normal;
+  size-adjust: 81.70%;
+  ascent-override: 113.10%;
+  descent-override: 35.13%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Cormorant Ersatz Android";
+  src: local("Noto Serif Italic"), local("NotoSerif-Italic");
+  font-style: italic;
+  size-adjust: 76.30%;
+  ascent-override: 121.10%;
+  descent-override: 37.61%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Ersatz";
+  src: local("Arial"), local("ArialMT");
+  font-style: normal;
+  size-adjust: 102.50%;
+  ascent-override: 104.00%;
+  descent-override: 29.27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Ersatz Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-style: normal;
+  size-adjust: 102.90%;
+  ascent-override: 103.60%;
+  descent-override: 29.15%;
+  line-gap-override: 0%;
+}
+
 /* ==========================================================================
    Somai Flow — Design Tokens
    Source of truth: BRAND.md
@@ -41,8 +99,8 @@
   --color-line: rgb(43 37 32 / 0.16);
 
   /* Fonts */
-  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-  --font-body: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant Ersatz", "Cormorant Ersatz Android", "EB Garamond", Georgia, serif;
+  --font-body: "Manrope", "Manrope Ersatz", "Manrope Ersatz Android", "Inter", system-ui, -apple-system, sans-serif;
 
   /* Bewegung: kräftiges Ease-out. Startet schnell, läuft weich aus. Für alles, was erscheint oder reagiert. */
   --ease-aus: cubic-bezier(0.23, 1, 0.32, 1);

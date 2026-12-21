@@ -7,6 +7,10 @@ import kontakt from '../data/kontakt.json';
 import standort from '../data/standort.json';
 import kurse from '../data/kurse.json';
 import { site } from '../config/site';
+// Schriften, die auf jeder Seite sofort sichtbar sind: früh laden, damit der Text nicht erst in der Ersatzschrift steht
+import cormorant from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+import cormorantKursiv from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2?url';
+import manrope from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
 
 // Wochentag (Anzeige in kurse.json) → schema.org dayOfWeek
 const WOCHENTAGE: Record<string, string> = {
@@ -79,6 +83,9 @@ const localBusiness = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    {[cormorant, cormorantKursiv, manrope].map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 

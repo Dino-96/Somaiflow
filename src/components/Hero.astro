@@ -8,18 +8,22 @@ const mantra = hero.mantra.split(/\r?\n/).map((w) => w.trim()).filter(Boolean);
 
 <!-- Startbereich: ein Foto über die ganze Fläche, Text mittig darauf. Texte: src/data/hero.json -->
 <section class="dunkel relative min-h-[100svh] flex flex-col items-center justify-center text-center overflow-hidden">
-  <img
-    src="/bilder/hero-halle-leer-2048.webp"
-    srcset="/bilder/hero-halle-leer-1200.webp 1200w, /bilder/hero-halle-leer-2048.webp 2048w"
-    sizes="100vw"
-    width="2048"
-    height="1536"
-    alt={hero.bildBeschreibung}
-    class="hero-foto absolute inset-0 w-full h-full object-cover"
-    loading="eager"
-    fetchpriority="high"
-    decoding="async"
-  />
+  <!-- Hochformat (Handy): eigener 3:4-Zuschnitt aus der Bildmitte, spart Daten. Beim Fototausch beide Formate ersetzen. -->
+  <picture>
+    <source media="(max-width: 640px) and (max-aspect-ratio: 3/4)" srcset="/bilder/hero-halle-leer-hochformat.webp" width="750" height="1000" />
+    <img
+      src="/bilder/hero-halle-leer-2048.webp"
+      srcset="/bilder/hero-halle-leer-1200.webp 1200w, /bilder/hero-halle-leer-2048.webp 2048w"
+      sizes="100vw"
+      width="2048"
+      height="1536"
+      alt={hero.bildBeschreibung}
+      class="hero-foto absolute inset-0 w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
   <!-- Dunkler Schleier, damit die helle Schrift lesbar bleibt -->
   <div class="absolute inset-0 bg-ink/55" aria-hidden="true"></div>
   <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/50 to-transparent" aria-hidden="true"></div>
