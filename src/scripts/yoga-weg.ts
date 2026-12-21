@@ -6,13 +6,39 @@
  * lang ein Text wird. Er sieht aus wie Tusche: mal dick, mal dünn, raue Ränder,
  * trockene Stellen und feine Borstenlinien daneben, wie der Kreis im Logo.
  *
- * Das Sichtbarwerden beim Scrollen macht das CSS (clip-path mit --p).
+ * Der Tusche-Filter ist teuer. Darum wird der Strich nur einmal gerechnet und als
+ * fertiges Bild (Canvas) abgelegt. Sonst rechnet das Handy ihn beim Scrollen ständig neu
+ * und die Seite ruckelt. Das Sichtbarwerden beim Scrollen macht das CSS (transform mit --p).
  */
 
 type Punkt = { x: number; y: number };
 
+let zaehler = 0;
+
+/** Rechnet das SVG einmal in ein Canvas um. Klappt das nicht, bleibt das SVG selbst stehen. */
+async function alsBild(ziel: HTMLElement, svg: string, B: number, H: number) {
+  const stand = String(++zaehler);
+  ziel.dataset.stand = stand;
+  try {
+    const bild = new Image();
+    bild.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await bild.decode();
+    if (ziel.dataset.stand !== stand) return; // inzwischen wurde neu gezeichnet
+    const dichte = Math.min(window.devicePixelRatio || 1, 2);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(B * dichte);
+    canvas.height = Math.round(H * dichte);
+    const stift = canvas.getContext('2d');
+    if (!stift) throw new Error('kein Canvas');
+    stift.drawImage(bild, 0, 0, canvas.width, canvas.height);
+    ziel.replaceChildren(canvas);
+  } catch {
+    if (ziel.dataset.stand === stand) ziel.innerHTML = svg;
+  }
+}
+
 function zeichne(weg: HTMLElement) {
-  const ziel = weg.querySelector<HTMLElement>('.weg-strich');
+  const ziel = weg.querySelector<HTMLElement>('.weg-strich-bild');
   const stationen = [...weg.querySelectorAll<HTMLElement>('.weg-station')];
   if (!ziel || stationen.length === 0) return;
 
@@ -73,8 +99,9 @@ function zeichne(weg: HTMLElement) {
     .map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${breit ? 6.5 : 5}"/>`)
     .join('');
 
-  ziel.innerHTML = `
-    <svg width="${B}" height="${H}" viewBox="0 0 ${B} ${H}" fill="currentColor">
+  // Als Bild erbt das SVG keine Farbe von der Seite, darum steht sie hier direkt drin
+  const farbe = getComputedStyle(weg).color;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" color="${farbe}" width="${B}" height="${H}" viewBox="0 0 ${B} ${H}" fill="currentColor">
       <defs>
         <filter id="tusche" filterUnits="userSpaceOnUse" x="0" y="-10" width="${B}" height="${H + 20}">
           <!-- raue Ränder -->
@@ -93,6 +120,7 @@ function zeichne(weg: HTMLElement) {
         ${tupfer}
       </g>
     </svg>`;
+  void alsBild(ziel, svg, B, H);
 
   // Jede Station blendet ein, sobald der Strich bei ihr ankommt
   stationen.forEach((li, i) => {

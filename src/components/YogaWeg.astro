@@ -18,7 +18,7 @@ const stile = angebote.yoga.liste;
 
     <div class="weg" data-weg data-scroll="weg">
       <!-- Hier setzt das Skript den Pinselstrich ein. Reine Zierde. -->
-      <div class="weg-strich" aria-hidden="true"></div>
+      <div class="weg-strich" aria-hidden="true"><div class="weg-strich-bild"></div></div>
 
       <ol class="weg-liste">
         {stile.map((stil, i) => (
@@ -40,8 +40,9 @@ const stile = angebote.yoga.liste;
     padding-bottom: 5rem; /* Platz, damit der Strich unten auslaufen kann */
     color: var(--color-ink);
   }
-  .weg-strich { position: absolute; inset: 0; pointer-events: none; }
-  .weg-strich :global(svg) { display: block; overflow: visible; }
+  .weg-strich { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .weg-strich-bild { width: 100%; height: 100%; }
+  .weg-strich :global(svg), .weg-strich :global(canvas) { display: block; width: 100%; height: 100%; }
 
   /* Handy: Strich links, Texte rechts daneben */
   .weg-liste { display: grid; row-gap: 2.75rem; padding-left: 4.25rem; padding-top: 2.5rem; }
@@ -62,8 +63,15 @@ const stile = angebote.yoga.liste;
 
   /* Mit Scroll-Effekten: der Strich wird von oben nach unten sichtbar, so weit man gescrollt hat.
      --p setzt src/scripts/scroll-effekte.ts, --ab/--bis je Station setzt yoga-weg.ts. */
+  /* Das Fenster (.weg-strich) fährt nach unten, das Bild darin gleich weit dagegen und steht
+     dadurch still. Nur transform, damit das Handy beim Scrollen nichts neu malen muss. */
   :global(html.scroll-fx) .weg-strich {
-    clip-path: inset(0 -3rem calc((1 - var(--p, 0)) * 100%) -3rem);
+    transform: translate3d(0, calc((var(--p, 0) - 1) * 100%), 0);
+    will-change: transform;
+  }
+  :global(html.scroll-fx) .weg-strich-bild {
+    transform: translate3d(0, calc((1 - var(--p, 0)) * 100%), 0);
+    will-change: transform;
   }
 </style>
 
