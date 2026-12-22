@@ -23,7 +23,7 @@ const stile = angebote.yoga.liste;
       <ol class="weg-liste">
         {stile.map((stil, i) => (
           <li class="weg-station einblenden" data-seite={i % 2 === 0 ? 'rechts' : 'links'} style={`--zeile: ${i + 1}`}>
-            <h3 class="titel-klein italic">{stil.name}</h3>
+            <h3 class="titel-klein">{stil.name}</h3>
             <p class="text mt-2">{stil.text}</p>
           </li>
         ))}
