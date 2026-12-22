@@ -398,7 +398,7 @@ html.scroll-fx .einblenden {
 /* ==========================================================================
    Flaches Layout (Startseite)
    Keine Karten, keine Schatten, keine gekippten Fotos. Abschnitte gehen über
-   die volle Breite, getrennt durch Farbe und Haarlinien. Viel Luft, Text mittig.
+   die volle Breite, getrennt durch Farbe und Abstand, ohne Linien. Viel Luft, Text mittig.
    ========================================================================== */
 
 @layer components {
@@ -442,9 +442,8 @@ html.scroll-fx .einblenden {
     color: var(--color-ink-muted);
   }
 
-  /* Liste mit Haarlinien: oben eine Linie, unter jedem Eintrag eine */
-  .reihen { border-top: 1px solid var(--color-line); }
-  .reihen > * { border-bottom: 1px solid var(--color-line); padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+  /* Liste ohne Linien: die Einträge stehen frei, getrennt nur durch Luft */
+  .reihen > * + * { margin-top: clamp(2.75rem, 5.5vw, 4.5rem); }
 
   /* Foto: gerade, ohne Schatten, nur leicht gerundet */
   .bild { border-radius: 6px; overflow: hidden; }

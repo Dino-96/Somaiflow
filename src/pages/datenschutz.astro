@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Datenschutz — Somai Flow" description="Datenschutzerklärung gemäß DSGVO für somaiflow.de">
-  <!-- Flacher Look wie die Startseite: keine Karten, Abschnitte durch Haarlinien getrennt.
+  <!-- Flacher Look wie die Startseite: keine Karten, keine Linien, Abschnitte durch Abstand getrennt.
        Oben mehr Luft, weil die Navigation über der Seite schwebt. -->
   <section class="abschnitt !pt-32 md:!pt-40">
 
@@ -21,7 +21,7 @@ import Base from '../layouts/Base.astro';
       </p>
 
       <!-- TOC -->
-      <nav class="mt-10 border-t border-line pt-6" aria-label="Inhaltsverzeichnis">
+      <nav class="mt-10" aria-label="Inhaltsverzeichnis">
         <p class="zeile-klein mb-4">
           Inhalt
         </p>
@@ -38,10 +38,10 @@ import Base from '../layouts/Base.astro';
       </nav>
 
       <!-- Sections -->
-      <div class="mt-10 space-y-9">
+      <div class="mt-14 space-y-14">
 
         <!-- 1. Verantwortliche -->
-        <div id="verantwortliche" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="verantwortliche" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">1. Verantwortliche Person</h2>
           <p class="text-sm text-ink-muted leading-[1.8] mb-4">
             Verantwortliche Person im Sinne der Datenschutz-Grundverordnung (DSGVO) für diese Website ist:
@@ -58,7 +58,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 2. Hosting -->
-        <div id="hosting" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="hosting" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">2. Hosting durch Vercel</h2>
           <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
             <p>
@@ -96,7 +96,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 3. Schriftarten -->
-        <div id="schriftarten" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="schriftarten" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">3. Schriftarten (selbst-gehostet)</h2>
           <p class="text-sm text-ink-muted leading-[1.8]">
             Diese Website verwendet die Schriftarten <em>Cormorant Garamond</em> und <em>Manrope</em>, die als lokale Dateien
@@ -106,7 +106,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 4. Karte -->
-        <div id="karte" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="karte" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">4. Karte (OpenStreetMap)</h2>
           <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
             <p>
@@ -131,7 +131,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 5. Kontakt -->
-        <div id="kontakt" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="kontakt" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">5. Kontaktaufnahme per E-Mail</h2>
           <div class="space-y-4 text-sm text-ink-muted leading-[1.8]">
             <p>
@@ -154,7 +154,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 6. Cookies -->
-        <div id="cookies" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="cookies" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">6. Keine Cookies, kein Tracking</h2>
           <p class="text-sm text-ink-muted leading-[1.8]">
             Diese Website setzt <strong class="text-ink font-medium">keine Cookies</strong> und verwendet
@@ -164,7 +164,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 7. Rechte -->
-        <div id="rechte" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="rechte" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">7. Deine Rechte</h2>
           <p class="text-sm text-ink-muted leading-[1.8] mb-5">
             Als betroffene Person stehen dir gegenüber der verantwortlichen Person folgende Rechte zu:
@@ -205,7 +205,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
         <!-- 8. Beschwerderecht -->
-        <div id="beschwerde" class="border-t border-line pt-9 scroll-mt-28">
+        <div id="beschwerde" class="scroll-mt-28">
           <h2 class="titel-klein mb-5">8. Beschwerderecht bei der Aufsichtsbehörde</h2>
           <p class="text-sm text-ink-muted leading-[1.8] mb-4">
             Wenn du der Meinung bist, dass die Verarbeitung deiner Daten gegen die DSGVO verstößt, hast du das Recht,

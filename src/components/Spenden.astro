@@ -31,9 +31,9 @@ const foto = {
         <p class="text mt-6 max-w-xl">{spenden.text}</p>
 
         {spenden.punkte?.length > 0 && (
-          <ul class="reihen mt-8 max-w-xl">
+          <ul class="mt-6 max-w-xl space-y-3">
             {spenden.punkte.map((punkt) => (
-              <li class="text !py-4">{punkt}</li>
+              <li class="text">{punkt}</li>
             ))}
           </ul>
         )}
