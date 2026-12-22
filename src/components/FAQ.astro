@@ -82,15 +82,15 @@ const faqSchema = {
         {fragen.map((f, i) => (
           <details class="faq-item border-b border-line" open={i === 0}>
             <summary class="py-6">
-              <div class="flex items-start justify-between gap-6">
-                <h3 class="display text-xl md:text-2xl leading-[1.25]">{f.q}</h3>
-                <svg class="faq-chevron text-eucalyptus mt-1.5 flex-shrink-0" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="relative px-10">
+                <h3 class="display text-xl md:text-2xl leading-[1.25] text-center">{f.q}</h3>
+                <svg class="faq-chevron text-eucalyptus absolute right-0 top-1.5" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 6l4 4 4-4" />
                 </svg>
               </div>
             </summary>
-            <div class="faq-body pb-7 pr-10">
-              <p class="text-[0.95rem] text-ink-muted leading-[1.65] max-w-[36em]">{f.a}</p>
+            <div class="faq-body pb-7 px-10">
+              <p class="text-[0.95rem] text-ink-muted leading-[1.65] max-w-[36em] mx-auto text-center">{f.a}</p>
             </div>
           </details>
         ))}
