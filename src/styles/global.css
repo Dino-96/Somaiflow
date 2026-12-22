@@ -175,12 +175,9 @@
       padding-inline: 2.5rem;
     }
   }
-  /* Ab Desktop wächst der breite Container mit dem Bildschirm (8 % Rand je Seite), gedeckelt bei 92rem */
+  /* Ab Desktop: Rand links und rechts 4 % der Breite (64 px bei 1600), Inhalt höchstens 100rem breit */
   @media (min-width: 1280px) {
-    .container-wide { max-width: min(92rem, 92vw); }
-  }
-  @media (min-width: 1536px) {
-    .container-wide { padding-inline: 3.5rem; }
+    .container-wide { max-width: 100rem; padding-inline: clamp(2.5rem, 4vw, 5rem); }
   }
 
   /* Sections */
@@ -272,7 +269,7 @@
   .pill-label {
     display: inline-block;
     font-family: var(--font-body);
-    font-size: 0.8125rem;
+    font-size: var(--marke);
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -302,7 +299,7 @@
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
-    font-size: 0.9375rem;
+    font-size: var(--lese-klein);
     color: var(--color-eucalyptus-deep);
     transition: color 0.2s;
   }
@@ -430,12 +427,12 @@ html.scroll-fx .einblenden {
   }
 
   /* Fließtext */
-  .text { font-size: 1rem; line-height: 1.7; color: var(--color-ink-muted); }
+  .text { font-size: var(--lese); line-height: 1.7; color: var(--color-ink-muted); }
 
   /* Kleine Zeile in Großbuchstaben (Tag, Kategorie) */
   .zeile-klein {
     font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: var(--marke-klein);
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -461,7 +458,7 @@ html.scroll-fx .einblenden {
     padding: 0.75rem 2rem;
     border-radius: 6px;
     font-family: var(--font-body);
-    font-size: 0.9375rem;
+    font-size: var(--lese-klein);
     font-weight: 500;
     letter-spacing: 0.01em;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ease-aus);
@@ -502,5 +499,29 @@ html.scroll-fx .einblenden {
   @media (hover: hover) and (pointer: fine) {
     .dunkel .btn-flach:hover { background: var(--color-sand); border-color: var(--color-sand); }
     .dunkel .btn-rand:hover { background: var(--color-canvas); color: var(--color-ink); border-color: var(--color-canvas); }
+  }
+}
+
+/* ==========================================================================
+   Schriftgrößen für Lesetext und kleine Zeilen
+   Am Handy und Tablet die gewohnten Größen. Ab Desktop wachsen sie mit der
+   Bildschirmbreite mit, damit der Text neben den großen Überschriften nicht
+   verloren wirkt (Lesetext: 17 px bei 1024, 18,5 px bei 1440, höchstens 20 px).
+   Hier ändern = überall ändern.
+   ========================================================================== */
+:root {
+  --lese: 1rem;            /* Fließtext (.text, text-base) */
+  --lese-klein: 0.9375rem; /* Knöpfe, "Mehr anzeigen" */
+  --marke: 0.8125rem;      /* Label in Großbuchstaben (.pill-label) */
+  --marke-klein: 0.75rem;  /* kleine Zeile in Großbuchstaben (.zeile-klein) */
+  --text-base: var(--lese);
+}
+@media (min-width: 1024px) {
+  :root {
+    --lese: clamp(1.0625rem, 0.75rem + 0.45vw, 1.25rem);
+    --lese-klein: clamp(1rem, 0.72rem + 0.4vw, 1.125rem);
+    --marke: clamp(0.8125rem, 0.6rem + 0.3vw, 0.9375rem);
+    --marke-klein: clamp(0.75rem, 0.55rem + 0.3vw, 0.875rem);
+    --text-lg: calc(var(--lese) * 1.125);
   }
 }

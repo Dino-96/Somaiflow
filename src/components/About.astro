@@ -32,7 +32,7 @@ import { rich } from '../lib/text';
         <h2 class="titel" set:html={rich(about.headline, { em: 'italic' })} />
 
         <!-- Erster Absatz immer sichtbar, der Rest klappt auf (weniger Text beim Scrollen) -->
-        <div class="mt-6 max-w-[36em] text-ink-muted leading-[1.7]">
+        <div class="mt-6 max-w-[36em] text-base text-ink-muted leading-[1.7]">
           <p set:html={rich(about.absaetze[0], { em: 'text-ink' })} />
           {about.absaetze.length > 1 && (
             <details class="mehr mt-3">
