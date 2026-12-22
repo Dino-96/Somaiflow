@@ -16,6 +16,8 @@ const stimmen = daten.stimmen;
     <div class="reihen max-w-3xl mx-auto mt-12 md:mt-16">
       {stimmen.map((s) => (
         <figure class="text-center">
+          <!-- Großes Anführungszeichen als Anker statt Trennlinie -->
+          <span class="block display text-[4.5rem] leading-[0.55] text-eucalyptus select-none" aria-hidden="true">“</span>
           <blockquote>
             <p class="display italic text-[1.25rem] md:text-[1.5rem] leading-[1.35] text-ink">{s.text}</p>
           </blockquote>

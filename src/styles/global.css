@@ -442,8 +442,10 @@ html.scroll-fx .einblenden {
     color: var(--color-ink-muted);
   }
 
-  /* Liste ohne Linien: die Einträge stehen frei, getrennt nur durch Luft */
-  .reihen > * + * { margin-top: clamp(2.75rem, 5.5vw, 4.5rem); }
+  /* Liste ohne Linien: die Rangfolge kommt aus Abstand und Schrift.
+     Zwischen den Einträgen deutlich mehr Luft als innerhalb, der Titel jedes Eintrags ist größer. */
+  .reihen > * + * { margin-top: clamp(3.75rem, 7vw, 5.5rem); }
+  .reihen .titel-klein { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
 
   /* Foto: gerade, ohne Schatten, nur leicht gerundet */
   .bild { border-radius: 6px; overflow: hidden; }
