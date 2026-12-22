@@ -8,7 +8,7 @@ import { rich } from '../lib/text';
   <div class="container-wide">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-x-12 lg:gap-x-20 gap-y-12">
       <!-- Links: Kopf (bleibt beim Scrollen stehen) -->
-      <div class="md:col-span-4 md:sticky md:top-28 self-start">
+      <div class="md:col-span-4 md:sticky md:top-28 self-start max-md:text-center max-md:w-full">
         <p class="pill-label">{angebote.label}</p>
         <h2 class="titel">
           <Fragment set:html={rich(angebote.headline, { em: 'italic' })} />

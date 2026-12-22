@@ -35,11 +35,11 @@ const iso = (d: string) => d.split('.').reverse().join('-');
   <p class="zeile-klein text-center">Die nächsten Termine</p>
   <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20 gap-y-8">
     {gruppen.map((g) => (
-      <div class="border-t border-line pt-5">
+      <div class="border-t border-line pt-5 max-md:text-center">
         <h3 class="zeile-klein">
           <span class="text-ink">{g.tag}</span> · {g.zeit}
         </h3>
-        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 display text-xl md:text-[1.35rem]">
+        <ul class="mt-3 flex flex-wrap max-md:justify-center gap-x-5 gap-y-1 display text-xl md:text-[1.35rem]">
           {g.daten.map((datum) => (
             <li><time datetime={iso(datum)}>{kurz(datum)}</time></li>
           ))}

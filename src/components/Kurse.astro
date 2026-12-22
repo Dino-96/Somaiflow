@@ -57,7 +57,7 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
     <!-- Stundenplan -->
     <ul class="reihen mt-12 md:mt-16" aria-label="Wöchentlicher Stundenplan">
       {kurseData.kurse.map((k) => (
-        <li class="md:grid md:grid-cols-[minmax(0,13rem)_1fr_minmax(0,12rem)] md:gap-x-10 lg:gap-x-16 md:items-start">
+        <li class="md:grid md:grid-cols-[minmax(0,13rem)_1fr] md:gap-x-10 lg:gap-x-16 md:items-start">
 
           <!-- Links: Tag + Uhrzeit -->
           <div>
@@ -77,11 +77,6 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
             <p class="zeile-klein mt-2">{k.stile}</p>
             <p class="text mt-4 max-w-[32em]">{k.beschreibung}</p>
           </div>
-
-          <!-- Rechts: Motto -->
-          <p class="mt-4 md:mt-1.5 display text-[1.25rem] md:text-[1.3rem] text-ink-muted leading-[1.4] md:text-right">
-            {k.motto}
-          </p>
         </li>
       ))}
     </ul>

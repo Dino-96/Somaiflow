@@ -8,14 +8,14 @@ const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}
 ---
 
 <footer class="dunkel pt-20 pb-10">
-  <div class="container-wide grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+  <div class="container-wide grid grid-cols-1 md:grid-cols-3 gap-10 items-start max-md:text-center">
     <div>
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center max-md:justify-center gap-2.5">
         <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8 invert brightness-200" loading="lazy" decoding="async" />
         <span class="display italic text-xl">Somai Flow</span>
       </div>
       <p
-        class="mt-4 italic text-lg opacity-80 max-w-xs leading-relaxed"
+        class="mt-4 italic text-lg opacity-80 max-w-xs max-md:mx-auto leading-relaxed"
         style="font-family: var(--font-display);"
         set:html={rich(footer.slogan)}
       />

@@ -66,4 +66,16 @@ import { rich } from '../lib/text';
     /* Der Strich ist unten dicker als oben. Darum sitzt der Text optisch erst mittig, wenn er etwas tiefer steht. */
     transform: translateY(clamp(0.6rem, 2svh, 1.25rem));
   }
+  /* Handy: der Kreis bleibt ganz im Bild (der Strich endet bei 93 % der Breite).
+     Breite und Schrift des Textes hängen an der Kreisgröße, so füllt der Text den Kreis auf jedem Gerät gleich. */
+  @media (max-width: 767px) {
+    .pinselkreis,
+    .einstieg-text {
+      --groesse: min(100vw, 96svh);
+    }
+    .einstieg-text {
+      max-width: calc(var(--groesse) * 0.6);
+      font-size: calc(var(--groesse) * 0.05);
+    }
+  }
 </style>

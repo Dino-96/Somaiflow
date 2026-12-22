@@ -63,15 +63,15 @@ const faqSchema = {
     <div class="grid grid-cols-1 md:grid-cols-12 gap-x-10 lg:gap-x-16 gap-y-10 items-start">
 
       <!-- Links: Kopf + Foto + Hinweis (bleibt beim Scrollen stehen) -->
-      <div class="md:col-span-5 md:sticky md:top-28">
+      <div class="md:col-span-5 md:sticky md:top-28 max-md:text-center max-md:w-full">
         <p class="pill-label">{faq.label}</p>
         <h2 class="titel" set:html={rich(faq.headline, { em: 'italic' })} />
 
-        <figure class="bild aspect-[4/3] max-w-md mt-8">
+        <figure class="bild aspect-[4/3] max-w-md max-md:mx-auto mt-8">
           <img src={foto.src} alt={foto.alt} width="900" height="675" class="w-full h-full object-cover" loading="lazy" decoding="async" />
         </figure>
 
-        <p class="mt-6 text-base text-ink-muted leading-[1.65] max-w-md">
+        <p class="mt-6 text-base text-ink-muted leading-[1.65] max-w-md max-md:mx-auto">
           Deine Frage ist nicht dabei?
           <a href="#kontakt" class="textlink">Schreib mir</a>, ich antworte gern.
         </p>
