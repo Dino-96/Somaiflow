@@ -33,7 +33,7 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
     {SOMMERPAUSE && (
       <!-- Sommerpause-Hinweis (kurse.json → sommerpause.aktiv) -->
       <div
-        class="mt-12 md:mt-14 flex flex-col sm:flex-row sm:justify-center sm:items-baseline gap-x-6 gap-y-2 text-center"
+        class="mt-12 md:mt-16 flex flex-col sm:flex-row sm:justify-center sm:items-baseline gap-x-6 gap-y-2 text-center"
         role="status"
       >
         <p class="zeile-klein shrink-0">{kurseData.sommerpause.label}</p>
@@ -44,7 +44,7 @@ const ctaHref = SOMMERPAUSE ? '#kontakt' : '#standort';
     {AKTUELL && (
       <!-- Aktueller Hinweis (kurse.json → aktuell.text), z. B. Ausfall oder geänderte Uhrzeit. Leer = kein Balken. -->
       <div
-        class="mt-12 md:mt-14 flex flex-col sm:flex-row sm:justify-center sm:items-baseline gap-x-6 gap-y-2 text-center"
+        class="mt-12 md:mt-16 flex flex-col sm:flex-row sm:justify-center sm:items-baseline gap-x-6 gap-y-2 text-center"
         role="status"
       >
         {kurseData.aktuell.label && (

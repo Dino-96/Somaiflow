@@ -13,20 +13,20 @@ const popup = `<b>Somai Flow</b><br>${standort.ortTitel}<br>${standort.ortZeile}
     <div class="abschnitt-kopf">
       <p class="pill-label">{standort.label}</p>
       <h2 class="titel" set:html={rich(standort.headline, { em: 'italic' })} />
-      <p class="text mt-5">
+      <p class="text mt-6">
         {address}
       </p>
     </div>
 
     <!-- Foto vom Kursraum. Ohne Foto rückt die Karte nach oben. -->
     {standort.foto && (
-      <figure class="bild mt-12 aspect-[16/9] md:aspect-[2/1]">
+      <figure class="bild mt-12 md:mt-16 aspect-[16/9] md:aspect-[2/1]">
         <img src={standort.foto} alt={standort.fotoAlt} width="1600" height="1046" loading="lazy" decoding="async" />
       </figure>
     )}
 
     <!-- Ab md füllt die Karte die Höhe neben dem Kontaktformular -->
-    <div class:list={[standort.foto ? 'mt-4' : 'mt-12', 'rounded-[6px] overflow-hidden border border-line isolate md:flex-1 md:min-h-[320px] md:flex md:flex-col']}>
+    <div class:list={[standort.foto ? 'mt-4' : 'mt-12 md:mt-16', 'rounded-[6px] overflow-hidden border border-line isolate md:flex-1 md:min-h-[320px] md:flex md:flex-col']}>
       <div
         id="standort-map"
         class="w-full h-[320px] md:h-auto md:flex-1"

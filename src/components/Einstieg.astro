@@ -69,9 +69,22 @@ import { rich } from '../lib/text';
   /* Handy: der Kreis bleibt ganz im Bild (der Strich endet bei 93 % der Breite).
      Breite und Schrift des Textes hängen an der Kreisgröße, so füllt der Text den Kreis auf jedem Gerät gleich. */
   @media (max-width: 767px) {
+    .szene,
     .pinselkreis,
     .einstieg-text {
       --groesse: min(100vw, 96svh);
+    }
+    /* Die Szene ist nur so hoch wie der Kreis plus der übliche Abschnitts-Abstand, nicht mehr bildschirmhoch.
+       Sonst steht über und unter dem Kreis eine große leere Fläche. Beim Stehenbleiben sitzt sie mittig im Bild. */
+    .szene {
+      --rand: clamp(3.25rem, 6.5vw, 5.5rem); /* wie .abschnitt */
+      --hoehe: calc(var(--groesse) * 0.93 + 2 * var(--rand));
+    }
+    :global(html.scroll-fx) .szene { height: calc(var(--hoehe) + 20svh); }
+    :global(html.scroll-fx) .szene-inhalt {
+      min-height: var(--hoehe);
+      top: max(0px, calc((100svh - var(--hoehe)) / 2));
+      padding-block: 0;
     }
     .einstieg-text {
       max-width: calc(var(--groesse) * 0.6);
